@@ -37,7 +37,7 @@
     zoomIn: ["放大", "Zoom in"],
     zoomOut: ["缩小", "Zoom out"],
     sources: ["申请日期和项目说明来自各校公开资料。点开时间节点，即可查阅原始出处。", "Dates and program details come from the institutions. Select a timeline event to check the original source."],
-    privacy: ["网站由 GitHub Pages 托管，使用 Umami 统计访问量，不使用统计 Cookie。", "Hosted on GitHub Pages. Umami measures site visits without analytics cookies."],
+    privacy: ["Flyn 使用本站统计，尊重浏览器的请勿跟踪设置。", "Flyn uses first-party analytics and respects Do Not Track."],
     project: ["项目与贡献者", "Project and contributors"],
     top: ["返回顶部 ↑", "Back to top ↑"],
     chapters: ["页面章节", "Page sections"],

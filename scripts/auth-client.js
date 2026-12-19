@@ -171,6 +171,7 @@ const flynAuth = (() => {
     try {
       const response = await fetch(new URL(path, base), {
         ...(discovery && { priority: "high" }),
+        ...(path === "traffic" && { priority: "low", keepalive: true, referrerPolicy: "no-referrer" }),
         ...(body && { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }),
         credentials: "include", cache: "no-store", redirect: "error", signal: controller.signal,
       });
@@ -269,6 +270,8 @@ const flynAuth = (() => {
     return result;
   }
   return { available, showEntry, probe, submit, syncRequest,
+    get measuresTraffic() { return available() && features.traffic === true; },
+    reportTraffic: payload => request("traffic", payload),
     get emailUntil() { return emailUntil; },
     get adminUrl() { return user?.role === "admin" ? new URL("admin/", base).href : null; },
     friends: payload => request("friends", payload),

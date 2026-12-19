@@ -2,6 +2,18 @@
 
 账号功能是可选模块。访客仍可在浏览器本地标记项目、固定倒计时和保存偏好。登录后，连接同一后端的设备可共享账号资料和申请数据。前端使用当前站点的地址，无需写入生产 IP 或域名。
 
+## 访问统计
+
+页面在 [auth-client.js](scripts/auth-client.js) 后加载 [traffic.js](scripts/traffic.js)。只有健康检查返回 `features.traffic === true` 且页面可见时才开始上报。无后端、DNT、GPC、自动化与嵌入页面不发起统计。匿名访客可用，失败不影响登录或本地存储。
+
+| 接口 | 调用方式 |
+| --- | --- |
+| `POST /api/v1/traffic` | 发送 JSON，最大 1024 字节。首次以 `type=view` 携带随机 UUID 字段 `visitor`、`view`，固定页面键 `page`，来源类别 `source`，页面语言 `language` 和可空的 DOM 可交互毫秒数 `ready`。重复页面 ID 不增加 PV |
+| `POST /api/v1/traffic` | 页面可见时每 30 秒及切换可见性时，以 `type=pulse` 携带同一对 UUID 和累计可见毫秒数 `active`。心跳不能新增浏览。空闲超过 30 分钟后重新生成页面 ID |
+| `POST /api/v1/admin/traffic` | 仅管理员同源访问。传入 `period` 字符串 today、yesterday、7、30 或 90，以及 `scope` 字符串 public 或 all。默认 7 天且排除已登录管理员。返回北京时间区间、PV、UV、会话、可见时间、活跃页、趋势、分类、加载分位数以及可选的服务器流量和历史汇总 |
+
+首页键为 home，其他页面使用不带扩展名的文件名。新增页面时同步更新后端白名单。来源只传 direct、internal、search、social、github 或 other。浏览器标识独立保存在 `flyn.traffic.v1`，每 90 天更换，禁止放入申请同步数据。上报不携带来源 URL、搜索词或账号字段。统计接口与邮件限额相互独立。
+
 ## 页面如何判断环境
 
 [auth-client.js](scripts/auth-client.js) 负责探测、请求和导航栏状态。[账号页](pages/verification.html) 支持 `#login`、`#register` 和 `#reset`。登录后点击头像打开[我的申请](pages/flags.html)，由 [applications.js](scripts/applications.js) 展示封面、头像、自述、存储统计、固定时间线、标记对比和账号设置。访客访问同一页面时保留原来的标记对比功能。

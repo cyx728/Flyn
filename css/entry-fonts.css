@@ -1,22 +1,22 @@
 /* Shared subsets keep full CJK fonts off the critical path to sign-in. */
 @font-face {
   font-family: "PuHuiTi Home";
-  src: url("../assets/fonts/home-400.woff2?v=785b400911cb") format("woff2"),
-       url("../assets/fonts/home-400.woff?v=14f60533e55f") format("woff");
+  src: url("../assets/fonts/home-400.woff2?v=35172860ce3a") format("woff2"),
+       url("../assets/fonts/home-400.woff?v=49c4bd76ec20") format("woff");
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: "PuHuiTi Home";
-  src: url("../assets/fonts/home-500.woff2?v=2c86572ba3f7") format("woff2"),
-       url("../assets/fonts/home-500.woff?v=f57dbd3891fe") format("woff");
+  src: url("../assets/fonts/home-500.woff2?v=cfff5ffd3b90") format("woff2"),
+       url("../assets/fonts/home-500.woff?v=ab6fd6a7ae7f") format("woff");
   font-weight: 500;
   font-display: swap;
 }
 @font-face {
   font-family: "PuHuiTi Home";
-  src: url("../assets/fonts/home-700.woff2?v=af9a4ec28255") format("woff2"),
-       url("../assets/fonts/home-700.woff?v=12dfc61e10c9") format("woff");
+  src: url("../assets/fonts/home-700.woff2?v=3f6cdc97784e") format("woff2"),
+       url("../assets/fonts/home-700.woff?v=076e208fa55d") format("woff");
   font-weight: 700;
   font-display: swap;
 }
