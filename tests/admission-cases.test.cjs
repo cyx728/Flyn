@@ -232,6 +232,52 @@ test("Fall 2027 Beijing and Shanghai figures do not generate student profiles or
   }
 });
 
+test("December early offers retain individual evidence and separate school totals", () => {
+  const byId = key => profiles.find(p => p.id === "early27-" + key);
+  const environment = byId("bj-environment-usc");
+  const psychology = byId("bj-psychology-usc");
+  assert.equal(environment.curriculum, "AP");
+  assert.equal(psychology.curriculum, "IB");
+  for (const p of [environment, psychology]) {
+    assert.equal(p.origin, "BJ");
+    assert.equal(p.highSchool, undefined);
+    assert.ok(p.activities && p.research && p.application);
+    assert.equal(p.offers[0].round, "ED");
+    assert.equal(p.offers[0].newEarly, true);
+  }
+  const stanford = byId("wlsa-stanford");
+  assert.equal(stanford.highSchool, "wlsa");
+  assert.match(stanford.coursework["zh-CN"], /13 门 AP/);
+  assert.equal(stanford.curriculum, undefined);
+  assert.equal(byId("bj-sports-nyu").grades, "IB 36/42");
+  assert.equal(byId("bj-culture-nyu").grades, "GPA 5.9+/7");
+  assert.equal(byId("bj-culture-nyu").curriculum, undefined);
+  const grouped = regionalReports.filter(r => r.countsByHighSchool);
+  const keys = grouped.map(r => [r.year, r.school, r.origin, r.round].join("/"));
+  assert.equal(new Set(keys).size, keys.length);
+  const counts = (school, city) => grouped.find(r => r.year === 2027 && r.school === school && r.origin === city).countsByHighSchool;
+  assert.equal(counts("cornell", "BJ")["101id"], 1);
+  assert.equal(counts("penn", "BJ").sdsz, 3);
+  assert.equal(counts("nyu", "SH").pinghe, 18);
+});
+
+test("December roundups distinguish applicants, school counts and unverified rounds", () => {
+  const admissions = profiles.filter(p => p.year === 2027 && p.publisher === "学美留学" &&
+    p.offers.some(o => [2180, 2183].some(id => o.sources.includes("https://wap.cedca.cn/dongtai/" + id + ".html"))));
+  const entries = admissions.flatMap(p => p.offers.map(o => [o.sources[0], o.sourceEntry].join("#")));
+  assert.equal(new Set(entries).size, entries.length);
+  const nyu = admissions.filter(p => p.origin === "SH" && p.offers.some(o => o.school === "nyu" && o.newEarly));
+  assert.deepEqual(new Set(nyu.map(p => p.highSchool)), new Set(["shsid", "ykpao"]));
+  for (const n of [3, 6]) {
+    const p = admissions.find(p => p.id === "fall27-bj-public-psu-" + n);
+    assert.equal(p.origin, "BJ");
+    assert.ok(!p.highSchool && !p.offers[0].round && !p.offers[0].newEarly);
+  }
+  const mit = regionalReports.find(r => r.year === 2027 && r.origin === "SH" && r.school === "mit");
+  assert.equal(mit.countsByHighSchool.shsid, 1);
+  assert.equal(mit.countsByHighSchool["shs-main"], 1);
+});
+
 test("all site headers lead to the case page", () => {
   const root = path.resolve(__dirname, "..");
   const pages = fs.readdirSync(path.join(root, "pages")).filter(file => file.endsWith(".html"));

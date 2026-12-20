@@ -1,5 +1,5 @@
 {
-  "checkedOn": "2026-12-14",
+  "checkedOn": "2026-12-21",
   "intakes": [
     2027,
     2026,
@@ -49,6 +49,1151 @@
         "en-US": "For 2026 early admission, the 101 ID WashU example lists TOEFL 105+ and SAT 1500+. The Carnegie Mellon example lists TOEFL 110+ and SAT 1500+. Score bands alone cannot distinguish these applicants from other profiles, so neither increases the count."
       },
       "highSchool": "101id"
+    },
+    {
+      "origin": "SH",
+      "year": 2027,
+      "school": "harvard",
+      "round": "REA",
+      "publisher": "远播国际教育",
+      "url": "https://guoji.114study.com/news/28333/",
+      "countsByHighSchool": {
+        "sas": 1
+      },
+      "references": [],
+      "summary": {
+        "zh-CN": "2027 Fall 哈佛早申统计中，上海美国学校浦西校区获 1 份录取。原文另有上届对比，未计入本届。",
+        "en-US": "The Fall 2027 report lists one Harvard REA offer at Shanghai American School, Puxi. Prior-year comparisons are excluded."
+      }
+    },
+    {
+      "year": 2027,
+      "school": "columbia",
+      "round": "ED",
+      "countsByHighSchool": {
+        "dulwich-bj": 1
+      },
+      "publisher": "OFFERME 国际教育",
+      "origin": "BJ",
+      "url": "https://m.sohu.com/a/1116717666_121263619",
+      "references": [],
+      "summary": {
+        "zh-CN": "北京德威获得 1 份哥大早申录取。",
+        "en-US": "One early Columbia offer was listed at Dulwich College Beijing."
+      }
+    },
+    {
+      "year": 2027,
+      "school": "mit",
+      "round": "EA",
+      "countsByHighSchool": {
+        "daoxianghu": 1,
+        "bjhs": 1
+      },
+      "publisher": "OFFERME 国际教育",
+      "origin": "BJ",
+      "url": "https://m.sohu.com/a/1116717666_121263619",
+      "references": [],
+      "summary": {
+        "zh-CN": "12 月 18 日报道列出北京两所高中各 1 份，未公开个人材料。",
+        "en-US": "The Dec 18 report lists one offer at each of two Beijing schools without student records."
+      }
+    },
+    {
+      "origin": "BJ",
+      "year": 2027,
+      "school": "cornell",
+      "round": "ED",
+      "countsByHighSchool": {
+        "101id": 1,
+        "sdsz": 2,
+        "icc": 4
+      },
+      "publisher": "远播国际教育",
+      "url": "https://guoji.114study.com/news/28335/",
+      "summary": {
+        "zh-CN": "采用 12 月 18 日逐校名单。原文概述与逐校相加的全国总数相差一份，此处仅列学校数据。",
+        "en-US": "From the Dec 18 school list. The national total in the article differs from the sum of the entries by one offer."
+      },
+      "references": []
+    },
+    {
+      "origin": "SH",
+      "year": 2027,
+      "school": "cornell",
+      "round": "ED",
+      "countsByHighSchool": {
+        "pinghe": 1,
+        "wfl": 3,
+        "ykpao": 1,
+        "wlsa": 1,
+        "star": 1,
+        "efz": 1,
+        "wenqi": 1
+      },
+      "publisher": "远播国际教育",
+      "url": "https://guoji.114study.com/news/28335/",
+      "summary": {
+        "zh-CN": "采用 12 月 18 日逐校名单。原文概述与逐校相加的全国总数相差一份，此处仅列学校数据。",
+        "en-US": "From the Dec 18 school list. The national total in the article differs from the sum of the entries by one offer."
+      },
+      "references": []
+    },
+    {
+      "origin": "BJ",
+      "year": 2027,
+      "school": "penn",
+      "round": "ED",
+      "countsByHighSchool": {
+        "sdsz": 3,
+        "icc": 1,
+        "bnds": 1
+      },
+      "publisher": "远播国际教育",
+      "url": "https://guoji.114study.com/news/28334/",
+      "summary": {
+        "zh-CN": "采用 12 月 18 日逐校名单。原文概述与逐校相加的全国总数相差一份，此处仅列学校数据。公众号「渊学通择校一点通」同日也列实验国际部 3 份。",
+        "en-US": "From the Dec 18 school list. The national total in the article differs from the sum of the entries by one offer. A same-day WeChat report by Yuanxuetong also lists three offers at SDSZ."
+      },
+      "references": []
+    },
+    {
+      "origin": "SH",
+      "year": 2027,
+      "school": "penn",
+      "round": "ED",
+      "countsByHighSchool": {
+        "pinghe": 1,
+        "shsid": 1,
+        "wfl": 1,
+        "ykpao": 1,
+        "star": 1
+      },
+      "publisher": "远播国际教育",
+      "url": "https://guoji.114study.com/news/28334/",
+      "summary": {
+        "zh-CN": "采用 12 月 18 日逐校名单。原文概述与逐校相加的全国总数相差一份，此处仅列学校数据。",
+        "en-US": "From the Dec 18 school list. The national total in the article differs from the sum of the entries by one offer."
+      },
+      "references": []
+    },
+    {
+      "origin": "BJ",
+      "year": 2027,
+      "school": "northwestern",
+      "round": "ED",
+      "countsByHighSchool": {
+        "101id": 1,
+        "sdsz": 1,
+        "icc": 2,
+        "bj-keystone": 1,
+        "daoxianghu": 1
+      },
+      "publisher": "优弗留学",
+      "url": "https://www.youfuliuxue.com/mbsy/38614.html",
+      "summary": {
+        "zh-CN": "12 月 18 日报道中的部分高中。另一份榜单同样列一零一中 ID 和实验国际部各 1 份、人大附 ICC 2 份，另列鼎石、海淀稻香湖各 1 份。",
+        "en-US": "Selected schools in the Dec 18 report. A second list agrees on one each at 101 ID and SDSZ and two at ICC, and adds one each at Keystone and Daoxianghu."
+      },
+      "references": [
+        {
+          "url": "https://www.hanlin.com/archives/1300410",
+          "label": {
+            "zh-CN": "翰林 · 12 月 17 日",
+            "en-US": "Hanlin · Dec 17"
+          }
+        },
+        {
+          "url": "https://m.sohu.com/a/1116717666_121263619",
+          "label": {
+            "zh-CN": "OFFERME · 12 月 18 日分校统计",
+            "en-US": "OFFERME · Dec 18 school counts"
+          }
+        }
+      ]
+    },
+    {
+      "origin": "SH",
+      "year": 2027,
+      "school": "northwestern",
+      "round": "ED",
+      "countsByHighSchool": {
+        "pinghe": 1,
+        "wlsa": 2,
+        "ykpao": 2,
+        "shsid": 1,
+        "star": 1,
+        "qibao": 1,
+        "ulink": 1,
+        "sas": 2
+      },
+      "publisher": "优弗留学",
+      "url": "https://www.youfuliuxue.com/mbsy/38614.html",
+      "summary": {
+        "zh-CN": "12 月 18 日报道中的部分高中。另一份榜单列出上海美国学校浦东、浦西校区各 1 份，包玉刚 1 份，平和、上中国际各 1 份。",
+        "en-US": "Selected schools in the Dec 18 report. A second list gives one per SAS campus and one each at YK Pao, Pinghe and SHSID."
+      },
+      "references": [
+        {
+          "url": "https://www.hanlin.com/archives/1300410",
+          "label": {
+            "zh-CN": "翰林 · 12 月 17 日",
+            "en-US": "Hanlin · Dec 17"
+          }
+        },
+        {
+          "url": "https://m.sohu.com/a/1116717666_121263619",
+          "label": {
+            "zh-CN": "OFFERME · 12 月 18 日分校统计",
+            "en-US": "OFFERME · Dec 18 school counts"
+          }
+        }
+      ],
+      "alternateCounts": {
+        "ykpao": 1
+      }
+    },
+    {
+      "origin": "SH",
+      "year": 2027,
+      "school": "mit",
+      "round": "EA",
+      "countsByHighSchool": {
+        "shsid": 1,
+        "shs-main": 1
+      },
+      "publisher": "翰林国际教育",
+      "url": "https://www.hanlin.com/archives/1300410",
+      "summary": {
+        "zh-CN": "12 月 17 日报道中的部分高中。12 月 18 日的报道区分上海中学本部与国际部，各获 1 份。",
+        "en-US": "Selected schools in the Dec 17 report. The Dec 18 list distinguishes the main school from its international division, with one each."
+      },
+      "references": [
+        {
+          "url": "https://m.landwave.cn/zx_news/8169",
+          "label": {
+            "zh-CN": "澜大 · 12 月 17 日",
+            "en-US": "Landwave · Dec 17"
+          }
+        },
+        {
+          "url": "https://m.sohu.com/a/1116717666_121263619",
+          "label": {
+            "zh-CN": "OFFERME · 12 月 18 日分校统计",
+            "en-US": "OFFERME · Dec 18 school counts"
+          }
+        }
+      ]
+    },
+    {
+      "origin": "SH",
+      "year": 2027,
+      "school": "princeton",
+      "round": "REA",
+      "countsByHighSchool": {
+        "star": 1,
+        "ykpao": 1
+      },
+      "publisher": "翰林国际教育",
+      "url": "https://www.hanlin.com/archives/1300410",
+      "summary": {
+        "zh-CN": "12 月 17 日报道中的部分高中。",
+        "en-US": "Selected schools in the Dec 17 report."
+      },
+      "references": [
+        {
+          "url": "https://m.landwave.cn/zx_news/8169",
+          "label": {
+            "zh-CN": "澜大 · 12 月 17 日",
+            "en-US": "Landwave · Dec 17"
+          }
+        }
+      ]
+    },
+    {
+      "origin": "BJ",
+      "year": 2027,
+      "school": "duke",
+      "round": "ED",
+      "countsByHighSchool": {
+        "bnds": 1
+      },
+      "publisher": "翰林国际教育",
+      "url": "https://www.hanlin.com/archives/1300410",
+      "summary": {
+        "zh-CN": "12 月 17 日报道中的部分高中。",
+        "en-US": "Selected schools in the Dec 17 report."
+      },
+      "references": [
+        {
+          "url": "https://m.landwave.cn/zx_news/8169",
+          "label": {
+            "zh-CN": "澜大 · 12 月 17 日",
+            "en-US": "Landwave · Dec 17"
+          }
+        }
+      ]
+    },
+    {
+      "origin": "SH",
+      "year": 2027,
+      "school": "duke",
+      "round": "ED",
+      "countsByHighSchool": {
+        "shsid": 1,
+        "star": 1
+      },
+      "publisher": "翰林国际教育",
+      "url": "https://www.hanlin.com/archives/1300410",
+      "summary": {
+        "zh-CN": "12 月 17 日报道中的部分高中。",
+        "en-US": "Selected schools in the Dec 17 report."
+      },
+      "references": [
+        {
+          "url": "https://m.landwave.cn/zx_news/8169",
+          "label": {
+            "zh-CN": "澜大 · 12 月 17 日",
+            "en-US": "Landwave · Dec 17"
+          }
+        }
+      ]
+    },
+    {
+      "origin": "SH",
+      "year": 2027,
+      "school": "columbia",
+      "round": "ED",
+      "countsByHighSchool": {
+        "shsid": 1,
+        "wlsa": 1,
+        "sas": 2
+      },
+      "publisher": "翰林国际教育",
+      "url": "https://www.hanlin.com/archives/1300410",
+      "summary": {
+        "zh-CN": "12 月 17 日报道中的部分高中。12 月 18 日榜单另列上海美国学校浦东、浦西校区各 1 份。",
+        "en-US": "Selected schools in the Dec 17 report. The Dec 18 list adds one at each of the two SAS campuses."
+      },
+      "references": [
+        {
+          "url": "https://m.landwave.cn/zx_news/8169",
+          "label": {
+            "zh-CN": "澜大 · 12 月 17 日",
+            "en-US": "Landwave · Dec 17"
+          }
+        },
+        {
+          "url": "https://m.sohu.com/a/1116717666_121263619",
+          "label": {
+            "zh-CN": "OFFERME · 12 月 18 日分校统计",
+            "en-US": "OFFERME · Dec 18 school counts"
+          }
+        }
+      ]
+    },
+    {
+      "origin": "BJ",
+      "year": 2027,
+      "school": "dartmouth",
+      "round": "ED",
+      "countsByHighSchool": {
+        "sdsz": 1,
+        "icc": 2,
+        "bnds": 1,
+        "bj80": 2,
+        "bjhs": 1,
+        "daoxianghu": 1
+      },
+      "publisher": "翰林国际教育",
+      "url": "https://www.hanlin.com/archives/1300410",
+      "summary": {
+        "zh-CN": "12 月 17 日报道中的部分高中。12 月 18 日榜单另列十一国际部、北京中学国际部、稻香湖各 1 份，八十中国际部 2 份。",
+        "en-US": "Selected schools in the Dec 17 report. The Dec 18 list adds one each at BNDS, Beijing High School and Daoxianghu and two at Beijing No. 80."
+      },
+      "references": [
+        {
+          "url": "https://m.landwave.cn/zx_news/8169",
+          "label": {
+            "zh-CN": "澜大 · 12 月 17 日",
+            "en-US": "Landwave · Dec 17"
+          }
+        },
+        {
+          "url": "https://m.sohu.com/a/1116717666_121263619",
+          "label": {
+            "zh-CN": "OFFERME · 12 月 18 日分校统计",
+            "en-US": "OFFERME · Dec 18 school counts"
+          }
+        }
+      ]
+    },
+    {
+      "origin": "SH",
+      "year": 2027,
+      "school": "dartmouth",
+      "round": "ED",
+      "countsByHighSchool": {
+        "shsid": 1,
+        "pinghe": 1
+      },
+      "publisher": "翰林国际教育",
+      "url": "https://www.hanlin.com/archives/1300410",
+      "summary": {
+        "zh-CN": "12 月 17 日报道中的部分高中。12 月 18 日的报道也列出平和和上中国际各 1 份。",
+        "en-US": "Selected schools in the Dec 17 report. The Dec 18 list also reports one each at Pinghe and SHSID."
+      },
+      "references": [
+        {
+          "url": "https://m.landwave.cn/zx_news/8169",
+          "label": {
+            "zh-CN": "澜大 · 12 月 17 日",
+            "en-US": "Landwave · Dec 17"
+          }
+        },
+        {
+          "url": "https://m.sohu.com/a/1116717666_121263619",
+          "label": {
+            "zh-CN": "OFFERME · 12 月 18 日分校统计",
+            "en-US": "OFFERME · Dec 18 school counts"
+          }
+        }
+      ]
+    },
+    {
+      "origin": "BJ",
+      "year": 2027,
+      "school": "brown",
+      "round": "ED",
+      "countsByHighSchool": {
+        "sdsz": 1,
+        "bnds": 1,
+        "bj-keystone": 1,
+        "wab": 1
+      },
+      "publisher": "翰林国际教育",
+      "url": "https://www.hanlin.com/archives/1300410",
+      "summary": {
+        "zh-CN": "12 月 17 日报道中的部分高中。12 月 18 日榜单另列十一国际部、鼎石和京西各 1 份。",
+        "en-US": "Selected schools in the Dec 17 report. The Dec 18 list adds one each at BNDS, Keystone and WAB."
+      },
+      "references": [
+        {
+          "url": "https://m.landwave.cn/zx_news/8169",
+          "label": {
+            "zh-CN": "澜大 · 12 月 17 日",
+            "en-US": "Landwave · Dec 17"
+          }
+        },
+        {
+          "url": "https://m.sohu.com/a/1116717666_121263619",
+          "label": {
+            "zh-CN": "OFFERME · 12 月 18 日分校统计",
+            "en-US": "OFFERME · Dec 18 school counts"
+          }
+        }
+      ]
+    },
+    {
+      "origin": "SH",
+      "year": 2027,
+      "school": "brown",
+      "round": "ED",
+      "countsByHighSchool": {
+        "shsid": 1,
+        "ykpao": 1
+      },
+      "publisher": "翰林国际教育",
+      "url": "https://www.hanlin.com/archives/1300410",
+      "summary": {
+        "zh-CN": "12 月 17 日报道中的部分高中。",
+        "en-US": "Selected schools in the Dec 17 report."
+      },
+      "references": [
+        {
+          "url": "https://m.landwave.cn/zx_news/8169",
+          "label": {
+            "zh-CN": "澜大 · 12 月 17 日",
+            "en-US": "Landwave · Dec 17"
+          }
+        }
+      ]
+    },
+    {
+      "origin": "BJ",
+      "year": 2027,
+      "school": "michigan",
+      "round": "ED",
+      "countsByHighSchool": {
+        "sdsz": 1,
+        "icc": 1
+      },
+      "publisher": "翰林国际教育",
+      "url": "https://www.hanlin.com/archives/1300410",
+      "summary": {
+        "zh-CN": "12 月 17 日报道中的部分高中。",
+        "en-US": "Selected schools in the Dec 17 report."
+      },
+      "references": []
+    },
+    {
+      "origin": "SH",
+      "year": 2027,
+      "school": "michigan",
+      "round": "ED",
+      "countsByHighSchool": {
+        "pinghe": 1,
+        "wlsa": 1
+      },
+      "publisher": "翰林国际教育",
+      "url": "https://www.hanlin.com/archives/1300410",
+      "summary": {
+        "zh-CN": "12 月 17 日报道中的部分高中。",
+        "en-US": "Selected schools in the Dec 17 report."
+      },
+      "references": []
+    },
+    {
+      "origin": "BJ",
+      "year": 2027,
+      "school": "nyu",
+      "round": "ED I",
+      "countsByHighSchool": {
+        "101id": 1,
+        "icc": 2,
+        "sdsz": 4
+      },
+      "publisher": "翰林国际教育",
+      "url": "https://www.hanlin.com/archives/1300410",
+      "summary": {
+        "zh-CN": "12 月 17 日报道中的部分高中。另据公众号「美国留学申请干货」12 月 17 日的 13 校汇总，北师大实验为 4 份，翰林这份名单未单列该校。",
+        "en-US": "Selected schools in the Dec 17 report. The Dec 17 WeChat roundup lists four at SDSZ, which Hanlin did not list separately."
+      },
+      "references": [
+        {
+          "url": "https://so.qq.com/isearch?tab=weixin_article&query=2027Fall%E7%BE%8E%E6%9C%AC%E6%97%A9%E7%94%B3%E6%94%BE%E6%A6%9C%EF%BC%9A13%E6%A0%A1%E6%9C%80%E6%96%B0%E6%95%B0%E6%8D%AE%E4%B8%80%E8%A7%88%EF%BC%8C%E7%BA%BD%E5%A4%A7%E5%9B%BD%E5%86%85Offer%E7%A0%B4190",
+          "label": {
+            "zh-CN": "美国留学申请干货 · 公众号标题检索",
+            "en-US": "US college applications · WeChat title search"
+          }
+        }
+      ]
+    },
+    {
+      "origin": "SH",
+      "year": 2027,
+      "school": "nyu",
+      "round": "ED I",
+      "countsByHighSchool": {
+        "pinghe": 18,
+        "wlsa": 10,
+        "star": 7,
+        "shsid": 3,
+        "wfl": 1,
+        "efz": 1,
+        "qibao": 1
+      },
+      "publisher": "翰林国际教育",
+      "url": "https://www.hanlin.com/archives/1300410",
+      "summary": {
+        "zh-CN": "12 月 17 日报道中的部分高中。公众号「美国留学申请干货」也列平和 18 份，但七宝德怀特数字不同。",
+        "en-US": "Selected schools in the Dec 17 report. A separate WeChat roundup also lists 18 at Pinghe, but gives a different figure for Qibao Dwight."
+      },
+      "references": [
+        {
+          "url": "https://so.qq.com/isearch?tab=weixin_article&query=2027Fall%E7%BE%8E%E6%9C%AC%E6%97%A9%E7%94%B3%E6%94%BE%E6%A6%9C%EF%BC%9A13%E6%A0%A1%E6%9C%80%E6%96%B0%E6%95%B0%E6%8D%AE%E4%B8%80%E8%A7%88%EF%BC%8C%E7%BA%BD%E5%A4%A7%E5%9B%BD%E5%86%85Offer%E7%A0%B4190",
+          "label": {
+            "zh-CN": "美国留学申请干货 · 公众号标题检索",
+            "en-US": "US college applications · WeChat title search"
+          }
+        }
+      ],
+      "alternateCounts": {
+        "qibao": 6
+      }
+    },
+    {
+      "origin": "BJ",
+      "year": 2027,
+      "school": "yale",
+      "round": "SCEA",
+      "countsByHighSchool": {
+        "sdsz": 2,
+        "icc": 1,
+        "bnds": 1
+      },
+      "publisher": "翰林国际教育",
+      "url": "https://www.hanlin.com/archives/1300368",
+      "summary": {
+        "zh-CN": "12 月 16 日报道中的部分高中。",
+        "en-US": "Selected schools in the Dec 16 report."
+      },
+      "references": []
+    },
+    {
+      "origin": "SH",
+      "year": 2027,
+      "school": "yale",
+      "round": "SCEA",
+      "countsByHighSchool": {
+        "star": 1
+      },
+      "publisher": "翰林国际教育",
+      "url": "https://www.hanlin.com/archives/1300368",
+      "summary": {
+        "zh-CN": "12 月 16 日报道中的部分高中。",
+        "en-US": "Selected schools in the Dec 16 report."
+      },
+      "references": []
+    },
+    {
+      "origin": "BJ",
+      "year": 2027,
+      "school": "bu",
+      "round": "ED",
+      "countsByHighSchool": {
+        "101id": 4,
+        "shsbnu": 3,
+        "huiwen": 3
+      },
+      "publisher": "国际择校卓越助手 · 公众号检索",
+      "url": "https://so.qq.com/isearch?tab=weixin_article&query=2027Fall%E7%BE%8E%E6%9C%AC%E6%97%A9%E7%94%B3%EF%BC%9A%E5%8C%97%E4%BA%AC%E9%A2%86%E8%B7%91%E8%80%B6%E9%B2%81%E6%94%BE%E6%A6%9C%EF%BC%8C%E6%B3%A2%E5%A3%AB%E9%A1%BF%E5%A4%A7%E5%AD%A6offer%E5%BE%AE%E9%99%8D%EF%BC%8C%E5%A4%9A%E6%89%80%E5%9B%BD%E9%99%85%E5%AD%A6%E6%A0%A1%E6%82%84%E6%82%84%E4%B8%8A%E6%A1%8C%E4%BA%86",
+      "summary": {
+        "zh-CN": "据 12 月 15 日微信公众号「国际择校卓越助手」的波士顿大学北京录取名单。链接按推文标题检索，可能需要登录。",
+        "en-US": "Beijing figures from the Dec 15 WeChat article by International School Selection Assistant. The link searches for the article title and may require sign-in."
+      },
+      "references": []
+    },
+    {
+      "origin": "BJ",
+      "year": 2027,
+      "school": "rice",
+      "round": "ED I",
+      "countsByHighSchool": {
+        "101id": 1,
+        "bnds": 1
+      },
+      "publisher": "翰林国际教育",
+      "url": "https://www.hanlin.com/archives/1300320",
+      "summary": {
+        "zh-CN": "12 月 14 日报道中的部分高中。公众号「首都公立国际部」也列出一零一中 ID 的相同数字。",
+        "en-US": "Selected schools in the Dec 14 report. The WeChat roundup on Beijing public schools reports the same count for 101 ID."
+      },
+      "references": [
+        {
+          "url": "https://so.qq.com/isearch?tab=weixin_article&query=%E7%BE%8E%E6%9C%AC%2027%20fall%EF%BD%9C%E5%9B%BD%E9%99%85%E9%83%A8%E7%AC%AC%E4%B8%80%E6%B3%A2%E5%BD%95%E5%8F%96%E6%B1%87%E6%80%BB%EF%BC%81",
+          "label": {
+            "zh-CN": "首都公立国际部 · 公众号标题检索",
+            "en-US": "Beijing public international divisions · WeChat title search"
+          }
+        }
+      ]
+    },
+    {
+      "origin": "SH",
+      "year": 2027,
+      "school": "rice",
+      "round": "ED I",
+      "countsByHighSchool": {
+        "pinghe": 1,
+        "shsid": 2,
+        "wlsa": 1,
+        "star": 1
+      },
+      "publisher": "翰林国际教育",
+      "url": "https://www.hanlin.com/archives/1300320",
+      "summary": {
+        "zh-CN": "12 月 14 日报道中的部分高中。",
+        "en-US": "Selected schools in the Dec 14 report."
+      },
+      "references": []
+    },
+    {
+      "origin": "BJ",
+      "year": 2027,
+      "school": "barnard",
+      "round": "ED",
+      "countsByHighSchool": {
+        "101id": 1
+      },
+      "publisher": "翰林国际教育",
+      "url": "https://www.hanlin.com/archives/1300320",
+      "summary": {
+        "zh-CN": "12 月 14 日报道中的部分高中。公众号「首都公立国际部」也列出一零一中 ID 的相同数字。",
+        "en-US": "Selected schools in the Dec 14 report. The WeChat roundup on Beijing public schools reports the same count for 101 ID."
+      },
+      "references": [
+        {
+          "url": "https://so.qq.com/isearch?tab=weixin_article&query=%E7%BE%8E%E6%9C%AC%2027%20fall%EF%BD%9C%E5%9B%BD%E9%99%85%E9%83%A8%E7%AC%AC%E4%B8%80%E6%B3%A2%E5%BD%95%E5%8F%96%E6%B1%87%E6%80%BB%EF%BC%81",
+          "label": {
+            "zh-CN": "首都公立国际部 · 公众号标题检索",
+            "en-US": "Beijing public international divisions · WeChat title search"
+          }
+        }
+      ]
+    },
+    {
+      "origin": "SH",
+      "year": 2027,
+      "school": "barnard",
+      "round": "ED",
+      "countsByHighSchool": {
+        "ykpao": 1,
+        "ghca": 1,
+        "ulink": 1
+      },
+      "publisher": "翰林国际教育",
+      "url": "https://www.hanlin.com/archives/1300320",
+      "summary": {
+        "zh-CN": "12 月 14 日报道中的部分高中。",
+        "en-US": "Selected schools in the Dec 14 report."
+      },
+      "references": []
+    },
+    {
+      "origin": "BJ",
+      "year": 2027,
+      "school": "wellesley",
+      "round": "ED",
+      "countsByHighSchool": {
+        "bnds": 1
+      },
+      "publisher": "翰林国际教育",
+      "url": "https://www.hanlin.com/archives/1300320",
+      "summary": {
+        "zh-CN": "12 月 14 日报道中的部分高中。",
+        "en-US": "Selected schools in the Dec 14 report."
+      },
+      "references": [
+        {
+          "url": "https://so.qq.com/isearch?tab=weixin_article&query=%E7%BE%8E%E6%9C%AC%2027%20fall%EF%BD%9C%E5%9B%BD%E9%99%85%E9%83%A8%E7%AC%AC%E4%B8%80%E6%B3%A2%E5%BD%95%E5%8F%96%E6%B1%87%E6%80%BB%EF%BC%81",
+          "label": {
+            "zh-CN": "首都公立国际部 · 公众号标题检索",
+            "en-US": "Beijing public international divisions · WeChat title search"
+          }
+        }
+      ]
+    },
+    {
+      "origin": "SH",
+      "year": 2027,
+      "school": "wellesley",
+      "round": "ED",
+      "countsByHighSchool": {
+        "pinghe": 1,
+        "shsid": 1,
+        "ykpao": 1,
+        "wlsa": 1
+      },
+      "publisher": "翰林国际教育",
+      "url": "https://www.hanlin.com/archives/1300320",
+      "summary": {
+        "zh-CN": "12 月 14 日报道中的部分高中。",
+        "en-US": "Selected schools in the Dec 14 report."
+      },
+      "references": []
+    },
+    {
+      "origin": "BJ",
+      "year": 2027,
+      "school": "stanford",
+      "round": "REA",
+      "countsByHighSchool": {
+        "sdsz": 1,
+        "icc": 2
+      },
+      "publisher": "翰林国际教育",
+      "url": "https://www.hanlin.com/archives/1300317",
+      "summary": {
+        "zh-CN": "12 月 14 日报道中的部分高中。新东方的北京统计也列实验国际部 1 份、人大附 ICC 2 份。",
+        "en-US": "Selected schools in the Dec 14 report. New Oriental also lists one at SDSZ and two at ICC."
+      },
+      "references": [
+        {
+          "url": "https://so.qq.com/isearch?tab=weixin_article&query=%E7%BE%8E%E6%9C%AC%2027%20fall%EF%BD%9C%E5%9B%BD%E9%99%85%E9%83%A8%E7%AC%AC%E4%B8%80%E6%B3%A2%E5%BD%95%E5%8F%96%E6%B1%87%E6%80%BB%EF%BC%81",
+          "label": {
+            "zh-CN": "首都公立国际部 · 公众号标题检索",
+            "en-US": "Beijing public international divisions · WeChat title search"
+          }
+        },
+        {
+          "url": "https://liuxue.xdf.cn/blog/blog_8128444.shtml",
+          "label": {
+            "zh-CN": "北京新东方 · 截至 12 月 14 日",
+            "en-US": "Beijing New Oriental · Dec 14 figures"
+          }
+        }
+      ]
+    },
+    {
+      "origin": "SH",
+      "year": 2027,
+      "school": "stanford",
+      "round": "REA",
+      "countsByHighSchool": {
+        "wlsa": 2,
+        "wfl": 2
+      },
+      "publisher": "翰林国际教育",
+      "url": "https://www.hanlin.com/archives/1300317",
+      "summary": {
+        "zh-CN": "12 月 14 日报道中的部分高中。",
+        "en-US": "Selected schools in the Dec 14 report."
+      },
+      "references": []
+    },
+    {
+      "origin": "BJ",
+      "year": 2027,
+      "school": "caltech",
+      "round": "REA",
+      "countsByHighSchool": {
+        "bnds": 1
+      },
+      "publisher": "翰林国际教育",
+      "url": "https://www.hanlin.com/archives/1300317",
+      "summary": {
+        "zh-CN": "12 月 14 日报道中的部分高中。新东方也列出十一国际部 1 份。",
+        "en-US": "Selected schools in the Dec 14 report. New Oriental also reports one at BNDS."
+      },
+      "references": [
+        {
+          "url": "https://so.qq.com/isearch?tab=weixin_article&query=%E7%BE%8E%E6%9C%AC%2027%20fall%EF%BD%9C%E5%9B%BD%E9%99%85%E9%83%A8%E7%AC%AC%E4%B8%80%E6%B3%A2%E5%BD%95%E5%8F%96%E6%B1%87%E6%80%BB%EF%BC%81",
+          "label": {
+            "zh-CN": "首都公立国际部 · 公众号标题检索",
+            "en-US": "Beijing public international divisions · WeChat title search"
+          }
+        },
+        {
+          "url": "https://liuxue.xdf.cn/blog/blog_8128444.shtml",
+          "label": {
+            "zh-CN": "北京新东方 · 截至 12 月 14 日",
+            "en-US": "Beijing New Oriental · Dec 14 figures"
+          }
+        }
+      ]
+    },
+    {
+      "origin": "SH",
+      "year": 2027,
+      "school": "caltech",
+      "round": "REA",
+      "countsByHighSchool": {
+        "shsid": 1
+      },
+      "publisher": "翰林国际教育",
+      "url": "https://www.hanlin.com/archives/1300317",
+      "summary": {
+        "zh-CN": "12 月 14 日报道中的部分高中。",
+        "en-US": "Selected schools in the Dec 14 report."
+      },
+      "references": []
+    },
+    {
+      "origin": "BJ",
+      "year": 2027,
+      "school": "hopkins",
+      "round": "ED",
+      "countsByHighSchool": {
+        "101id": 1,
+        "sdsz": 2,
+        "icc": 1
+      },
+      "publisher": "翰林国际教育",
+      "url": "https://www.hanlin.com/archives/1300317",
+      "summary": {
+        "zh-CN": "12 月 14 日报道中的部分高中。公众号「首都公立国际部」也列出一零一中 ID 的相同数字。新东方列一零一中 ID 1 份、实验国际部 2 份、人大附 ICC 1 份。",
+        "en-US": "Selected schools in the Dec 14 report. The WeChat roundup on Beijing public schools reports the same count for 101 ID. New Oriental lists one each at 101 ID and ICC and two at SDSZ."
+      },
+      "references": [
+        {
+          "url": "https://so.qq.com/isearch?tab=weixin_article&query=%E7%BE%8E%E6%9C%AC%2027%20fall%EF%BD%9C%E5%9B%BD%E9%99%85%E9%83%A8%E7%AC%AC%E4%B8%80%E6%B3%A2%E5%BD%95%E5%8F%96%E6%B1%87%E6%80%BB%EF%BC%81",
+          "label": {
+            "zh-CN": "首都公立国际部 · 公众号标题检索",
+            "en-US": "Beijing public international divisions · WeChat title search"
+          }
+        },
+        {
+          "url": "https://liuxue.xdf.cn/blog/blog_8128444.shtml",
+          "label": {
+            "zh-CN": "北京新东方 · 截至 12 月 14 日",
+            "en-US": "Beijing New Oriental · Dec 14 figures"
+          }
+        }
+      ]
+    },
+    {
+      "origin": "SH",
+      "year": 2027,
+      "school": "hopkins",
+      "round": "ED",
+      "countsByHighSchool": {
+        "pinghe": 1,
+        "wfl": 2,
+        "star": 1,
+        "ghca": 1
+      },
+      "publisher": "翰林国际教育",
+      "url": "https://www.hanlin.com/archives/1300317",
+      "summary": {
+        "zh-CN": "12 月 14 日报道中的部分高中。",
+        "en-US": "Selected schools in the Dec 14 report."
+      },
+      "references": []
+    },
+    {
+      "origin": "BJ",
+      "year": 2027,
+      "school": "cmu",
+      "round": "ED",
+      "countsByHighSchool": {
+        "101id": 1,
+        "bnds": 2,
+        "shsbnu": 1
+      },
+      "publisher": "翰林国际教育",
+      "url": "https://www.hanlin.com/archives/1300317",
+      "summary": {
+        "zh-CN": "12 月 14 日报道中的部分高中。括号中为同日公众号「首都公立国际部」的统计，保留两个版本。新东方另列一零一中 ID 1 份、十一国际部 1 份。",
+        "en-US": "Selected schools in the Dec 14 report. Parentheses show differing counts from a same-day WeChat report on Beijing public schools. New Oriental reports one each at 101 ID and BNDS."
+      },
+      "references": [
+        {
+          "url": "https://so.qq.com/isearch?tab=weixin_article&query=%E7%BE%8E%E6%9C%AC%2027%20fall%EF%BD%9C%E5%9B%BD%E9%99%85%E9%83%A8%E7%AC%AC%E4%B8%80%E6%B3%A2%E5%BD%95%E5%8F%96%E6%B1%87%E6%80%BB%EF%BC%81",
+          "label": {
+            "zh-CN": "首都公立国际部 · 公众号标题检索",
+            "en-US": "Beijing public international divisions · WeChat title search"
+          }
+        },
+        {
+          "url": "https://liuxue.xdf.cn/blog/blog_8128444.shtml",
+          "label": {
+            "zh-CN": "北京新东方 · 截至 12 月 14 日",
+            "en-US": "Beijing New Oriental · Dec 14 figures"
+          }
+        }
+      ],
+      "alternateCounts": {
+        "bnds": 3
+      }
+    },
+    {
+      "origin": "SH",
+      "year": 2027,
+      "school": "cmu",
+      "round": "ED",
+      "countsByHighSchool": {
+        "pinghe": 3,
+        "star": 6,
+        "wfl": 3,
+        "wlsa": 3,
+        "shsid": 2,
+        "ykpao": 1,
+        "qibao": 1
+      },
+      "publisher": "翰林国际教育",
+      "url": "https://www.hanlin.com/archives/1300317",
+      "summary": {
+        "zh-CN": "翰林 12 月 14 日统计平和 3 份，远播 12 月 17 日列出 4 份。两次统计覆盖同一批次，不相加。",
+        "en-US": "Hanlin reported 3 Pinghe offers on Dec 14 and 114Study listed 4 on Dec 17. The two counts cover the same round and should not be added."
+      },
+      "references": [
+        {
+          "url": "https://guoji.114study.com/school/phsy/news/32454/",
+          "label": {
+            "zh-CN": "远播 · 12 月 17 日平和首波录取",
+            "en-US": "114Study · Dec 17 Pinghe roundup"
+          }
+        }
+      ],
+      "alternateCounts": {
+        "pinghe": 4
+      }
+    },
+    {
+      "origin": "BJ",
+      "year": 2027,
+      "school": "uva",
+      "round": "ED",
+      "countsByHighSchool": {
+        "101id": 2,
+        "sdsz": 1,
+        "icc": 2,
+        "shsbnu": 1
+      },
+      "publisher": "翰林国际教育",
+      "url": "https://www.hanlin.com/archives/1300317",
+      "summary": {
+        "zh-CN": "12 月 14 日报道中的部分高中。公众号「首都公立国际部」也列出一零一中 ID 的相同数字。新东方也列一零一中 ID 2 份、实验国际部 1 份、人大附 ICC 2 份。",
+        "en-US": "Selected schools in the Dec 14 report. The WeChat roundup on Beijing public schools reports the same count for 101 ID. New Oriental also lists two each at 101 ID and ICC and one at SDSZ."
+      },
+      "references": [
+        {
+          "url": "https://so.qq.com/isearch?tab=weixin_article&query=%E7%BE%8E%E6%9C%AC%2027%20fall%EF%BD%9C%E5%9B%BD%E9%99%85%E9%83%A8%E7%AC%AC%E4%B8%80%E6%B3%A2%E5%BD%95%E5%8F%96%E6%B1%87%E6%80%BB%EF%BC%81",
+          "label": {
+            "zh-CN": "首都公立国际部 · 公众号标题检索",
+            "en-US": "Beijing public international divisions · WeChat title search"
+          }
+        },
+        {
+          "url": "https://liuxue.xdf.cn/blog/blog_8128444.shtml",
+          "label": {
+            "zh-CN": "北京新东方 · 截至 12 月 14 日",
+            "en-US": "Beijing New Oriental · Dec 14 figures"
+          }
+        }
+      ]
+    },
+    {
+      "origin": "SH",
+      "year": 2027,
+      "school": "uva",
+      "round": "ED",
+      "countsByHighSchool": {
+        "pinghe": 1,
+        "wlsa": 1,
+        "star": 1,
+        "qibao": 1
+      },
+      "publisher": "翰林国际教育",
+      "url": "https://www.hanlin.com/archives/1300317",
+      "summary": {
+        "zh-CN": "12 月 14 日报道中的部分高中。",
+        "en-US": "Selected schools in the Dec 14 report."
+      },
+      "references": []
+    },
+    {
+      "origin": "BJ",
+      "year": 2027,
+      "school": "usc",
+      "round": "ED",
+      "countsByHighSchool": {
+        "sdsz": 1,
+        "icc": 3,
+        "bnds": 6
+      },
+      "publisher": "翰林国际教育",
+      "url": "https://www.hanlin.com/archives/1300317",
+      "summary": {
+        "zh-CN": "12 月 14 日报道中的部分高中。实验国际部的另一统计来自公众号「首都公立国际部」，十一国际部的另一统计来自新东方。新东方另列十一国际部 4 份，实验国际部 1 份、人大附 ICC 3 份。",
+        "en-US": "Dec 14 school figures. The alternative SDSZ count is from the WeChat roundup and the alternative BNDS count is from New Oriental. New Oriental lists four at BNDS, one at SDSZ and three at ICC."
+      },
+      "references": [
+        {
+          "url": "https://so.qq.com/isearch?tab=weixin_article&query=%E7%BE%8E%E6%9C%AC%2027%20fall%EF%BD%9C%E5%9B%BD%E9%99%85%E9%83%A8%E7%AC%AC%E4%B8%80%E6%B3%A2%E5%BD%95%E5%8F%96%E6%B1%87%E6%80%BB%EF%BC%81",
+          "label": {
+            "zh-CN": "首都公立国际部 · 公众号标题检索",
+            "en-US": "Beijing public international divisions · WeChat title search"
+          }
+        },
+        {
+          "url": "https://liuxue.xdf.cn/blog/blog_8128444.shtml",
+          "label": {
+            "zh-CN": "北京新东方 · 截至 12 月 14 日",
+            "en-US": "Beijing New Oriental · Dec 14 figures"
+          }
+        }
+      ],
+      "alternateCounts": {
+        "sdsz": 2,
+        "bnds": 4
+      }
+    },
+    {
+      "origin": "SH",
+      "year": 2027,
+      "school": "usc",
+      "round": "ED",
+      "countsByHighSchool": {
+        "pinghe": 12,
+        "wenqi": 9,
+        "wfl": 6,
+        "star": 5,
+        "ykpao": 4,
+        "wlsa": 4,
+        "qibao": 3,
+        "jianping": 2,
+        "shsid": 1
+      },
+      "publisher": "翰林国际教育",
+      "url": "https://www.hanlin.com/archives/1300317",
+      "summary": {
+        "zh-CN": "12 月 14 日报道中的部分高中。",
+        "en-US": "Selected schools in the Dec 14 report."
+      },
+      "references": []
+    },
+    {
+      "origin": "BJ",
+      "year": 2027,
+      "school": "washu",
+      "round": "ED I",
+      "countsByHighSchool": {
+        "101id": 3,
+        "sdsz": 3,
+        "icc": 2,
+        "bnds": 3,
+        "shsbnu": 2
+      },
+      "publisher": "翰林国际教育",
+      "url": "https://www.hanlin.com/archives/1300314",
+      "summary": {
+        "zh-CN": "12 月 14 日报道中的部分高中。括号中为同日公众号「首都公立国际部」的统计，保留两个版本。新东方也列一零一中 ID、实验国际部、人大附 ICC 各 3 份，十一国际部 4 份。",
+        "en-US": "Selected schools in the Dec 14 report. Parentheses show differing counts from a same-day WeChat report on Beijing public schools. New Oriental lists three each at 101 ID, SDSZ and ICC, plus four at BNDS."
+      },
+      "references": [
+        {
+          "url": "https://so.qq.com/isearch?tab=weixin_article&query=%E7%BE%8E%E6%9C%AC%2027%20fall%EF%BD%9C%E5%9B%BD%E9%99%85%E9%83%A8%E7%AC%AC%E4%B8%80%E6%B3%A2%E5%BD%95%E5%8F%96%E6%B1%87%E6%80%BB%EF%BC%81",
+          "label": {
+            "zh-CN": "首都公立国际部 · 公众号标题检索",
+            "en-US": "Beijing public international divisions · WeChat title search"
+          }
+        },
+        {
+          "url": "https://liuxue.xdf.cn/blog/blog_8128444.shtml",
+          "label": {
+            "zh-CN": "北京新东方 · 截至 12 月 14 日",
+            "en-US": "Beijing New Oriental · Dec 14 figures"
+          }
+        }
+      ],
+      "alternateCounts": {
+        "icc": 3,
+        "bnds": 4
+      }
+    },
+    {
+      "origin": "SH",
+      "year": 2027,
+      "school": "washu",
+      "round": "ED I",
+      "countsByHighSchool": {
+        "pinghe": 2,
+        "star": 4,
+        "wfl": 2,
+        "ykpao": 2,
+        "wlsa": 1,
+        "qibao": 1
+      },
+      "publisher": "翰林国际教育",
+      "url": "https://www.hanlin.com/archives/1300314",
+      "summary": {
+        "zh-CN": "翰林 12 月 14 日统计平和 2 份，远播 12 月 17 日列出 3 份。两次统计覆盖同一批次，不相加。",
+        "en-US": "Hanlin reported 2 Pinghe offers on Dec 14 and 114Study listed 3 on Dec 17. The two counts cover the same round and should not be added."
+      },
+      "references": [
+        {
+          "url": "https://guoji.114study.com/school/phsy/news/32454/",
+          "label": {
+            "zh-CN": "远播 · 12 月 17 日平和首波录取",
+            "en-US": "114Study · Dec 17 Pinghe roundup"
+          }
+        }
+      ],
+      "alternateCounts": {
+        "pinghe": 3
+      }
     },
     {
       "origin": "BJ",
@@ -135,8 +1280,8 @@
       "publisher": "优弗留学",
       "url": "https://www.youfuliuxue.com/mbsy/38399.html",
       "summary": {
-        "zh-CN": "12 月 11 日优弗与翰林的统计有差异。翰林列出人大附 ICC 3 份、十一国际部 1 份。",
-        "en-US": "Counts follow Youfu on Dec 11. Hanlin’s snapshot that day lists three at RDFZ ICC and one at Beijing National Day School."
+        "zh-CN": "12 月 11 日优弗与翰林的统计有差异。翰林列出人大附 ICC 3 份、十一国际部 1 份。新东方 12 月 14 日的统计与优弗一致。",
+        "en-US": "Counts follow Youfu on Dec 11. Hanlin’s snapshot that day lists three at RDFZ ICC and one at Beijing National Day School. New Oriental’s Dec 14 counts agree with Youfuliu."
       },
       "references": [
         {
@@ -144,6 +1289,13 @@
           "label": {
             "zh-CN": "翰林 · 12 月 11 日",
             "en-US": "Hanlin · Dec 11"
+          }
+        },
+        {
+          "url": "https://liuxue.xdf.cn/blog/blog_8128444.shtml",
+          "label": {
+            "zh-CN": "北京新东方 · 截至 12 月 14 日",
+            "en-US": "Beijing New Oriental · Dec 14 figures"
           }
         }
       ],
@@ -185,6 +1337,1930 @@
     }
   ],
   "profiles": [
+    {
+      "id": "early27-cn-sociology-dartmouth",
+      "year": 2027,
+      "origin": "CN",
+      "sourceType": "agency",
+      "publisher": "新东方前途出国",
+      "focus": {
+        "zh-CN": "社会学、性别研究与戏剧",
+        "en-US": "Sociology, gender studies and theater"
+      },
+      "summary": {
+        "zh-CN": "国内国际部学生原先偏向经济与商科。在巴布森学院参加创业夏校后，更想了解人们为何受到差别对待，转向社会学。申请团队位于北京，报道没有指明高中所在城市。",
+        "en-US": "A student in a mainland international division shifted from business toward sociology after a Babson entrepreneurship summer program. The advising team was in Beijing, but the school location was not specified."
+      },
+      "offers": [
+        {
+          "school": "dartmouth",
+          "sources": [
+            "https://liuxue.xdf.cn/blog/blog_8130074.shtml"
+          ],
+          "newEarly": true,
+          "round": "ED"
+        }
+      ],
+      "majorIds": [
+        "sociology"
+      ],
+      "curriculum": "AP",
+      "grades": "GPA 3.9+",
+      "tests": "SAT 1540+ · TOEFL 5.5+",
+      "coursework": {
+        "zh-CN": "十年级进入 AP 体系，报道列出 7 门 AP，未逐科披露成绩。",
+        "en-US": "Entered an AP program in grade ten. Seven AP subjects were reported without individual scores."
+      },
+      "research": {
+        "zh-CN": "长期观察漫展中的角色扮演者，探讨跨性别角色扮演与性别表达、心理特征的关系。十一年级获 Pioneer 项目录取后主动退出，未将该项目计作已完成研究。",
+        "en-US": "Studied cosplay at conventions, exploring how playing characters of another gender relates to self-expression and psychological traits. Withdrew from Pioneer after acceptance in grade eleven."
+      },
+      "activities": {
+        "zh-CN": "共同创办戏剧社，组建学校首支男子篮球队，发起线上互助平台和社会正义社团。为视障跑者陪跑，参与筹办北京国际高中生交流峰会，并在中国联通实习。",
+        "en-US": "Co-founded a drama club, started the first boys’ basketball team and organized an online support platform and a social justice club. Guided runners with visual impairments, helped organize a Beijing student summit and interned at China Unicom."
+      },
+      "application": {
+        "zh-CN": "主文书从花木兰的故事切入，讨论人们赞美这一角色时隐含的性别期待。Why Dartmouth 借校名双关，把自己的表达习惯与演讲、辩论和戏剧资源联系起来。另一篇补充文书写如何邀请社区成员共同创作和登台。戏剧作品集突出经典改编、即兴表演和观众互动。",
+        "en-US": "The main essay examined gender expectations behind admiration for Mulan. A wordplay on Dartmouth connected speaking style to campus debate, public speaking and theater. Another supplement explored collaborative performance with community members. Portfolio notes covered adaptations, improvisation and audience participation."
+      }
+    },
+    {
+      "id": "early27-cn-amc-emory",
+      "year": 2027,
+      "origin": "CN",
+      "sourceType": "agency",
+      "publisher": "新东方前途出国",
+      "focus": {
+        "zh-CN": "数学与 AMC 竞赛",
+        "en-US": "Mathematics and AMC"
+      },
+      "summary": {
+        "zh-CN": "国内国际学校美高课程学生获埃默里数学方向 ED I 录取。按 2026 年 12 月发布的当轮录取归入 2027 Fall。",
+        "en-US": "An international school student in mainland China followed a US high school program and was admitted for mathematics. The intake is inferred from the December 2026 ED I announcement."
+      },
+      "offers": [
+        {
+          "school": "emory",
+          "sources": [
+            "https://liuxue.xdf.cn/blog/case_8126968.shtml"
+          ],
+          "newEarly": true,
+          "round": "ED I"
+        }
+      ],
+      "majorIds": [
+        "math"
+      ],
+      "tests": "SAT 1560 · TOEFL 5.5",
+      "coursework": {
+        "zh-CN": "原文列出 7 门 AP 并使用字母 A 描述成绩，未提供 AP 统考分数。托福版本未注明。",
+        "en-US": "The source describes seven AP subjects using letter grades. It provides no numeric AP exam scores or TOEFL version."
+      },
+      "courseworkLabel": {
+        "zh-CN": "美高课程，含 AP",
+        "en-US": "US high school program with AP"
+      },
+      "honors": {
+        "zh-CN": "AMC 数学竞赛全球前 5%，未注明组别及年份。",
+        "en-US": "Reported top 5% worldwide in AMC mathematics. Division and year were not given."
+      },
+      "application": {
+        "zh-CN": "结合 AP 课程和 AMC 表现确定数学方向，筛选能反映学术探索与团队合作的活动。未披露文书题目。",
+        "en-US": "Chose mathematics based on AP work and AMC performance, then prioritized activities showing academic exploration and teamwork. Essay topics were not disclosed."
+      },
+      "curriculum": "AP"
+    },
+    {
+      "id": "fall27-sh-geophysics-ucl",
+      "year": 2027,
+      "origin": "SH",
+      "sourceType": "agency",
+      "publisher": "优弗留学",
+      "focus": {
+        "zh-CN": "地球物理学",
+        "en-US": "Geophysics"
+      },
+      "summary": {
+        "zh-CN": "上海国际学校学生获伦敦大学学院地球物理方向录取。依 2026 年 12 月发布的录取消息推定入学季，原文未明示入学年份。",
+        "en-US": "A Shanghai international school student received a UCL geophysics offer. The intake is inferred from the December 2026 announcement, which did not explicitly name the entry year."
+      },
+      "offers": [
+        {
+          "school": "ucl",
+          "sources": [
+            "https://www.youfuliuxue.com/p/38402.html"
+          ],
+          "sourceEntry": 1,
+          "route": {
+            "zh-CN": "英国本科 · 12 月公布",
+            "en-US": "UK undergraduate offer · December"
+          }
+        }
+      ],
+      "majorIds": [
+        "earth"
+      ],
+      "curriculum": "IB",
+      "grades": {
+        "zh-CN": "IB 预估 40/42",
+        "en-US": "Predicted IB 40/42"
+      },
+      "tests": "SAT 1550+ · TOEFL 110+"
+    },
+    {
+      "id": "early27-shsid-nyu",
+      "year": 2027,
+      "origin": "SH",
+      "sourceType": "agency",
+      "publisher": "学美留学",
+      "focus": {
+        "zh-CN": "本科录取 · 专业未披露",
+        "en-US": "Undergraduate admission · Field not reported"
+      },
+      "summary": {
+        "zh-CN": "学美公布的五位纽约大学早申录取生中，第四位就读上海中学国际部。报道未注明校区、学院或个人课程体系。",
+        "en-US": "The fourth of five NYU early admits listed by CEDCA attended Shanghai High School International Division. Campus, college and individual curriculum were not specified."
+      },
+      "offers": [
+        {
+          "school": "nyu",
+          "sources": [
+            "https://wap.cedca.cn/dongtai/2183.html"
+          ],
+          "sourceEntry": 9,
+          "newEarly": true,
+          "route": {
+            "zh-CN": "早申 · 未注明具体轮次",
+            "en-US": "Early admission · Round unspecified"
+          }
+        }
+      ],
+      "highSchool": "shsid"
+    },
+    {
+      "id": "early27-ykpao-nyu",
+      "year": 2027,
+      "origin": "SH",
+      "sourceType": "agency",
+      "publisher": "学美留学",
+      "focus": {
+        "zh-CN": "本科录取 · 专业未披露",
+        "en-US": "Undergraduate admission · Field not reported"
+      },
+      "summary": {
+        "zh-CN": "纽约大学早申名单第五位来自上海民办包玉刚实验学校。原文只列出高中，未披露个人 IB 成绩或申请专业。",
+        "en-US": "The fifth NYU early admit in the bulletin attended YK Pao School in Shanghai. No individual IB score or intended major was published."
+      },
+      "offers": [
+        {
+          "school": "nyu",
+          "sources": [
+            "https://wap.cedca.cn/dongtai/2183.html"
+          ],
+          "sourceEntry": 10,
+          "newEarly": true,
+          "route": {
+            "zh-CN": "早申 · 未注明具体轮次",
+            "en-US": "Early admission · Round unspecified"
+          }
+        }
+      ],
+      "highSchool": "ykpao"
+    },
+    {
+      "id": "fall27-bj-public-psu-3",
+      "year": 2027,
+      "origin": "BJ",
+      "sourceType": "agency",
+      "publisher": "学美留学",
+      "focus": {
+        "zh-CN": "公立国际部 · 宾州州立名单第 3 位",
+        "en-US": "Public school international division · Penn State entry 3"
+      },
+      "summary": {
+        "zh-CN": "12 月 15 日宾州州立大学名单中第三位申请者来自北京公立高中国际部。两天后的汇总再次列出该生，按同一份录取计。具体高中、校区和专业未披露。",
+        "en-US": "The third Penn State entry on Dec 15 lists a Beijing public high school international division. The Dec 17 recap repeats the same entry. The school, campus and program were not named."
+      },
+      "offers": [
+        {
+          "school": "penn-state",
+          "sources": [
+            "https://wap.cedca.cn/dongtai/2180.html"
+          ],
+          "sourceEntry": 7,
+          "route": {
+            "zh-CN": "12 月公布 · 轮次未核实",
+            "en-US": "December announcement · Round unspecified"
+          }
+        }
+      ],
+      "references": [
+        {
+          "label": {
+            "zh-CN": "学美 · 12 月 17 日汇总",
+            "en-US": "CEDCA · Dec 17 roundup"
+          },
+          "url": "https://wap.cedca.cn/dongtai/2183.html"
+        }
+      ]
+    },
+    {
+      "id": "fall27-bj-public-psu-6",
+      "year": 2027,
+      "origin": "BJ",
+      "sourceType": "agency",
+      "publisher": "学美留学",
+      "focus": {
+        "zh-CN": "公立国际部 · 宾州州立名单第 6 位",
+        "en-US": "Public school international division · Penn State entry 6"
+      },
+      "summary": {
+        "zh-CN": "12 月 15 日宾州州立大学名单中第六位申请者来自北京公立高中国际部。两天后的汇总再次列出该生，按同一份录取计。具体高中、校区和专业未披露。",
+        "en-US": "The sixth Penn State entry on Dec 15 lists a Beijing public high school international division. The Dec 17 recap repeats the same entry. The school, campus and program were not named."
+      },
+      "offers": [
+        {
+          "school": "penn-state",
+          "sources": [
+            "https://wap.cedca.cn/dongtai/2180.html"
+          ],
+          "sourceEntry": 10,
+          "route": {
+            "zh-CN": "12 月公布 · 轮次未核实",
+            "en-US": "December announcement · Round unspecified"
+          }
+        }
+      ],
+      "references": [
+        {
+          "label": {
+            "zh-CN": "学美 · 12 月 17 日汇总",
+            "en-US": "CEDCA · Dec 17 roundup"
+          },
+          "url": "https://wap.cedca.cn/dongtai/2183.html"
+        }
+      ]
+    },
+    {
+      "id": "fall27-gz-data-ucl",
+      "year": 2027,
+      "origin": "CN",
+      "sourceType": "agency",
+      "publisher": "明德立人",
+      "focus": {
+        "zh-CN": "数据科学",
+        "en-US": "Data science"
+      },
+      "summary": {
+        "zh-CN": "广州高中学生获伦敦大学学院数据科学方向录取。三项成绩均按原文保留下限，GPA 未注明满分或加权方式。",
+        "en-US": "A Guangzhou high school student received an offer in data science at UCL. All three results are lower bounds. The GPA scale and weighting were not given."
+      },
+      "offers": [
+        {
+          "school": "ucl",
+          "sources": [
+            "https://www.middlebury.cn/luqujiebao/28213.html"
+          ],
+          "sourceEntry": 1,
+          "route": {
+            "zh-CN": "英国本科 · 12 月公布",
+            "en-US": "UK undergraduate offer · December"
+          }
+        }
+      ],
+      "tests": "SAT 1500+ · TOEFL 5+",
+      "grades": "GPA 4.6+",
+      "majorIds": [
+        "data"
+      ]
+    },
+    {
+      "id": "early27-woodside-nyu",
+      "year": 2027,
+      "origin": "US",
+      "sourceType": "agency",
+      "publisher": "学美留学",
+      "focus": {
+        "zh-CN": "本科录取 · 专业未披露",
+        "en-US": "Undergraduate admission · Field not reported"
+      },
+      "summary": {
+        "zh-CN": "该生就读于美国 Woodside Priory School，列在学美本轮纽约大学早申名单首位。报道未细分学院或专业。",
+        "en-US": "A Woodside Priory School student appears first in the NYU section of the December bulletin. The college and major were not specified."
+      },
+      "offers": [
+        {
+          "school": "nyu",
+          "sources": [
+            "https://wap.cedca.cn/dongtai/2183.html"
+          ],
+          "sourceEntry": 6,
+          "newEarly": true,
+          "route": {
+            "zh-CN": "早申 · 未注明具体轮次",
+            "en-US": "Early admission · Round unspecified"
+          }
+        }
+      ],
+      "highSchool": "woodside-priory"
+    },
+    {
+      "id": "early27-us-nyu-cedca",
+      "year": 2027,
+      "origin": "US",
+      "sourceType": "agency",
+      "publisher": "学美留学",
+      "focus": {
+        "zh-CN": "本科录取 · 专业未披露",
+        "en-US": "Undergraduate admission · Field not reported"
+      },
+      "summary": {
+        "zh-CN": "纽约大学名单第二位申请者就读于美国高中，未公开学校名称。与同一名单首位具名高中的申请者分开列出。",
+        "en-US": "The second NYU entry lists a US high school without naming it. The bulletin lists this student separately from the Woodside Priory admit."
+      },
+      "offers": [
+        {
+          "school": "nyu",
+          "sources": [
+            "https://wap.cedca.cn/dongtai/2183.html"
+          ],
+          "sourceEntry": 7,
+          "newEarly": true,
+          "route": {
+            "zh-CN": "早申 · 未注明具体轮次",
+            "en-US": "Early admission · Round unspecified"
+          }
+        }
+      ]
+    },
+    {
+      "id": "early27-us-columbia-cedca",
+      "year": 2027,
+      "origin": "US",
+      "sourceType": "agency",
+      "publisher": "学美留学",
+      "focus": {
+        "zh-CN": "本科录取 · 专业未披露",
+        "en-US": "Undergraduate admission · Field not reported"
+      },
+      "summary": {
+        "zh-CN": "学美 12 月 17 日新增的一位哥伦比亚大学早申录取生就读于美国高中，未披露具体学校或专业。",
+        "en-US": "The Dec 17 release identifies a US high school student admitted early to Columbia. The school and field were not named."
+      },
+      "offers": [
+        {
+          "school": "columbia",
+          "sources": [
+            "https://wap.cedca.cn/dongtai/2183.html"
+          ],
+          "sourceEntry": 2,
+          "newEarly": true,
+          "route": {
+            "zh-CN": "早申 · 未注明具体轮次",
+            "en-US": "Early admission · Round unspecified"
+          }
+        }
+      ]
+    },
+    {
+      "id": "early27-us-usc-cedca",
+      "year": 2027,
+      "origin": "US",
+      "sourceType": "agency",
+      "publisher": "学美留学",
+      "focus": {
+        "zh-CN": "本科录取 · 专业未披露",
+        "en-US": "Undergraduate admission · Field not reported"
+      },
+      "summary": {
+        "zh-CN": "南加州大学三位录取生中的第二位就读于美国高中。12 月 15 日的首报将该组录取列入 ED1。",
+        "en-US": "The second of three USC admits attended a US high school. The initial Dec 15 bulletin places this group in ED I."
+      },
+      "offers": [
+        {
+          "school": "usc",
+          "sources": [
+            "https://wap.cedca.cn/dongtai/2180.html"
+          ],
+          "sourceEntry": 3,
+          "newEarly": true,
+          "round": "ED I"
+        }
+      ]
+    },
+    {
+      "id": "early27-intl-nyu-cedca",
+      "year": 2027,
+      "origin": "UN",
+      "sourceType": "agency",
+      "publisher": "学美留学",
+      "focus": {
+        "zh-CN": "本科录取 · 专业未披露",
+        "en-US": "Undergraduate admission · Field not reported"
+      },
+      "summary": {
+        "zh-CN": "纽约大学名单第三位来自一所国际学校。报道未说明就读地区，与第五位包玉刚学生分列。",
+        "en-US": "The third NYU applicant attended an international school in an unspecified location. This is a separate entry from the fifth student at YK Pao."
+      },
+      "offers": [
+        {
+          "school": "nyu",
+          "sources": [
+            "https://wap.cedca.cn/dongtai/2183.html"
+          ],
+          "sourceEntry": 8,
+          "newEarly": true,
+          "route": {
+            "zh-CN": "早申 · 未注明具体轮次",
+            "en-US": "Early admission · Round unspecified"
+          }
+        }
+      ]
+    },
+    {
+      "id": "early27-ib-school-usc",
+      "year": 2027,
+      "origin": "UN",
+      "sourceType": "agency",
+      "publisher": "学美留学",
+      "focus": {
+        "zh-CN": "本科录取 · 专业未披露",
+        "en-US": "Undergraduate admission · Field not reported"
+      },
+      "summary": {
+        "zh-CN": "南加州大学名单第三位就读于开设 IB 的学校。来源未说明本人是否修读 IBDP，暂不归入 IB 学生。",
+        "en-US": "The third USC admit attended an IB school. The bulletin did not establish individual diploma enrollment."
+      },
+      "offers": [
+        {
+          "school": "usc",
+          "sources": [
+            "https://wap.cedca.cn/dongtai/2180.html"
+          ],
+          "sourceEntry": 4,
+          "newEarly": true,
+          "round": "ED I"
+        }
+      ]
+    },
+    {
+      "id": "early27-landwave-cmu",
+      "year": 2027,
+      "origin": "UN",
+      "sourceType": "agency",
+      "publisher": "澜大教育",
+      "focus": {
+        "zh-CN": "本科录取 · 专业未披露",
+        "en-US": "Undergraduate admission · Field not reported"
+      },
+      "summary": {
+        "zh-CN": "澜大 12 月 17 日刊登了学员家庭报喜的消息，明确为卡内基梅隆大学 ED 本科录取。文中介绍的语言要求属于院校信息，未列个人成绩。",
+        "en-US": "Landwave published a family report of a Carnegie Mellon ED offer on Dec 17. The article gives university language requirements without reporting individual scores."
+      },
+      "offers": [
+        {
+          "school": "cmu",
+          "sources": [
+            "https://m.landwave.cn/toefl_news/8168"
+          ],
+          "newEarly": true,
+          "round": "ED"
+        }
+      ]
+    },
+    {
+      "id": "fall27-hd-northwestern",
+      "year": 2027,
+      "origin": "UN",
+      "sourceType": "agency",
+      "publisher": "澜大教育",
+      "focus": {
+        "zh-CN": "本科录取 · 专业未披露",
+        "en-US": "Undergraduate admission · Field not reported"
+      },
+      "summary": {
+        "zh-CN": "12 月 18 日报道确认赫德学校一名学生获西北大学本科录取。未注明校区和轮次，文中的 SAT 与 ACT 区间来自往届大学统计。",
+        "en-US": "A Dec 18 bulletin reports a Northwestern offer to an HD Schools student without specifying the campus or round. The SAT and ACT ranges in the article refer to an earlier cohort."
+      },
+      "offers": [
+        {
+          "school": "northwestern",
+          "sources": [
+            "https://m.landwave.cn/zx_news/8175"
+          ],
+          "route": {
+            "zh-CN": "12 月公布 · 轮次未核实",
+            "en-US": "December announcement · Round unspecified"
+          }
+        }
+      ]
+    },
+    {
+      "id": "early27-math-lighting-mit",
+      "year": 2027,
+      "origin": "US",
+      "sourceType": "school",
+      "publisher": "Chaminade High School",
+      "focus": {
+        "zh-CN": "组合数学与舞台灯光设计",
+        "en-US": "Combinatorics and stage lighting"
+      },
+      "summary": {
+        "zh-CN": "校方报道，这位学生在校内数学研究项目连续学习三年，12 月 1 日获 MIT 四年全额奖学金。数学与灯光设计是高中经历，学校未披露本科专业。",
+        "en-US": "The school reported three years in its math research program and a four-year MIT scholarship on Dec 1. Mathematics and lighting describe high school work. The intended degree was not reported."
+      },
+      "offers": [
+        {
+          "school": "mit",
+          "sources": [
+            "https://www.chaminade-hs.org/news/from-freeport-to-mit-nick-pozo-27-earns-full-scholarship-through-questbridge/"
+          ],
+          "newEarly": true,
+          "route": {
+            "zh-CN": "QuestBridge 提前录取",
+            "en-US": "QuestBridge National College Match"
+          }
+        }
+      ],
+      "highSchool": "chaminade-ny",
+      "curriculum": "AP",
+      "tests": "AP Calculus AB 5 · AP Calculus BC 5",
+      "coursework": {
+        "zh-CN": "自学预备微积分，将数学修课进度提前一学年。",
+        "en-US": "Studied precalculus independently to move a year ahead in math."
+      },
+      "research": {
+        "zh-CN": "研究有理 Dyck 路径，在校内新设的数学系列讲座做首场报告。校方预告次年 1 月将在 Joint Mathematics Meetings 展示成果。",
+        "en-US": "Investigated rational Dyck paths and delivered the inaugural school math lecture. A presentation at the Joint Mathematics Meetings was scheduled for January."
+      },
+      "honors": {
+        "zh-CN": "高中前两年即获 AP Scholar with Distinction，参加数学建模竞赛。",
+        "en-US": "Earned AP Scholar with Distinction within two years and competed in mathematical modeling."
+      },
+      "activities": {
+        "zh-CN": "担任剧组灯光负责人三年，自学 CAD、焊接与电路设计，制作成本较低的剧场照明设备。共同主持数学社和校数学队，四年持续参与戏剧社及社区服务。",
+        "en-US": "Led stage lighting for three years, learning CAD, soldering and circuit design to build affordable theater lights. Co-led the math club and team and spent four years in drama and community service."
+      }
+    },
+    {
+      "id": "early27-ramsay-econ-harvard",
+      "year": 2027,
+      "origin": "US",
+      "sourceType": "media",
+      "publisher": "Hoodline",
+      "focus": {
+        "zh-CN": "经济学意向",
+        "en-US": "Intended economics"
+      },
+      "summary": {
+        "zh-CN": "该生计划到哈佛后学习经济学。报道列出 GPA 4.5，但未给满分或加权方式。",
+        "en-US": "The student plans to study economics at Harvard. The report gives a 4.5 GPA without specifying weighting or scale."
+      },
+      "offers": [
+        {
+          "school": "harvard",
+          "sources": [
+            "https://hoodline.com/2026/12/homeless-ramsay-high-senior-lands-four-year-harvard-scholarship-worth-360-000/"
+          ],
+          "newEarly": true,
+          "route": {
+            "zh-CN": "QuestBridge 提前录取",
+            "en-US": "QuestBridge National College Match"
+          }
+        }
+      ],
+      "highSchool": "ramsay",
+      "grades": "GPA 4.5",
+      "tests": "ACT 33/36",
+      "curriculum": "IB",
+      "majorIds": [
+        "economics"
+      ],
+      "coursework": {
+        "zh-CN": "在高中修读 IB 和大学课程，报道未说明是否攻读完整 IB 文凭。",
+        "en-US": "Took IB and college classes. Full diploma status was not specified."
+      },
+      "activities": {
+        "zh-CN": "参加校内社团、网球和保龄球活动。",
+        "en-US": "Participated in school clubs, tennis and bowling."
+      },
+      "honors": {
+        "zh-CN": "获四年全额奖学金。",
+        "en-US": "Received a four-year full scholarship."
+      },
+      "application": {
+        "zh-CN": "将哈佛列为匹配第一志愿，另列波士顿大学和埃默里大学。最终匹配哈佛。",
+        "en-US": "Ranked Harvard first on a list that also included Boston University and Emory. The match was with Harvard."
+      }
+    },
+    {
+      "id": "early27-bethlehem-health-bu",
+      "year": 2027,
+      "origin": "US",
+      "sourceType": "school",
+      "publisher": "Bethlehem Central School District",
+      "focus": {
+        "zh-CN": "健康科学意向",
+        "en-US": "Intended health science"
+      },
+      "summary": {
+        "zh-CN": "因多次到波士顿参加排球赛而熟悉这座城市，选校时看重波士顿大学的市区位置。获四年全额奖学金，计划学习健康科学。",
+        "en-US": "Volleyball tournaments introduced the student to Boston. The urban campus helped put BU on the list for health science. The match included a full four-year scholarship."
+      },
+      "offers": [
+        {
+          "school": "bu",
+          "sources": [
+            "https://www.bethlehemschools.org/bchs-senior-awarded-prestigious-questbridge-national-scholarship/"
+          ],
+          "newEarly": true,
+          "route": {
+            "zh-CN": "QuestBridge 提前录取",
+            "en-US": "QuestBridge National College Match"
+          }
+        }
+      ],
+      "highSchool": "bethlehem-central",
+      "majorIds": [
+        "health"
+      ],
+      "activities": {
+        "zh-CN": "七年级起参加校排球队。担任 ALANA 社团主席，并负责股票市场社的社交媒体。",
+        "en-US": "Played school volleyball from seventh grade, chaired the ALANA Club and managed social media for the Stock Market Club."
+      },
+      "honors": {
+        "zh-CN": "入选美国国家荣誉学会、数学荣誉学会和西班牙语荣誉学会。",
+        "en-US": "Joined the National, Math and Spanish honor societies."
+      },
+      "application": {
+        "zh-CN": "与升学顾问通过视频逐项复核申请材料，另就 FAFSA 和 CSS Profile 填报及更正向校方求助。",
+        "en-US": "Reviewed application materials with a counselor over video and sought guidance on FAFSA and correcting a CSS Profile entry."
+      }
+    },
+    {
+      "id": "early27-irvington-medicine-smith",
+      "year": 2027,
+      "origin": "US",
+      "sourceType": "media",
+      "publisher": "RLS Media",
+      "focus": {
+        "zh-CN": "医学预科兴趣与急诊志愿服务",
+        "en-US": "Pre-med interests and emergency department service"
+      },
+      "summary": {
+        "zh-CN": "计划未来读医学院。在急诊科做志愿者时，经人推荐申请史密斯学院的 Women of Distinction 访校项目，10 月到校了解课程和校园生活。",
+        "en-US": "A prospective medical student learned about the Smith Women of Distinction program while volunteering in an emergency department and visited campus in October."
+      },
+      "offers": [
+        {
+          "school": "smith",
+          "sources": [
+            "https://www.rlsmedia.com/article/what-winning-looks-irvington-scholars-earn-full-scholarships-princeton-smith-college"
+          ],
+          "sourceEntry": 1,
+          "newEarly": true,
+          "route": {
+            "zh-CN": "QuestBridge 提前录取",
+            "en-US": "QuestBridge National College Match"
+          }
+        }
+      ],
+      "highSchool": "irvington-nj",
+      "curriculum": "AP",
+      "grades": {
+        "zh-CN": "年级排名 3/397",
+        "en-US": "Class rank 3/397"
+      },
+      "coursework": {
+        "zh-CN": "修读 AP 化学、生物和微积分等课程，以及荣誉英语。",
+        "en-US": "Took AP chemistry, biology and calculus as well as honors English."
+      },
+      "activities": {
+        "zh-CN": "每周两次到医院急诊科服务，累计约 110 小时，负责引导患者和补充物资。在 JROTC 负责后勤，担任 Raiders 联合队长，并参加田径队。",
+        "en-US": "Volunteered twice a week for about 110 hours, escorting patients and restocking supplies. Led JROTC logistics, co-commanded Raiders and competed in track."
+      },
+      "honors": {
+        "zh-CN": "十一年级入选 QuestBridge College Prep Scholars，最终获四年全额奖学金。",
+        "en-US": "Selected as a College Prep Scholar in junior year and awarded a full four-year scholarship."
+      },
+      "application": {
+        "zh-CN": "10 月入围 National College Match，访校体验加深了对史密斯的兴趣，12 月匹配成功。",
+        "en-US": "Became a Match finalist in October. The campus visit reinforced interest in Smith before the December match."
+      }
+    },
+    {
+      "id": "early27-irvington-princeton",
+      "year": 2027,
+      "origin": "US",
+      "sourceType": "media",
+      "publisher": "RLS Media",
+      "focus": {
+        "zh-CN": "荣誉课程与申请文书准备",
+        "en-US": "Honors coursework and essay preparation"
+      },
+      "summary": {
+        "zh-CN": "该校 2027 届年级第一，在同一次采访中分享了逐步提高课程难度和提前准备文书的经历。未披露具体专业。",
+        "en-US": "The top-ranked senior in the class of 2027 described a progression to advanced coursework and an early start on essays. The intended major was not reported."
+      },
+      "offers": [
+        {
+          "school": "princeton",
+          "sources": [
+            "https://www.rlsmedia.com/article/what-winning-looks-irvington-scholars-earn-full-scholarships-princeton-smith-college"
+          ],
+          "sourceEntry": 2,
+          "newEarly": true,
+          "route": {
+            "zh-CN": "QuestBridge 提前录取",
+            "en-US": "QuestBridge National College Match"
+          }
+        }
+      ],
+      "highSchool": "irvington-nj",
+      "curriculum": "AP",
+      "grades": {
+        "zh-CN": "年级排名第 1",
+        "en-US": "Class rank 1"
+      },
+      "coursework": {
+        "zh-CN": "先修荣誉课程，再逐渐转入难度更高的 AP 课程。",
+        "en-US": "Progressed from honors classes to more demanding AP coursework."
+      },
+      "activities": {
+        "zh-CN": "参加校内 JROTC 项目，在采访中提到这段经历对个人成长的帮助。",
+        "en-US": "Credited participation in the school JROTC program with personal growth."
+      },
+      "honors": {
+        "zh-CN": "获得普林斯顿大学四年全额奖学金。",
+        "en-US": "Received a full four-year scholarship to Princeton."
+      },
+      "application": {
+        "zh-CN": "十年级开始以全额奖学金为目标，申请季前的 6 月已经开始写大学申请文书。采访未披露题目或正文。",
+        "en-US": "Set a scholarship goal in sophomore year and began writing application essays in June. The interview did not include prompts or drafts."
+      }
+    },
+    {
+      "id": "early27-ca-stern-nyu",
+      "year": 2027,
+      "origin": "CA",
+      "sourceType": "self",
+      "publisher": "College Confidential",
+      "focus": {
+        "zh-CN": "斯特恩商学院",
+        "en-US": "Stern School of Business"
+      },
+      "summary": {
+        "zh-CN": "加拿大申请者在纽约大学 2031 届 ED 讨论帖第 2462 楼自述获斯特恩商学院录取。披露 IB 40/45，未说明是预估分还是最终分。",
+        "en-US": "A Canadian applicant reported admission to NYU Stern in post 2462 of the Class of 2031 ED thread. The reported IB 40/45 was not identified as predicted or final."
+      },
+      "offers": [
+        {
+          "school": "nyu",
+          "sources": [
+            "https://talk.collegeconfidential.com/t/new-york-university-early-decision-for-class-of-2031-official-thread/3708915?page=122"
+          ],
+          "newEarly": true,
+          "round": "ED"
+        }
+      ],
+      "curriculum": "IB",
+      "majorIds": [
+        "business"
+      ],
+      "grades": "IB 40/45",
+      "tests": "SAT 1510 (RW 740 · Math 770)",
+      "honors": {
+        "zh-CN": "自述在模拟联合国、DECA 和股票竞赛方面有校内及国际奖项，未逐项披露名次。",
+        "en-US": "Reported school and international recognition across Model UN, DECA and stock competitions without listing placements."
+      },
+      "activities": {
+        "zh-CN": "在社团和体育活动中担任领导职务。",
+        "en-US": "Held leadership roles in clubs and sports."
+      },
+      "application": {
+        "zh-CN": "申请者提到文书选题有个人特色，未公开具体题目或段落。",
+        "en-US": "Described the essay as distinctive without sharing its topic or text."
+      }
+    },
+    {
+      "id": "early27-bj-environment-usc",
+      "year": 2027,
+      "origin": "BJ",
+      "sourceType": "agency",
+      "publisher": "启德留学",
+      "focus": {
+        "zh-CN": "环境研究与可持续供应链",
+        "en-US": "Environmental studies and supply chains"
+      },
+      "summary": {
+        "zh-CN": "北京公立国际部 AP 学生起初对商科感兴趣，后来从家庭经营的皮革生意中发现一个环境问题。采购、加工和交付环节如何兼顾效率、劳工权益和环境影响？最终以环境研究方向获录。",
+        "en-US": "An AP student at a Beijing public school began with an interest in business. Questions about environmental impact and labor practices in the family leather business led to an Environmental Studies offer."
+      },
+      "offers": [
+        {
+          "school": "usc",
+          "sources": [
+            "https://www.eic.org.cn/news/detail/a15bdb35f1b642b1933fe5d5bff02bd4"
+          ],
+          "newEarly": true,
+          "round": "ED"
+        }
+      ],
+      "majorIds": [
+        "environment"
+      ],
+      "curriculum": "AP",
+      "activities": {
+        "zh-CN": "访谈海外客户，了解买家如何核查原料和生产环节，并尝试让企业更清楚地记录材料来源、生产过程及用工信息。",
+        "en-US": "Interviewed overseas buyers about sourcing and production standards and worked on documenting material origins, manufacturing steps and labor practices."
+      },
+      "research": {
+        "zh-CN": "在大学教授指导下研究算法营销，使用数据分析消费者的购买决策，并完成论文。报道未说明是否发表。",
+        "en-US": "Worked with a professor to analyze consumer decisions in algorithmic marketing and wrote a paper. Publication was not reported."
+      },
+      "application": {
+        "zh-CN": "申请材料把供应链实践与消费者行为研究放在一起，解释从商科兴趣转向环境研究的过程。",
+        "en-US": "The application connected supply-chain work with consumer research to explain the move from business to environmental studies."
+      }
+    },
+    {
+      "id": "early27-bj-psychology-usc",
+      "year": 2027,
+      "origin": "BJ",
+      "sourceType": "agency",
+      "publisher": "启德留学",
+      "focus": {
+        "zh-CN": "心理学与艺术公益",
+        "en-US": "Psychology and community arts"
+      },
+      "summary": {
+        "zh-CN": "北京国际学校 IB 学生将心理学兴趣延伸到老年人陪伴项目，同时研究青少年如何与他人互动。",
+        "en-US": "An IB student at a Beijing international school combined work with older adults and research on adolescent social behavior."
+      },
+      "offers": [
+        {
+          "school": "usc",
+          "sources": [
+            "https://www.eic.org.cn/news/detail/a15bdb35f1b642b1933fe5d5bff02bd4"
+          ],
+          "newEarly": true,
+          "round": "ED"
+        }
+      ],
+      "majorIds": [
+        "psychology"
+      ],
+      "curriculum": "IB",
+      "research": {
+        "zh-CN": "通过问卷、访谈和数据分析研究青少年心理及社会行为，完成一篇心理学论文，并独立撰写书稿。",
+        "en-US": "Used surveys, interviews and data analysis to study adolescent psychology and social behavior. Completed a psychology paper and wrote a book manuscript."
+      },
+      "activities": {
+        "zh-CN": "发起面向老人的艺术陪伴项目，组织并培训志愿者，策划集体艺术活动。",
+        "en-US": "Started an arts program for older adults, trained volunteers and organized group art activities."
+      },
+      "application": {
+        "zh-CN": "文书从个人成长经历写起，借助心理学视角讨论如何接纳自己。",
+        "en-US": "The essay drew on a personal experience to explore self-acceptance through psychology."
+      }
+    },
+    {
+      "id": "early27-wlsa-stanford",
+      "year": 2027,
+      "origin": "SH",
+      "sourceType": "agency",
+      "publisher": "澜大教育",
+      "focus": {
+        "zh-CN": "学生会与跨学科竞赛",
+        "en-US": "Student government and competitions"
+      },
+      "summary": {
+        "zh-CN": "六年级托福首考 112，之后从 116 提高到 119。九升十暑假开始备考 SAT，最终取得满分。报道没有注明申请专业。",
+        "en-US": "Scored 112 on the first TOEFL in grade six and later improved from 116 to 119. SAT preparation began after grade nine and culminated in a perfect score. The intended major was not given."
+      },
+      "offers": [
+        {
+          "school": "stanford",
+          "sources": [
+            "https://www.landwave.cn/sat_news/8137"
+          ],
+          "newEarly": true,
+          "round": "REA"
+        }
+      ],
+      "highSchool": "wlsa",
+      "tests": "SAT 1600 · TOEFL 119",
+      "coursework": {
+        "zh-CN": "13 门 AP 考试均获 5 分。",
+        "en-US": "Scored 5 on thirteen AP exams."
+      },
+      "honors": {
+        "zh-CN": "参加经济、物理、哲学等领域的竞赛，报道未列出奖项等级。",
+        "en-US": "Competed in economics, physics and philosophy. Award levels were not reported."
+      },
+      "activities": {
+        "zh-CN": "担任上海 WLSA 学生会主席。",
+        "en-US": "Served as student council president at WLSA Shanghai."
+      }
+    },
+    {
+      "id": "early27-bj-art-history-washu",
+      "year": 2027,
+      "origin": "BJ",
+      "sourceType": "agency",
+      "publisher": "明德立人",
+      "focus": {
+        "zh-CN": "艺术史与考古学",
+        "en-US": "Art history and archaeology"
+      },
+      "summary": {
+        "zh-CN": "师大二附国际部学生通过 ED 获艺术史与考古学方向录取。机构将 GPA 记为 4.4+/4，未解释加权方式。",
+        "en-US": "An ED admit in Art History and Archaeology from SHSBNU. The source reports 4.4+/4 without specifying the weighting method."
+      },
+      "offers": [
+        {
+          "school": "washu",
+          "sources": [
+            "https://www.middlebury.cn/luqujiebao/28226.html"
+          ],
+          "newEarly": true,
+          "sourceEntry": 1,
+          "round": "ED"
+        }
+      ],
+      "majorIds": [
+        "art",
+        "history"
+      ],
+      "highSchool": "shsbnu",
+      "grades": "GPA 4.4+/4",
+      "tests": "SAT 1500+ · TOEFL 5.5"
+    },
+    {
+      "id": "early27-bj-politics-bu",
+      "year": 2027,
+      "origin": "BJ",
+      "sourceType": "agency",
+      "publisher": "启德留学",
+      "focus": {
+        "zh-CN": "政治学与国际研究",
+        "en-US": "Political science and international studies"
+      },
+      "summary": {
+        "zh-CN": "清华附中学生获波士顿大学政治学学士方向录取。原文只列出高中校名，未指明国际部或课程体系。",
+        "en-US": "A Tsinghua University High School student received an offer for a BA in Political Science, with a focus on politics and international studies. The school division was not specified."
+      },
+      "offers": [
+        {
+          "school": "bu",
+          "sources": [
+            "https://www.eic.org.cn/news/detail/c42e4dbf71304c059c940f357a97afe6"
+          ],
+          "newEarly": true,
+          "route": {
+            "zh-CN": "早申 · 未注明具体轮次",
+            "en-US": "Early admission · Round unspecified"
+          }
+        }
+      ],
+      "majorIds": [
+        "politics"
+      ],
+      "highSchool": "tsinghua-hs",
+      "grades": {
+        "zh-CN": "平均分 89",
+        "en-US": "Average 89"
+      },
+      "tests": "TOEFL 5.5",
+      "research": {
+        "zh-CN": "有一段科研经历，课题和成果未披露。",
+        "en-US": "One research experience. No topic or results were listed."
+      },
+      "activities": {
+        "zh-CN": "申请材料列出一段课外活动。",
+        "en-US": "Reported one extracurricular activity."
+      }
+    },
+    {
+      "id": "early27-bj-huiwen-bu",
+      "year": 2027,
+      "origin": "BJ",
+      "sourceType": "agency",
+      "publisher": "启德留学",
+      "focus": {
+        "zh-CN": "未定专业与课程探索",
+        "en-US": "Undeclared admission"
+      },
+      "summary": {
+        "zh-CN": "北京汇文中学学生以未定专业获录，保留入学后探索不同学科的空间。原文未注明校内成绩满分。",
+        "en-US": "A Beijing Huiwen student was admitted undeclared, leaving the choice of field open. The school grading scale was not reported."
+      },
+      "offers": [
+        {
+          "school": "bu",
+          "sources": [
+            "https://www.eic.org.cn/news/detail/c42e4dbf71304c059c940f357a97afe6"
+          ],
+          "newEarly": true,
+          "route": {
+            "zh-CN": "早申 · 未注明具体轮次",
+            "en-US": "Early admission · Round unspecified"
+          }
+        }
+      ],
+      "majorIds": [
+        "undecided"
+      ],
+      "highSchool": "huiwen",
+      "grades": {
+        "zh-CN": "平均分 3.5",
+        "en-US": "Average 3.5"
+      },
+      "tests": "TOEFL 5.5",
+      "coursework": {
+        "zh-CN": "有 AP 学习经历。原表仅列数字 3，无法确定指科目数还是成绩。",
+        "en-US": "The report notes AP study but does not explain whether the number 3 is a course count or a score."
+      },
+      "activities": {
+        "zh-CN": "共列出九段活动，原文未逐项说明内容。",
+        "en-US": "Nine activities were reported without individual descriptions."
+      }
+    },
+    {
+      "id": "early27-bj-education-bu",
+      "year": 2027,
+      "origin": "BJ",
+      "sourceType": "agency",
+      "publisher": "启德留学",
+      "focus": {
+        "zh-CN": "教育与人类发展",
+        "en-US": "Education and human development"
+      },
+      "summary": {
+        "zh-CN": "海淀外国语藤飞学校学生申请教育方向，以校内学习、科研和实践经历获录。",
+        "en-US": "A student from Tengfei received an offer in Education and Human Development with both research and extracurricular experience."
+      },
+      "offers": [
+        {
+          "school": "bu",
+          "sources": [
+            "https://www.eic.org.cn/news/detail/c42e4dbf71304c059c940f357a97afe6"
+          ],
+          "newEarly": true,
+          "route": {
+            "zh-CN": "早申 · 未注明具体轮次",
+            "en-US": "Early admission · Round unspecified"
+          }
+        }
+      ],
+      "majorIds": [
+        "education"
+      ],
+      "highSchool": "tengfei",
+      "grades": {
+        "zh-CN": "平均分 86",
+        "en-US": "Average 86"
+      },
+      "tests": "TOEFL 5.0",
+      "research": {
+        "zh-CN": "一段科研经历，未提供课题名称。",
+        "en-US": "One research experience, topic unspecified."
+      },
+      "activities": {
+        "zh-CN": "报道列出两段活动。",
+        "en-US": "Two extracurricular activities were reported."
+      }
+    },
+    {
+      "id": "early27-annie-wright-bu",
+      "year": 2027,
+      "origin": "US",
+      "sourceType": "agency",
+      "publisher": "启德留学",
+      "focus": {
+        "zh-CN": "社会学",
+        "en-US": "Sociology"
+      },
+      "summary": {
+        "zh-CN": "安妮怀特女子中学学生收到社会学学士方向的早申录取。",
+        "en-US": "An Annie Wright student received an early offer for a BA in Sociology."
+      },
+      "offers": [
+        {
+          "school": "bu",
+          "sources": [
+            "https://www.eic.org.cn/news/detail/c42e4dbf71304c059c940f357a97afe6"
+          ],
+          "newEarly": true,
+          "route": {
+            "zh-CN": "早申 · 未注明具体轮次",
+            "en-US": "Early admission · Round unspecified"
+          }
+        }
+      ],
+      "majorIds": [
+        "sociology"
+      ],
+      "tests": "TOEFL 5.5",
+      "activities": {
+        "zh-CN": "申请中有五段活动，具体组织和职责未公布。",
+        "en-US": "Five activities were reported. Organizations and roles were not disclosed."
+      }
+    },
+    {
+      "id": "early27-us-neuro-emory",
+      "year": 2027,
+      "origin": "US",
+      "sourceType": "agency",
+      "publisher": "启德留学",
+      "focus": {
+        "zh-CN": "神经科学与认知科学",
+        "en-US": "Neuroscience and cognitive science"
+      },
+      "summary": {
+        "zh-CN": "美高学生把生物、心理和统计的学习经历与认知研究结合。考过 SAT 后决定不送分，申请重心放在校内成绩和科研。",
+        "en-US": "A US high school student connected biology, psychology and statistics through cognition research. After taking the SAT, the student applied without scores and emphasized schoolwork and research."
+      },
+      "offers": [
+        {
+          "school": "emory",
+          "sources": [
+            "https://www.eic.org.cn/news/detail/d13c1dd059dc4e3f8fc5d86a802a4de5"
+          ],
+          "newEarly": true,
+          "round": "ED I"
+        }
+      ],
+      "majorIds": [
+        "neuroscience",
+        "psychology"
+      ],
+      "grades": "GPA 4.0+",
+      "tests": {
+        "zh-CN": "未提交 SAT",
+        "en-US": "SAT not submitted"
+      },
+      "coursework": {
+        "zh-CN": "修读四门 AP 课程。",
+        "en-US": "Took four AP courses."
+      },
+      "research": {
+        "zh-CN": "两段研究分别涉及认知心理学和神经生物学，包含认知测试。",
+        "en-US": "Two research experiences in cognitive psychology and neurobiology included cognitive testing."
+      },
+      "activities": {
+        "zh-CN": "参加校内科学类和人文类社团。",
+        "en-US": "Participated in science and humanities clubs."
+      },
+      "honors": {
+        "zh-CN": "学术荣誉和竞赛奖项合计三项，未列明名称。",
+        "en-US": "Three academic and competition honors were reported without titles."
+      },
+      "application": {
+        "zh-CN": "主文书回顾从在意他人评价到接纳自己的经历。学术兴趣短文把日常观察与神经科学研究、课程和教授的研究方向联系起来。文化短文写跨文化交流如何改变自己看待分歧的方式。",
+        "en-US": "The personal statement traced a shift from seeking approval to self-acceptance. One supplement linked daily observations and neuroscience projects to courses and faculty. Another reflected on how cross-cultural conversations changed the student’s response to disagreement."
+      }
+    },
+    {
+      "id": "early27-bj-learning-nu",
+      "year": 2027,
+      "origin": "BJ",
+      "sourceType": "agency",
+      "publisher": "明德立人",
+      "focus": {
+        "zh-CN": "学习科学",
+        "en-US": "Learning sciences"
+      },
+      "summary": {
+        "zh-CN": "北京公立国际部学生获西北大学学习科学方向录取。个人海报列出 SAT 和新版托福成绩。",
+        "en-US": "A student from an international division of a Beijing public school was admitted for learning sciences. The score report uses the new TOEFL scale."
+      },
+      "offers": [
+        {
+          "school": "northwestern",
+          "sources": [
+            "https://www.middlebury.cn/luqujiebao/28234.html"
+          ],
+          "newEarly": true,
+          "sourceEntry": 2,
+          "route": {
+            "zh-CN": "早申 · 未注明具体轮次",
+            "en-US": "Early admission · Round unspecified"
+          }
+        }
+      ],
+      "majorIds": [
+        "education"
+      ],
+      "tests": "SAT 1550+ · TOEFL 5.5"
+    },
+    {
+      "id": "early27-bj-econ-mich",
+      "year": 2027,
+      "origin": "BJ",
+      "sourceType": "agency",
+      "publisher": "明德立人",
+      "focus": {
+        "zh-CN": "经济学",
+        "en-US": "Economics"
+      },
+      "summary": {
+        "zh-CN": "北京公立国际部学生获密歇根大学安娜堡分校经济方向录取。SAT 为 1500，托福仅披露下限。",
+        "en-US": "A student at a Beijing public school’s international division received an economics offer from Michigan. The SAT score was 1500 and the TOEFL figure is a lower bound."
+      },
+      "offers": [
+        {
+          "school": "michigan",
+          "sources": [
+            "https://www.middlebury.cn/luqujiebao/28234.html"
+          ],
+          "newEarly": true,
+          "sourceEntry": 5,
+          "route": {
+            "zh-CN": "早申 · 未注明具体轮次",
+            "en-US": "Early admission · Round unspecified"
+          }
+        }
+      ],
+      "majorIds": [
+        "economics"
+      ],
+      "tests": "SAT 1500 · TOEFL 110+"
+    },
+    {
+      "id": "early27-bj-sports-nyu",
+      "year": 2027,
+      "origin": "BJ",
+      "sourceType": "agency",
+      "publisher": "明德立人",
+      "focus": {
+        "zh-CN": "体育管理",
+        "en-US": "Sports management"
+      },
+      "summary": {
+        "zh-CN": "北京国际学校 IB 学生获纽约大学体育管理录取。海报按 42 分制列成绩，没有注明是否为预估分。",
+        "en-US": "An IB student at a Beijing international school received an NYU sports management offer. The source reports a score out of 42 without identifying it as predicted or final."
+      },
+      "offers": [
+        {
+          "school": "nyu",
+          "sources": [
+            "https://www.middlebury.cn/luqujiebao/28234.html"
+          ],
+          "newEarly": true,
+          "sourceEntry": 6,
+          "route": {
+            "zh-CN": "早申 · 未注明具体轮次",
+            "en-US": "Early admission · Round unspecified"
+          }
+        }
+      ],
+      "majorIds": [
+        "sports",
+        "business"
+      ],
+      "curriculum": "IB",
+      "grades": "IB 36/42",
+      "tests": "TOEFL 110+"
+    },
+    {
+      "id": "early27-bj-culture-nyu",
+      "year": 2027,
+      "origin": "BJ",
+      "sourceType": "agency",
+      "publisher": "明德立人",
+      "focus": {
+        "zh-CN": "文化、教育与人类发展",
+        "en-US": "Culture, education and human development"
+      },
+      "summary": {
+        "zh-CN": "北京国际学校学生获纽约大学录取。原文把成绩标作七分制 GPA，未明确课程体系或学院下的细分专业。",
+        "en-US": "A Beijing international school student received an NYU offer in culture, education and human development. A seven-point GPA was listed without a curriculum or a specific major."
+      },
+      "offers": [
+        {
+          "school": "nyu",
+          "sources": [
+            "https://www.middlebury.cn/luqujiebao/28234.html"
+          ],
+          "newEarly": true,
+          "sourceEntry": 7,
+          "route": {
+            "zh-CN": "早申 · 未注明具体轮次",
+            "en-US": "Early admission · Round unspecified"
+          }
+        }
+      ],
+      "majorIds": [
+        "culture",
+        "education"
+      ],
+      "grades": "GPA 5.9+/7",
+      "tests": "TOEFL 110+"
+    },
+    {
+      "id": "early27-us-policy-nu",
+      "year": 2027,
+      "origin": "US",
+      "sourceType": "agency",
+      "publisher": "明德立人",
+      "focus": {
+        "zh-CN": "社会政策",
+        "en-US": "Social policy"
+      },
+      "summary": {
+        "zh-CN": "就读美国高中的学生获西北大学社会政策方向录取，个人海报列出 SAT 成绩。",
+        "en-US": "A US high school student received a Northwestern offer in social policy. The student announcement reports an SAT score."
+      },
+      "offers": [
+        {
+          "school": "northwestern",
+          "sources": [
+            "https://www.middlebury.cn/luqujiebao/28234.html"
+          ],
+          "newEarly": true,
+          "sourceEntry": 3,
+          "route": {
+            "zh-CN": "早申 · 未注明具体轮次",
+            "en-US": "Early admission · Round unspecified"
+          }
+        }
+      ],
+      "majorIds": [
+        "policy"
+      ],
+      "tests": "SAT 1550"
+    },
+    {
+      "id": "early27-sg-organization-mich",
+      "year": 2027,
+      "origin": "SG",
+      "sourceType": "agency",
+      "publisher": "明德立人",
+      "focus": {
+        "zh-CN": "组织研究",
+        "en-US": "Organizational studies"
+      },
+      "summary": {
+        "zh-CN": "新加坡国际学校学生获组织研究方向录取。原海报将校内成绩写为 GPA 39/42，未确认课程体系。",
+        "en-US": "A Singapore international school student received an organizational studies offer. The announcement labels the school grade as GPA 39/42 without identifying a curriculum."
+      },
+      "offers": [
+        {
+          "school": "michigan",
+          "sources": [
+            "https://www.middlebury.cn/luqujiebao/28234.html"
+          ],
+          "newEarly": true,
+          "sourceEntry": 4,
+          "route": {
+            "zh-CN": "早申 · 未注明具体轮次",
+            "en-US": "Early admission · Round unspecified"
+          }
+        }
+      ],
+      "majorIds": [
+        "social"
+      ],
+      "grades": "GPA 39/42",
+      "tests": "SAT 1550 · TOEFL 110+"
+    },
+    {
+      "id": "early27-us-liberal-nyu",
+      "year": 2027,
+      "origin": "US",
+      "sourceType": "agency",
+      "publisher": "明德立人",
+      "focus": {
+        "zh-CN": "通识教育",
+        "en-US": "Liberal studies"
+      },
+      "summary": {
+        "zh-CN": "就读美国高中的学生获纽约大学通识教育方向录取，校内成绩按百分制披露。",
+        "en-US": "A US high school student received an NYU liberal studies offer with grades reported on a 100-point scale."
+      },
+      "offers": [
+        {
+          "school": "nyu",
+          "sources": [
+            "https://www.middlebury.cn/luqujiebao/28234.html"
+          ],
+          "newEarly": true,
+          "sourceEntry": 8,
+          "route": {
+            "zh-CN": "早申 · 未注明具体轮次",
+            "en-US": "Early admission · Round unspecified"
+          }
+        }
+      ],
+      "majorIds": [
+        "humanities"
+      ],
+      "grades": "GPA 90+/100",
+      "tests": "SAT 1500+ · TOEFL 110+"
+    },
+    {
+      "id": "early27-bj-dpt-bu",
+      "year": 2027,
+      "origin": "BJ",
+      "sourceType": "agency",
+      "publisher": "明德立人",
+      "focus": {
+        "zh-CN": "健康科学与物理治疗",
+        "en-US": "Health science and physical therapy"
+      },
+      "summary": {
+        "zh-CN": "北京国际学校学生获六年制 BS/DPT 录取。项目衔接健康科学学士与物理治疗博士，海报注明无 SAT。",
+        "en-US": "A Beijing international school student was admitted to the six-year BS/DPT program combining a health science degree and a Doctor of Physical Therapy. No SAT was listed."
+      },
+      "offers": [
+        {
+          "school": "bu",
+          "sources": [
+            "https://www.middlebury.cn/luqujiebao/28232.html"
+          ],
+          "newEarly": true,
+          "sourceEntry": 2,
+          "route": {
+            "zh-CN": "早申 · 未注明具体轮次",
+            "en-US": "Early admission · Round unspecified"
+          }
+        }
+      ],
+      "majorIds": [
+        "health"
+      ],
+      "tests": {
+        "zh-CN": "TOEFL 5 · 无 SAT",
+        "en-US": "TOEFL 5 · No SAT"
+      }
+    },
+    {
+      "id": "early27-international-yale",
+      "year": 2027,
+      "origin": "UN",
+      "sourceType": "agency",
+      "publisher": "明德立人",
+      "focus": {
+        "zh-CN": "国际高中早申",
+        "en-US": "International high school"
+      },
+      "summary": {
+        "zh-CN": "耶鲁大学录取海报列出 GPA 与 SAT，未注明 GPA 满分、具体申请地区及专业。",
+        "en-US": "The Yale admission announcement lists GPA and SAT without a GPA scale, school location or intended major."
+      },
+      "offers": [
+        {
+          "school": "yale",
+          "sources": [
+            "https://www.middlebury.cn/luqujiebao/28232.html"
+          ],
+          "newEarly": true,
+          "sourceEntry": 1,
+          "route": {
+            "zh-CN": "早申 · 未注明具体轮次",
+            "en-US": "Early admission · Round unspecified"
+          }
+        }
+      ],
+      "grades": "GPA 5.0+",
+      "tests": "SAT 1550+"
+    },
+    {
+      "id": "early27-bj-econ-usc",
+      "year": 2027,
+      "origin": "BJ",
+      "sourceType": "agency",
+      "publisher": "明德立人",
+      "focus": {
+        "zh-CN": "经济学",
+        "en-US": "Economics"
+      },
+      "summary": {
+        "zh-CN": "北京国际学校学生获南加州大学经济学方向录取。个人海报明确列出托福并注明无 SAT。",
+        "en-US": "A Beijing international school student received a USC economics offer. The announcement lists TOEFL and indicates no SAT."
+      },
+      "offers": [
+        {
+          "school": "usc",
+          "sources": [
+            "https://www.middlebury.cn/luqujiebao/28227.html"
+          ],
+          "newEarly": true,
+          "sourceEntry": 3,
+          "route": {
+            "zh-CN": "早申 · 未注明具体轮次",
+            "en-US": "Early admission · Round unspecified"
+          }
+        }
+      ],
+      "majorIds": [
+        "economics"
+      ],
+      "tests": {
+        "zh-CN": "TOEFL 110+ · 无 SAT",
+        "en-US": "TOEFL 110+ · No SAT"
+      },
+      "references": [
+        {
+          "label": {
+            "zh-CN": "12 月 16 日录取汇总 · 高中类型与方向",
+            "en-US": "Dec 16 roundup · School type and field"
+          },
+          "sourceType": "agency",
+          "url": "https://www.middlebury.cn/luqujiebao/28234.html"
+        }
+      ]
+    },
+    {
+      "id": "early27-bj-cs-usc",
+      "year": 2027,
+      "origin": "BJ",
+      "sourceType": "agency",
+      "publisher": "明德立人",
+      "focus": {
+        "zh-CN": "计算机科学",
+        "en-US": "Computer science"
+      },
+      "summary": {
+        "zh-CN": "北京公立国际部学生获南加大计算机科学方向录取。个人海报未附成绩。",
+        "en-US": "A student in a Beijing public school’s international division received a USC computer science offer. The announcement omits grades and test scores."
+      },
+      "offers": [
+        {
+          "school": "usc",
+          "sources": [
+            "https://www.middlebury.cn/luqujiebao/28227.html"
+          ],
+          "newEarly": true,
+          "sourceEntry": 2,
+          "route": {
+            "zh-CN": "早申 · 未注明具体轮次",
+            "en-US": "Early admission · Round unspecified"
+          }
+        }
+      ],
+      "majorIds": [
+        "cs"
+      ],
+      "references": [
+        {
+          "label": {
+            "zh-CN": "12 月 16 日录取汇总 · 高中类型与方向",
+            "en-US": "Dec 16 roundup · School type and field"
+          },
+          "sourceType": "agency",
+          "url": "https://www.middlebury.cn/luqujiebao/28234.html"
+        }
+      ]
+    },
+    {
+      "id": "early27-bj-environment-uva",
+      "year": 2027,
+      "origin": "BJ",
+      "sourceType": "agency",
+      "publisher": "明德立人",
+      "focus": {
+        "zh-CN": "环境科学",
+        "en-US": "Environmental science"
+      },
+      "summary": {
+        "zh-CN": "北京公立国际部学生获弗吉尼亚大学环境科学方向录取。报道注明未提供标化考试分数，另列托福成绩。",
+        "en-US": "A student in a Beijing public school’s international division was admitted to environmental science at UVA. The announcement reports TOEFL separately and lists no admissions test scores."
+      },
+      "offers": [
+        {
+          "school": "uva",
+          "sources": [
+            "https://www.middlebury.cn/luqujiebao/28227.html"
+          ],
+          "newEarly": true,
+          "sourceEntry": 4,
+          "route": {
+            "zh-CN": "早申 · 未注明具体轮次",
+            "en-US": "Early admission · Round unspecified"
+          }
+        }
+      ],
+      "majorIds": [
+        "environment"
+      ],
+      "grades": "GPA 4.4+",
+      "tests": {
+        "zh-CN": "TOEFL 5.5 · 无 SAT / ACT 成绩",
+        "en-US": "TOEFL 5.5 · No SAT / ACT score"
+      },
+      "references": [
+        {
+          "label": {
+            "zh-CN": "12 月 16 日录取汇总 · 高中类型与方向",
+            "en-US": "Dec 16 roundup · School type and field"
+          },
+          "sourceType": "agency",
+          "url": "https://www.middlebury.cn/luqujiebao/28234.html"
+        }
+      ]
+    },
+    {
+      "id": "early27-us-symbolic-stanford",
+      "year": 2027,
+      "origin": "US",
+      "sourceType": "agency",
+      "publisher": "明德立人",
+      "focus": {
+        "zh-CN": "符号系统",
+        "en-US": "Symbolic systems"
+      },
+      "summary": {
+        "zh-CN": "就读美国高中的学生通过 REA 获录，方向为符号系统。机构提及其文理学习和运动经历，未披露具体运动项目。",
+        "en-US": "A US high school student was admitted through REA with an interest in symbolic systems. The agency also mentioned humanities, science and athletics without naming a sport."
+      },
+      "offers": [
+        {
+          "school": "stanford",
+          "sources": [
+            "https://www.middlebury.cn/luqujiebao/28227.html"
+          ],
+          "newEarly": true,
+          "sourceEntry": 1,
+          "round": "REA"
+        }
+      ],
+      "grades": {
+        "zh-CN": "加权 GPA 5+",
+        "en-US": "Weighted GPA 5+"
+      },
+      "tests": "SAT 1550",
+      "application": {
+        "zh-CN": "文书初稿阶段难以选择素材，之后与指导老师一起梳理个人经历，确定故事重点。未公开具体题目。",
+        "en-US": "Initially struggled to choose material for the essay. Worked with an adviser to identify a story in personal experiences. No prompt was disclosed."
+      }
+    },
+    {
+      "id": "early27-sh-ghca-emory",
+      "year": 2027,
+      "origin": "SH",
+      "sourceType": "agency",
+      "publisher": "澜大教育",
+      "focus": {
+        "zh-CN": "英语标化与早申",
+        "en-US": "English proficiency and ED"
+      },
+      "summary": {
+        "zh-CN": "上海光华剑桥学生获埃默里大学 ED 录取。报道仅列雅思成绩，未说明具体专业或课程体系。",
+        "en-US": "The Emory ED announcement for a Guanghua Cambridge student lists IELTS but does not identify a major or curriculum."
+      },
+      "offers": [
+        {
+          "school": "emory",
+          "sources": [
+            "https://m.landwave.cn/zx_news/8139"
+          ],
+          "newEarly": true,
+          "round": "ED"
+        }
+      ],
+      "highSchool": "ghca",
+      "tests": "IELTS 7.5"
+    },
+    {
+      "id": "early27-star-washu",
+      "year": 2027,
+      "origin": "SH",
+      "sourceType": "agency",
+      "publisher": "澜大教育",
+      "focus": {
+        "zh-CN": "AP 备考与早申",
+        "en-US": "AP preparation and early admission"
+      },
+      "summary": {
+        "zh-CN": "上海星河湾学生通过 ED 获圣路易斯华盛顿大学录取。机构同时介绍两位上海学生，分别标明了就读学校。",
+        "en-US": "A student at Star River received an ED offer from WashU. The agency identifies the two Shanghai students by their different schools."
+      },
+      "offers": [
+        {
+          "school": "washu",
+          "sources": [
+            "https://m.landwave.cn/sat_news/8154"
+          ],
+          "newEarly": true,
+          "round": "ED"
+        }
+      ],
+      "highSchool": "star",
+      "coursework": {
+        "zh-CN": "参加 AP 课程、课后答疑和考前复习，多门考试获 5 分。报道未列出科目或门数。",
+        "en-US": "Attended AP instruction, follow-up tutoring and exam review. Earned several 5s, with no subject list or exact count reported."
+      }
+    },
+    {
+      "id": "early27-wlsa-washu",
+      "year": 2027,
+      "origin": "SH",
+      "sourceType": "agency",
+      "publisher": "澜大教育",
+      "focus": {
+        "zh-CN": "AP 备考与早申",
+        "en-US": "AP preparation and early admission"
+      },
+      "summary": {
+        "zh-CN": "上海 WLSA学生通过 ED 获圣路易斯华盛顿大学录取。机构同时介绍两位上海学生，分别标明了就读学校。",
+        "en-US": "A student at WLSA Shanghai received an ED offer from WashU. The agency identifies the two Shanghai students by their different schools."
+      },
+      "offers": [
+        {
+          "school": "washu",
+          "sources": [
+            "https://m.landwave.cn/sat_news/8154"
+          ],
+          "newEarly": true,
+          "round": "ED"
+        }
+      ],
+      "highSchool": "wlsa",
+      "coursework": {
+        "zh-CN": "参加 AP 课程、课后答疑和考前复习，多门考试获 5 分。报道未列出科目或门数。",
+        "en-US": "Attended AP instruction, follow-up tutoring and exam review. Earned several 5s, with no subject list or exact count reported."
+      }
+    },
+    {
+      "id": "early27-us-sat-washu",
+      "year": 2027,
+      "origin": "US",
+      "sourceType": "agency",
+      "publisher": "澜大教育",
+      "focus": {
+        "zh-CN": "美高与暑期备考",
+        "en-US": "Summer SAT preparation"
+      },
+      "summary": {
+        "zh-CN": "美高学生暑假回上海参加两期 SAT 课程，之后通过 ED 获录。按就读高中所在地归入美国。",
+        "en-US": "The student returned to Shanghai for two SAT courses in the summer and was admitted through ED. The high school was in the United States."
+      },
+      "offers": [
+        {
+          "school": "washu",
+          "sources": [
+            "https://m.landwave.cn/sat_news/8154"
+          ],
+          "newEarly": true,
+          "round": "ED"
+        }
+      ]
+    },
+    {
+      "id": "early27-us-sat-stanford",
+      "year": 2027,
+      "origin": "US",
+      "sourceType": "agency",
+      "publisher": "澜大教育",
+      "focus": {
+        "zh-CN": "竞赛与标化备考",
+        "en-US": "Competition and SAT preparation"
+      },
+      "summary": {
+        "zh-CN": "美高学生从 2023 年开始准备学科竞赛，之后学习 AP 并备考 SAT。首次报告的 SAT 为 1530，最终申请使用 1570。",
+        "en-US": "A US high school student began competition preparation in 2023, then studied for AP exams and improved an earlier SAT score of 1530 to 1570 for the application."
+      },
+      "offers": [
+        {
+          "school": "stanford",
+          "sources": [
+            "https://www.landwave.cn/sat_news/8137"
+          ],
+          "newEarly": true,
+          "round": "REA"
+        }
+      ],
+      "tests": "SAT 1570",
+      "coursework": {
+        "zh-CN": "有 AP 备考经历，未公布考试科目及成绩。",
+        "en-US": "Prepared for AP exams. Subjects and scores were not reported."
+      }
+    },
+    {
+      "id": "early27-sh-undeclared-bu",
+      "year": 2027,
+      "origin": "SH",
+      "sourceType": "agency",
+      "publisher": "优弗留学",
+      "focus": {
+        "zh-CN": "未定专业",
+        "en-US": "Undeclared"
+      },
+      "summary": {
+        "zh-CN": "上海国际部学生通过 ED 获波士顿大学录取，申请时未定专业。三项成绩均以分数下限公布。",
+        "en-US": "An international division student in Shanghai applied undeclared and was admitted to BU through ED. All three scores are lower bounds."
+      },
+      "offers": [
+        {
+          "school": "bu",
+          "sources": [
+            "https://www.youfuliuxue.com/p/38480.html"
+          ],
+          "newEarly": true,
+          "round": "ED"
+        }
+      ],
+      "majorIds": [
+        "undecided"
+      ],
+      "grades": "GPA 3.8+",
+      "tests": "SAT 1360+ · TOEFL 100+"
+    },
+    {
+      "id": "early27-cq-math-bu",
+      "year": 2027,
+      "origin": "CN",
+      "sourceType": "agency",
+      "publisher": "优弗留学",
+      "focus": {
+        "zh-CN": "经济学与数学",
+        "en-US": "Economics and mathematics"
+      },
+      "summary": {
+        "zh-CN": "重庆国际部学生以经济学与数学方向申请，获得波士顿大学 ED 录取。原文未注明 GPA 的满分。",
+        "en-US": "An international division student in Chongqing applied in economics and mathematics and received a BU ED offer. The grading scale was not given."
+      },
+      "offers": [
+        {
+          "school": "bu",
+          "sources": [
+            "https://www.youfuliuxue.com/p/38480.html"
+          ],
+          "newEarly": true,
+          "round": "ED"
+        }
+      ],
+      "majorIds": [
+        "economics",
+        "math"
+      ],
+      "grades": "GPA 3.6+",
+      "tests": {
+        "zh-CN": "TOEFL 5 · 无 SAT",
+        "en-US": "TOEFL 5 · No SAT"
+      }
+    },
+    {
+      "id": "early27-ningbo-fl-uva",
+      "year": 2027,
+      "origin": "CN",
+      "sourceType": "agency",
+      "publisher": "澜大教育",
+      "focus": {
+        "zh-CN": "宁外国际部早申",
+        "en-US": "Ningbo foreign language program"
+      },
+      "summary": {
+        "zh-CN": "报道将高中标为宁外国际部，列出托福和 SAT 成绩，未说明录取专业。",
+        "en-US": "The announcement identifies the school as Ningwai International Division and gives both TOEFL and SAT scores without a major."
+      },
+      "offers": [
+        {
+          "school": "uva",
+          "sources": [
+            "https://m.landwave.cn/toefl_news/8173"
+          ],
+          "newEarly": true,
+          "route": {
+            "zh-CN": "早申 · 未注明具体轮次",
+            "en-US": "Early admission · Round unspecified"
+          }
+        }
+      ],
+      "tests": "SAT 1520 · TOEFL 107"
+    },
+    {
+      "id": "early27-xiaoshi-ib-uva",
+      "year": 2027,
+      "origin": "CN",
+      "sourceType": "agency",
+      "publisher": "澜大教育",
+      "focus": {
+        "zh-CN": "效实中学 IB 项目",
+        "en-US": "Xiaoshi IB program"
+      },
+      "summary": {
+        "zh-CN": "效实 IB 学生早申获弗吉尼亚大学录取。报道只列出托福，未给出 IB 预估分。",
+        "en-US": "An IB student at Xiaoshi received an early UVA offer. The report gives TOEFL without an IB prediction."
+      },
+      "offers": [
+        {
+          "school": "uva",
+          "sources": [
+            "https://m.landwave.cn/toefl_news/8173"
+          ],
+          "newEarly": true,
+          "route": {
+            "zh-CN": "早申 · 未注明具体轮次",
+            "en-US": "Early admission · Round unspecified"
+          }
+        }
+      ],
+      "curriculum": "IB",
+      "tests": "TOEFL 107"
+    },
     {
       "id": "md-24031",
       "year": 2026,
@@ -13890,7 +16966,8 @@
         "ID",
         "北京一零一中ID",
         "北京市第一零一中学国际部",
-        "北京101国际部"
+        "北京101国际部",
+        "一零一中"
       ]
     },
     "101": {
@@ -13937,7 +17014,8 @@
         "北师大实验中学国际部",
         "SDSZ",
         "北师大实验",
-        "北师大附属实验中学国际部"
+        "北师大附属实验中学国际部",
+        "实验中学国际部"
       ]
     },
     "bnds": {
@@ -14024,7 +17102,8 @@
       },
       "aliases": [
         "上海WLSA",
-        "WLSA上海"
+        "WLSA上海",
+        "WLSA"
       ]
     },
     "jianping": {
@@ -14201,6 +17280,237 @@
         "en-US": "Marshall County High School, Kentucky"
       },
       "aliases": []
+    },
+    "shsbnu": {
+      "label": {
+        "zh-CN": "师大二附国际部",
+        "en-US": "SHSBNU Intl."
+      },
+      "name": {
+        "zh-CN": "北京师范大学第二附属中学国际部",
+        "en-US": "International Department of the Second High School Attached to Beijing Normal University"
+      },
+      "aliases": [
+        "北师大二附国际部",
+        "北京师大二附国际部",
+        "北师大二附中",
+        "师大二附中",
+        "SHSBNU"
+      ]
+    },
+    "tsinghua-hs": {
+      "label": {
+        "zh-CN": "清华附中",
+        "en-US": "Tsinghua High"
+      },
+      "name": {
+        "zh-CN": "清华大学附属中学",
+        "en-US": "Tsinghua University High School"
+      },
+      "aliases": [
+        "清华附",
+        "THUHS"
+      ]
+    },
+    "huiwen": {
+      "label": {
+        "zh-CN": "北京汇文",
+        "en-US": "Beijing Huiwen"
+      },
+      "name": {
+        "zh-CN": "北京汇文中学",
+        "en-US": "Beijing Huiwen Middle School"
+      },
+      "aliases": [
+        "汇文中学",
+        "汇文"
+      ]
+    },
+    "tengfei": {
+      "label": {
+        "zh-CN": "海淀外国语藤飞",
+        "en-US": "Tengfei"
+      },
+      "name": {
+        "zh-CN": "北京市海淀外国语藤飞学校",
+        "en-US": "Beijing Haidian Foreign Language Tengfei School"
+      },
+      "aliases": [
+        "海淀外国语藤飞学校",
+        "藤飞学校"
+      ]
+    },
+    "ghca": {
+      "label": {
+        "zh-CN": "上海光华剑桥",
+        "en-US": "Guanghua Cambridge"
+      },
+      "name": {
+        "zh-CN": "上海光华学院剑桥国际中心",
+        "en-US": "Shanghai Guanghua College Cambridge International Centre"
+      },
+      "aliases": [
+        "光华剑桥",
+        "光剑"
+      ]
+    },
+    "woodside-priory": {
+      "label": {
+        "zh-CN": "伍德赛德中学",
+        "en-US": "Woodside Priory School"
+      },
+      "name": {
+        "zh-CN": "伍德赛德中学",
+        "en-US": "Woodside Priory School"
+      },
+      "aliases": [
+        "Woodside Priory"
+      ]
+    },
+    "chaminade-ny": {
+      "label": {
+        "zh-CN": "查米纳德高中",
+        "en-US": "Chaminade High School"
+      },
+      "name": {
+        "zh-CN": "查米纳德高中",
+        "en-US": "Chaminade High School"
+      },
+      "aliases": [
+        "Chaminade NY"
+      ]
+    },
+    "ramsay": {
+      "label": {
+        "zh-CN": "拉姆齐高中",
+        "en-US": "Ramsay High School"
+      },
+      "name": {
+        "zh-CN": "拉姆齐高中",
+        "en-US": "Ramsay High School"
+      },
+      "aliases": []
+    },
+    "bethlehem-central": {
+      "label": {
+        "zh-CN": "伯利恒中央高中",
+        "en-US": "Bethlehem Central High School"
+      },
+      "name": {
+        "zh-CN": "伯利恒中央高中",
+        "en-US": "Bethlehem Central High School"
+      },
+      "aliases": [
+        "BCHS"
+      ]
+    },
+    "irvington-nj": {
+      "label": {
+        "zh-CN": "欧文顿高中",
+        "en-US": "Irvington High School"
+      },
+      "name": {
+        "zh-CN": "欧文顿高中",
+        "en-US": "Irvington High School"
+      },
+      "aliases": [
+        "Irvington NJ"
+      ]
+    },
+    "bjhs": {
+      "label": {
+        "zh-CN": "北京中学国际部",
+        "en-US": "Beijing High School International Division"
+      },
+      "name": {
+        "zh-CN": "北京中学国际部",
+        "en-US": "Beijing High School International Division"
+      },
+      "aliases": [
+        "北中国际部"
+      ]
+    },
+    "daoxianghu": {
+      "label": {
+        "zh-CN": "北京海淀稻香湖学校",
+        "en-US": "Beijing Haidian Daoxianghu School"
+      },
+      "name": {
+        "zh-CN": "北京海淀稻香湖学校",
+        "en-US": "Beijing Haidian Daoxianghu School"
+      },
+      "aliases": [
+        "稻香湖学校",
+        "北京市海淀区稻香湖学校"
+      ]
+    },
+    "bj80": {
+      "label": {
+        "zh-CN": "北京八十中国际部",
+        "en-US": "Beijing No. 80 High School International Division"
+      },
+      "name": {
+        "zh-CN": "北京八十中国际部",
+        "en-US": "Beijing No. 80 High School International Division"
+      },
+      "aliases": [
+        "北京80中国际部",
+        "八十国际部"
+      ]
+    },
+    "bj-keystone": {
+      "label": {
+        "zh-CN": "北京鼎石学校",
+        "en-US": "Keystone Academy"
+      },
+      "name": {
+        "zh-CN": "北京鼎石学校",
+        "en-US": "Keystone Academy"
+      },
+      "aliases": [
+        "鼎石",
+        "北京鼎石国际学校"
+      ]
+    },
+    "wab": {
+      "label": {
+        "zh-CN": "北京京西国际学校",
+        "en-US": "Western Academy of Beijing"
+      },
+      "name": {
+        "zh-CN": "北京京西国际学校",
+        "en-US": "Western Academy of Beijing"
+      },
+      "aliases": [
+        "WAB"
+      ]
+    },
+    "dulwich-bj": {
+      "label": {
+        "zh-CN": "北京德威英国国际学校",
+        "en-US": "Dulwich College Beijing"
+      },
+      "name": {
+        "zh-CN": "北京德威英国国际学校",
+        "en-US": "Dulwich College Beijing"
+      },
+      "aliases": [
+        "北京德威"
+      ]
+    },
+    "shs-main": {
+      "label": {
+        "zh-CN": "上海中学本部",
+        "en-US": "Shanghai High School (main school)"
+      },
+      "name": {
+        "zh-CN": "上海中学本部",
+        "en-US": "Shanghai High School (main school)"
+      },
+      "aliases": [
+        "上海中学",
+        "上中本部"
+      ]
     }
   },
   "majorGroups": [

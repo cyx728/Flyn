@@ -318,9 +318,6 @@
       totals.push(local(school.label) + " " + count + txt(" 份", "") + caveat);
     }
     if (!totals.length) return;
-    if (!note.querySelector(".case-totals")) {
-      note.append(node("strong", "case-totals", txt("部分高中录取汇总 · 不计入个人案例", "Selected school totals · Excluded from profile counts")));
-    }
     const block = node("details", "");
     const title = [report.year, region(report.origin), name(report.school), report.round].join(" · ");
     const header = node("summary", "", title);
@@ -415,11 +412,12 @@
     tabs("subregions", "area", group.length > 1 ? group : [], rows.filter(p => group.includes(p.origin)));
     const note = byId("regional-note");
     note.replaceChildren();
+    const totals = node("details", "case-totals");
     for (const report of regionalReports) {
       if (major || curriculum) break;
       if (!matchesOrigin(report.origin) || (selection("year") && report.year !== Number(selection("year")))) continue;
       if (report.countsByHighSchool) {
-        if (!["source", ...Object.keys(materials)].some(selection)) showSchoolCounts(note, report, term, matchedSchools);
+        if (!["source", ...Object.keys(materials)].some(selection)) showSchoolCounts(totals, report, term, matchedSchools);
         continue;
       }
       if (report.highSchool) {
@@ -429,6 +427,14 @@
           ["school", "source", "dest", ...Object.keys(materials)].some(selection)) continue;
       } else if (selection("region") !== "hmt") continue;
       note.append(node("p", "", local(report.summary)), externalLink(report.url, report.publisher + " · " + report.year + " ↗"));
+    }
+    const totalReports = totals.childElementCount;
+    if (totalReports) {
+      totals.open = !!term || !!selection("school") || totalReports <= 3;
+      totals.prepend(node("summary", "", txt(
+        "高中录取汇总（" + totalReports + " 条）· 不计入个人案例",
+        "School reports (" + totalReports + ") · Excluded from profile counts")));
+      note.append(totals);
     }
     note.hidden = !note.childElementCount;
     const results = rows.filter(p => matchesOrigin(p.origin));
