@@ -66,6 +66,144 @@ test("homepage preview coordinates agree with every selectable campus in the map
   }
 });
 
+test("look ahead at most two chapters only after all visible content is ready", async () => {
+  const {lookAhead, upcoming} = await import("../scripts/scene-preload.js");
+  assert.equal(lookAhead(), 2);
+  assert.equal(lookAhead({effectiveType:"4g"}), 2);
+  assert.equal(lookAhead({effectiveType:"3g"}), 1);
+  for (const connection of [{saveData:true}, {effectiveType:"2g"}, {effectiveType:"slow-2g"}]) {
+    assert.equal(lookAhead(connection), 0);
+  }
+  const sections = ["intro", "us", "hk", "uk", "other"];
+  const ready = new Set(["intro"]);
+  const views = new Map(sections.map(id => [id, {
+    ready: () => ready.has(id), photos: () => [id + ".webp", "fills.webp"],
+  }]));
+  const visible = new Set(["intro"]);
+  const files = limit => upcoming(sections, views, visible, limit)?.map(job => job.url);
+  assert.deepEqual(files(2), ["us.webp", "fills.webp", "hk.webp"]);
+  assert.deepEqual(files(1), ["us.webp", "fills.webp"]);
+  assert.deepEqual(files(0), []);
+  visible.add("us");
+  assert.equal(upcoming(sections, views, visible, 2), null);
+  ready.add("us");
+  assert.deepEqual(files(2), ["hk.webp", "fills.webp", "uk.webp"]);
+  views.get("hk").photos = () => [];
+  assert.deepEqual(files(2), ["uk.webp", "fills.webp"]);
+});
+
+test("idle downloads yield to the session, fonts and visible scenes, and run one at a time", async t => {
+  const {startScenePreload} = await import("../scripts/scene-preload.js");
+  const sections = ["intro","us","hk","uk"].map(id => ({id, querySelector: () => ({})}));
+  const ready = new Set(["intro"]);
+  const views = new Map(sections.map(section => [section, {
+    ready: () => ready.has(section.id), photos: () => [section.id + ".webp"],
+  }]));
+  const root = {hasAttribute: () => false, dataset: {backend:"pending"}};
+  const doc = Object.assign(new EventTarget(), {
+    documentElement: root, querySelectorAll: () => sections, querySelector: () => null,
+    fonts: Object.assign(new EventTarget(), {status:"loading"}),
+  });
+  const win = new EventTarget();
+  let expose, idle;
+  const globals = {
+    window: win, document: doc, location: {protocol:"https:"}, navigator: {onLine:true},
+    IntersectionObserver: class { constructor(callback) { expose = callback; } observe() {} },
+    MutationObserver: class { observe() {} },
+  };
+  for (const [key,value] of Object.entries(globals)) {
+    const previous = Object.getOwnPropertyDescriptor(globalThis,key);
+    t.after(() => previous ? Object.defineProperty(globalThis,key,previous) : delete globalThis[key]);
+    Object.defineProperty(globalThis,key,{configurable:true,value});
+  }
+  t.mock.method(globalThis,"setTimeout",callback => { idle = callback; });
+  const calls = [];
+  t.mock.method(globalThis,"fetch",(url,{signal,priority}) => {
+    const {promise,resolve,reject} = Promise.withResolvers();
+    signal.addEventListener("abort",() => reject(signal.reason),{once:true});
+    calls.push({url,signal,priority,finish:() => resolve({ok:true,blob:async () => new Blob()})});
+    return promise;
+  });
+  startScenePreload(views,{});
+  const settle = () => { win.dispatchEvent(new Event("scroll")); idle(); };
+  expose([{target:sections[0],isIntersecting:true}]);
+  doc.fonts.status = "loaded";
+  idle();
+  doc.fonts.status = "loading";
+  root.dataset.backend = "ready";
+  settle();
+  doc.fonts.status = "loaded";
+  ready.clear();
+  settle();
+  assert.equal(calls.length,0);
+  ready.add("intro");
+  settle();
+  assert.deepEqual(calls.map(c => [c.url,c.priority]),[["us.webp","low"]]);
+  calls[0].finish();
+  await new Promise(setImmediate);
+  assert.equal(calls[1].url,"hk.webp");
+  expose([{target:sections[0],isIntersecting:false},{target:sections[1],isIntersecting:true}]);
+  settle();
+  assert.equal(calls[1].signal.aborted,false);
+  assert.equal(calls.length,2);
+  doc.hidden = true;
+  doc.dispatchEvent(new Event("visibilitychange"));
+  assert.equal(calls[1].signal.aborted,true);
+});
+
+test("an arriving chapter claims compressed bytes without a second transfer, stale work can be cancelled", async t => {
+  const {loadPhoto, preloadPhoto, keepPhotos} = await import("../scripts/photo-layers.js");
+  const previous = Object.getOwnPropertyDescriptor(globalThis, "location");
+  t.after(() => {
+    keepPhotos([]);
+    if (previous) Object.defineProperty(globalThis, "location", previous);
+    else delete globalThis.location;
+  });
+  globalThis.location = {protocol:"https:"};
+  const calls = [];
+  t.mock.method(globalThis, "fetch", (url, {priority, signal}) => {
+    const {promise, resolve, reject} = Promise.withResolvers();
+    signal?.addEventListener("abort", () => reject(signal.reason), {once:true});
+    calls.push({url:String(url), priority, signal, finish:blob => resolve({ok:!!blob, blob:async () => blob})});
+    return promise;
+  });
+  const url = new URL("https://example.test/mit-day.webp");
+  const blob = new Blob(["photo"]);
+  const first = preloadPhoto(url);
+  assert.equal(preloadPhoto(url.href), first);
+  assert.equal(calls[0].priority, "low");
+  const visible = loadPhoto(url.href);
+  keepPhotos([]);
+  assert.equal(calls[0].signal.aborted, false);
+  calls[0].finish(blob);
+  assert.equal(await visible, blob);
+  const next = preloadPhoto("hk");
+  calls[1].finish(blob);
+  await next;
+  keepPhotos(["hk"]);
+  assert.equal(await loadPhoto("hk"), blob);
+  assert.equal(calls.length, 2);
+
+  const obsolete = preloadPhoto("uk");
+  keepPhotos([]);
+  assert.equal(calls[2].signal.aborted, true);
+  assert.equal(await obsolete, null);
+  const retry = preloadPhoto("uk");
+  calls[3].finish(null);
+  assert.equal(await retry, null);
+  const direct = loadPhoto("uk");
+  assert.equal(calls[4].priority, "high");
+  calls[4].finish(blob);
+  assert.equal(await direct, blob);
+
+  preloadPhoto("summer");
+  const swipe = new AbortController();
+  const exiting = loadPhoto("summer", "high", swipe.signal);
+  swipe.abort();
+  await assert.rejects(exiting, {name:"AbortError"});
+  assert.equal(calls.length, 6);
+});
+
 test("only load requested photos, honour a switch in flight and reuse each finished view", async t => {
   const { mountViews } = await import("../scripts/time-views.js");
   const events = new EventTarget();

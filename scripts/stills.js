@@ -1,9 +1,11 @@
-import { startFlight } from "./flight.js?v=9081d82532a4";
+import { startFlight } from "./flight.js?v=fc0bbc71947d";
 import * as T from "../assets/vendor/three/three.module.min.js";
 import { buildDiorama, disposeScene } from "./dioramas.js?v=eca438a75420";
-import { startParallax } from "./parallax.js?v=91ac1511de31";
+import { startParallax } from "./parallax.js?v=a36d536e8de5";
 import { tiltControl } from "./tilt.js?v=0dbd20244c4c";
-import { mountOrbit } from "./orbit.js?v=c365670c8352";
+import { mountOrbit } from "./orbit.js?v=3ddd4f4e6847";
+import { loadPhoto } from "./photo-layers.js?v=ac4980e6c2ee";
+import { startScenePreload } from "./scene-preload.js?v=4e9399c7736d";
 
 const portrait=matchMedia("(max-aspect-ratio: 4/5)");
 const skyKey=()=>portrait.matches ? "plane-mobile" : "plane";
@@ -12,6 +14,7 @@ const viewport={rootMargin:"-"+(document.querySelector(".mast").offsetHeight+2)+
 
 function fallback(section) {
   const template=section.querySelector("template.fallback");
+  if(section.id==="intro") section.dataset.sceneReady="";
   if(!template || section.querySelector(".art,.crests")) return;
   template.after(template.content.cloneNode(true));
   if(section.id==="other") {
@@ -127,13 +130,14 @@ function liveSky(section,flight) {
 
 // These fixed views are exported by scripts/bake-home.cjs. Keep the
 // flight overlay live and let each ring drift on its original CSS timeline.
-async function bakedCanvas(name) {
-  const url="assets/images/home/baked/"+name+".webp";
+const bakedUrl=name=>"assets/images/home/baked/"+name+".webp";
+const crests=[1,2,3,4].map(i=>bakedUrl("crests-"+i));
+async function bakedCanvas(url) {
   // Canvas and img use different downsampling filters at small sizes.
   const canvas=document.createElement("canvas");
   if(typeof createImageBitmap==="function" && location.protocol!=="file:") {
     try {
-      const image=await new T.ImageBitmapLoader().loadAsync(url);
+      const image=await createImageBitmap(await loadPhoto(url),{premultiplyAlpha:"none",colorSpaceConversion:"none"});
       canvas.width=image.width;
       canvas.height=image.height;
       canvas.getContext("2d").drawImage(image,0,0);
@@ -157,25 +161,37 @@ function mountStills(flight) {
     if(id==="about") {
       const rings=document.createElement("div");
       rings.className="crests";
-      rings.append(...await Promise.all([1,2,3,4].map(i=>bakedCanvas("crests-"+i))));
+      rings.append(...await Promise.all(crests.map(bakedCanvas)));
       section.querySelector(".crest-frame").append(rings);
       return;
     }
-    const canvas=await bakedCanvas(id);
+    const canvas=await bakedCanvas(bakedUrl(id));
     canvas.className="marker";
     canvas.setAttribute("aria-hidden","true");
     section.prepend(canvas);
   }
+  const started=new Set();
   const observer=new IntersectionObserver(entries=>{
     for(const {target:section,isIntersecting} of entries) {
       if(!isIntersecting) continue;
       observer.unobserve(section);
+      started.add(section);
       show(section).catch(error=>{
         console.warn("Baked scene unavailable",section.id,error);
         fallback(section);
-      });
+      }).finally(()=>{section.dataset.sceneReady="";});
     }
-  },{rootMargin:"550px 0px"});
+  },viewport);
+  for(const id of ["flags","map","about"]) {
+    const section=document.getElementById(id);
+    const needed=()=>id==="about" || !compact.matches;
+    chapters.set(section,{
+      ready:()=>(!needed() || section.hasAttribute("data-scene-ready")) &&
+        (id!=="map" || section.hasAttribute("data-map-ready")),
+      photos:()=>!needed() || started.has(section) || typeof createImageBitmap!=="function" ? [] :
+        id==="about" ? crests : [bakedUrl(id)]
+    });
+  }
   flight?.observe(document.querySelector("#summer .art"));
   observer.observe(document.getElementById("about"));
   function watchMarkers() {
@@ -188,7 +204,8 @@ function mountStills(flight) {
 }
 
 const reduced=matchMedia("(prefers-reduced-motion: reduce)");
-const pan=startParallax(reduced,viewport);
+const chapters=new Map();
+const pan=startParallax(reduced,viewport,chapters);
 let flight,steerOrbit;
 function steer(x,y,pointer) {
   pan(x,y);
@@ -211,8 +228,14 @@ const intro=document.getElementById("intro");
 try {
   liveSky(intro,flight);
   mountStills(flight);
-  steerOrbit=mountOrbit(document.getElementById("other"),flight,reduced,viewport,fallback);
+  steerOrbit=mountOrbit(document.getElementById("other"),flight,reduced,viewport,fallback,chapters);
 } catch(error) {
   console.warn("WebGL unavailable",error);
   document.querySelectorAll(".scene").forEach(fallback);
 }
+chapters.set(intro,{
+  ready:()=>!!intro.querySelector("canvas.art[data-triangles]") ||
+    (intro.hasAttribute("data-scene-ready") && intro.querySelector("picture.art img")?.complete),
+  photos:()=>[]
+});
+startScenePreload(chapters,viewport);

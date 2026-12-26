@@ -1,6 +1,6 @@
 import * as T from "../assets/vendor/three/three.module.min.js";
 import { flightModel, lightAircraft } from "./dioramas.js?v=eca438a75420";
-import { rotatingEarth, earthView } from "./satellite-earth.js?v=5003dacf9c32";
+import { rotatingEarth, earthView, earthPhotos } from "./satellite-earth.js?v=811a488b48d0";
 
 import { rx } from "./earth-atlas.js?v=c3bc5623ef5b";
 import { vapourRibbon } from "./flight-wake.js?v=74a87b762993";
@@ -147,7 +147,7 @@ async function compose() {
 }
 // Keep a live depth buffer for the Earth. It cannot share the renderer that
 // captures the static posters and disposes their geometry immediately.
-export function mountOrbit(section,flight,reduced,viewport,fallback) {
+export function mountOrbit(section,flight,reduced,viewport,fallback,chapters) {
   let view,renderer,slot,frame=0,last=0,visible=false,phase=flight ? null : 1,reverse=false,tx=0,ty=0;
   const mobile=matchMedia("(max-aspect-ratio:4/5)");
   function draw(now,force=false) {
@@ -223,9 +223,15 @@ export function mountOrbit(section,flight,reduced,viewport,fallback) {
     flight?.observeOrbit(slot,shareDepth,view.curve);
     resume();
   }
-  const preload=new IntersectionObserver(([entry])=>{
+  let started=false;
+  chapters.set(section,{
+    ready:()=>section.hasAttribute("data-scene-ready"),
+    photos:()=>started || typeof createImageBitmap!=="function" ? [] : earthPhotos
+  });
+  const mount=new IntersectionObserver(([entry])=>{
     if(!entry.isIntersecting) return;
-    preload.disconnect();
+    mount.disconnect();
+    started=true;
     load().catch(error=>{
       console.warn("Live Earth unavailable",error);
       cancelAnimationFrame(frame);
@@ -233,9 +239,9 @@ export function mountOrbit(section,flight,reduced,viewport,fallback) {
       renderer?.dispose();
       renderer=null;
       fallback(section);
-    });
-  },{rootMargin:"110% 0px"});
-  preload.observe(section);
+    }).finally(()=>{section.dataset.sceneReady="";});
+  },viewport);
+  mount.observe(section);
   new IntersectionObserver(entries=>{
     for(const entry of entries) {
       visible=entry.isIntersecting;

@@ -1,6 +1,6 @@
-import { photoCutter, attach, loadPhoto, asImage } from "./photo-layers.js?v=4811a262872c";
-import { mountViews } from "./time-views.js?v=b3f452ca41e9";
-import { surface, profile, refineContour, loadFills, fillTexture, reveal } from "./photo-edges.js?v=a648ed6cde12";
+import { photoCutter, attach, loadPhoto, asImage } from "./photo-layers.js?v=ac4980e6c2ee";
+import { mountViews } from "./time-views.js?v=fb8e4b1a222f";
+import { surface, profile, refineContour, loadFills, withFills, fillTexture, reveal } from "./photo-edges.js?v=5d625dda6d3a";
 
 // The six photographs have different lenses and standpoints. Each trace
 // uses the actual plate, normalized to 960 units wide, with no sky swaps.
@@ -265,9 +265,11 @@ function motion(frame,sky,stone,ground,tower,relief,glass) {
   };
 }
 
-async function build({view,mode},width,portrait,isCurrent,beforePaint) {
-  const url=new URL("../assets/images/home/courts/"+view.asset+".webp",import.meta.url);
-  const [atlas,image]=await Promise.all([loadFills(),loadPhoto(url,isCurrent() ? "high" : "low")]);
+const courtPhoto=view=>new URL("../assets/images/home/courts/"+view.asset+".webp",import.meta.url);
+
+async function build({view,mode},width,portrait,isCurrent,beforePaint,signal) {
+  const url=courtPhoto(view);
+  const [atlas,image]=await Promise.all([loadFills(),loadPhoto(url,isCurrent() ? "high" : "low",signal)]);
   await beforePaint();
   try {
     const density=Math.min(portrait ? 2 : 2.6,Math.max(1,width/960));
@@ -286,6 +288,7 @@ export function mountCourt(stage,install,reduced) {
   const [photo,rights]=caption.querySelectorAll("a");
   mountViews(stage,install,reduced,{
     views:courts[stage.parentElement.id],panelClass:"court-view",fit:courtFrame,build,
+    photos:({view})=>withFills(courtPhoto(view)),
     onChange(view) {
       photo.href="https://commons.wikimedia.org/wiki/File:"+view.file.replaceAll(" ","_");
       photo.textContent=view.author+" / Wikimedia Commons";

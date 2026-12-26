@@ -154,9 +154,12 @@
         maxZoom: 18,
       });
       let loaded = 0;
-      tiles.on("loading", () => { loaded = 0; });
+      tiles.on("loading", () => { loaded = 0; delete preview.closest(".scene").dataset.mapReady; });
       tiles.on("tileload", () => { loaded++; status.hidden = true; });
-      tiles.on("load", () => { status.hidden = loaded > 0 || !!preview.querySelector(".leaflet-tile-loaded"); });
+      tiles.on("load", () => {
+        status.hidden = loaded > 0 || !!preview.querySelector(".leaflet-tile-loaded");
+        preview.closest(".scene").dataset.mapReady = "";
+      });
       tiles.addTo(map);
       // A translation can change the available map height without a viewport resize.
       new ResizeObserver(() => map.invalidateSize({ animate: false })).observe(preview);
@@ -164,6 +167,7 @@
       translateMap();
     } catch {
       status.hidden = false;
+      preview.closest(".scene").dataset.mapReady = "";
     }
   }
   for (const button of campusButtons) button.addEventListener("click", () => select(button.dataset.name));
@@ -247,15 +251,14 @@
   window.addEventListener("scroll", syncChapter, { passive: true });
 
   if ("IntersectionObserver" in window) {
-    // Prepare the preview one chapter ahead. Keep tile layout and the
-    // first marker paint out of the middle of a wheel-driven glide.
+    // Only ask the tile provider for a map that is actually in view.
     const warmMap = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       warmMap.disconnect();
       if (document.documentElement.hasAttribute("data-chapter-turn")) {
         window.addEventListener("admitsync:chapter-settled", loadMap, { once: true });
       } else loadMap();
-    }, { rootMargin: "125% 0px" });
+    }, { rootMargin: "-2px 0px" });
     warmMap.observe(preview);
     const reveal = new IntersectionObserver((entries) => {
       for (const { target, isIntersecting } of entries) {

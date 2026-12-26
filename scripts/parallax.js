@@ -1,8 +1,8 @@
-import { mountPrinceton } from "./princeton.js?v=e54e9d0f7f4e";
-import { mountCourt } from "./campus-views.js?v=b3c475a19ca3";
-import { mountCentral } from "./central-parallax.js?v=94196e44007f";
+import { mountPrinceton } from "./princeton.js?v=214b567b77b7";
+import { mountCourt } from "./campus-views.js?v=db6555b08a1e";
+import { mountCentral } from "./central-parallax.js?v=1fe18a94b865";
 
-export function startParallax(reduced,viewport) {
+export function startParallax(reduced,viewport,chapters) {
   const visible=new Set();
   const scenes=new Map();
   let x=0,y=0,tx=0,ty=0,frame=0,last=0,time=0;
@@ -43,7 +43,11 @@ export function startParallax(reduced,viewport) {
   for(const stage of document.querySelectorAll(".scene .depth-scene")) {
     exposure.observe(stage);
     const mount=stage.closest("#summer") ? mountPrinceton : stage.closest("#hk") ? mountCentral : mountCourt;
-    mount(stage,scene=>{ scenes.set(stage,scene); wake(); },reduced);
+    mount(stage,scene=>{
+      scenes.set(stage,scene);
+      chapters.set(stage.closest(".scene"),scene);
+      wake();
+    },reduced);
   }
   window.addEventListener("admitsync:chapter-settled",wake);
   reduced.addEventListener("change",wake);

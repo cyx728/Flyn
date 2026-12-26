@@ -1,10 +1,52 @@
-// Send compressed photos to the worker. Creating a bitmap from a decoded
-// <img> on the page can still synchronously copy an entire 4K photograph.
-export async function loadPhoto(url, priority = "low") {
-  if (location.protocol === "file:") return asImage(url);
-  const response = await fetch(url, {priority});
+async function requestPhoto(url, priority, signal) {
+  const response = await fetch(url, {priority, signal});
   if (!response.ok) throw new Error("Missing photo: " + url);
   return response.blob();
+}
+
+// Only retain compressed files for the next chapters. A visible view takes
+// ownership of its request, so pruning can never abort a foreground load.
+const ahead = new Map();
+export function dropPhoto(url) {
+  const key = String(url);
+  const entry = ahead.get(key);
+  ahead.delete(key);
+  entry?.controller.abort();
+}
+
+export function keepPhotos(urls) {
+  const keep = new Set(urls.map(String));
+  for (const url of ahead.keys()) if (!keep.has(url)) dropPhoto(url);
+}
+
+export function preloadPhoto(url) {
+  const key = String(url);
+  if (ahead.has(key)) return ahead.get(key).ready;
+  const entry = {controller: new AbortController()};
+  ahead.set(key, entry);
+  entry.ready = requestPhoto(url, "low", entry.controller.signal).catch(() => {
+    if (ahead.get(key) === entry) ahead.delete(key);
+    return null; // Retry normally if the user opens this chapter.
+  });
+  return entry.ready;
+}
+
+// Send compressed photos to the worker. Creating a bitmap from a decoded
+// <img> on the page can still synchronously copy an entire 4K photograph.
+export async function loadPhoto(url, priority = "high", signal) {
+  if (location.protocol === "file:") return asImage(url);
+  const key = String(url);
+  const entry = ahead.get(key);
+  if (entry) {
+    ahead.delete(key);
+    const stop = () => entry.controller.abort();
+    signal?.addEventListener("abort", stop, {once: true});
+    const photo = await entry.ready;
+    signal?.removeEventListener("abort", stop);
+    if (signal?.aborted) throw signal.reason;
+    if (photo) return photo;
+  }
+  return requestPhoto(url, priority, signal);
 }
 
 export async function asImage(source) {

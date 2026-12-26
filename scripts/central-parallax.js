@@ -1,6 +1,6 @@
-import { photoCutter, attach, loadPhoto, asImage } from "./photo-layers.js?v=4811a262872c";
-import { profile, surface, repair, refineContour, loadFills, fillTexture, reveal, trace, outlineMask } from "./photo-edges.js?v=a648ed6cde12";
-import { mountViews, sceneBlend as harbourBlend } from "./time-views.js?v=b3f452ca41e9";
+import { photoCutter, attach, loadPhoto, asImage } from "./photo-layers.js?v=ac4980e6c2ee";
+import { profile, surface, repair, refineContour, loadFills, withFills, fillTexture, reveal, trace, outlineMask } from "./photo-edges.js?v=5d625dda6d3a";
+import { mountViews, sceneBlend as harbourBlend } from "./time-views.js?v=fb8e4b1a222f";
 export { harbourBlend };
 import { harbourWater } from "./harbour-water.js?v=94b77feea911";
 
@@ -334,18 +334,23 @@ function motion(frame,sky,mountain,district,towers,pier,waterline,ripple,ferries
   };
 }
 
+function harbourPhoto(mode,large) {
+  return new URL("../assets/images/home/central-"+mode+(large ? "" : "-1920")+".webp",import.meta.url);
+}
+
 export function mountCentral(stage,install,reduced) {
   const credit=stage.parentElement.querySelector(".harbour-credit");
   const link=credit.querySelector(".photo-source");
   const water=harbourWater();
-  async function build(scene,width,portrait,isCurrent,beforePaint) {
+  async function build(scene,width,portrait,isCurrent,beforePaint,signal) {
     const {view,mode}=scene;
     const fills=loadFills();
     const large=width>1920;
-    const url=new URL("../assets/images/home/central-"+mode,import.meta.url).href;
     const priority=isCurrent() ? "high" : "low";
-    const image=await loadPhoto(url+(large ? "" : "-1920")+".webp",priority)
-      .catch(()=>loadPhoto(url+(large ? "-1920" : "")+".webp",priority));
+    const image=await loadPhoto(harbourPhoto(mode,large),priority,signal).catch(error=>{
+      if(signal.aborted) throw error;
+      return loadPhoto(harbourPhoto(mode,!large),priority,signal);
+    });
     const [atlas]=await Promise.all([fills,beforePaint()]);
     try {
       const density=clamp(width*1.12/960,1,portrait ? 2.5 : 3.5);
@@ -360,6 +365,7 @@ export function mountCentral(stage,install,reduced) {
   }
   mountViews(stage,install,reduced,{
     views:harbourViews,fit:harbourFrame,build,panelClass:"harbour-view",
+    photos:({mode},width)=>withFills(harbourPhoto(mode,width>1920)),
     onChange(view) {
       link.href="https://commons.wikimedia.org/wiki/File:"+view.file;
       link.textContent=view.author+" / Wikimedia Commons";

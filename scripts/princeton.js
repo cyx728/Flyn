@@ -1,6 +1,6 @@
-import { photoCutter, attach, loadPhoto, asImage } from "./photo-layers.js?v=4811a262872c";
-import { surface, repair } from "./photo-edges.js?v=a648ed6cde12";
-import { mountViews } from "./time-views.js?v=b3f452ca41e9";
+import { photoCutter, attach, loadPhoto, asImage } from "./photo-layers.js?v=ac4980e6c2ee";
+import { surface, repair } from "./photo-edges.js?v=5d625dda6d3a";
+import { mountViews } from "./time-views.js?v=fb8e4b1a222f";
 
 // Measurements on the three original exposures, normalized to 960 units
 // wide. The lawn side and entrance side have different tower sight lines.
@@ -160,10 +160,10 @@ function part(parent,name) {
   return node;
 }
 
-async function build({mode,view},width,portrait,current,beforePaint) {
+async function build({mode,view},width,portrait,current,beforePaint,signal) {
   const pixels=Math.ceil(width*1.25);
   const url=nassauPhoto(mode,pixels);
-  const image=await loadPhoto(url,current() ? "high" : "low");
+  const image=await loadPhoto(url,current() ? "high" : "low",signal);
   await beforePaint();
   const frame=part(null,"court-frame");
   let layers;
@@ -206,6 +206,7 @@ export function mountPrinceton(stage,install,reduced) {
   const license=caption.querySelector(".photo-license");
   mountViews(stage,install,reduced,{
     views:nassauViews,panelClass:"nassau-view",fit:nassauFrame,build,
+    photos:({mode},width)=>[nassauPhoto(mode,Math.ceil(width*1.25))],
     onChange(view) {
       source.href=view.source;
       source.querySelector(".photographer").textContent=view.author;

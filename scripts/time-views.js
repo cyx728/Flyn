@@ -25,7 +25,7 @@ async function beforePaint(isCurrent) {
 
 // All three chapters keep their own prepared layers. Images finished out
 // of order never supersede the latest time selection, even on first load.
-export function mountViews(stage,install,reduced,{views,fit,build,panelClass,onChange}) {
+export function mountViews(stage,install,reduced,{views,fit,photos:sources,build,panelClass,onChange}) {
   const copy=stage.closest(".scene").querySelector(".copy");
   const portrait=matchMedia("(max-aspect-ratio: 23/20)");
   const scenes=Object.entries(views).map(([mode,view])=>{
@@ -39,7 +39,7 @@ export function mountViews(stage,install,reduced,{views,fit,build,panelClass,onC
   const selected=()=>scenes.find(s=>s.mode===document.documentElement.dataset.time) || scenes[0];
   let visible=false,active,animation=0;
   let pose=[0,0,0];
-  // A photo already in flight can become hidden after a quick time switch.
+  // A downloaded photo can become hidden after a quick time switch.
   // Keep it for reuse without blocking the selected photo's first paint.
   const waiting=new Map();
   // A brief stop between wheel gestures is not a good time to start
@@ -57,6 +57,7 @@ export function mountViews(stage,install,reduced,{views,fit,build,panelClass,onC
   }
   async function paintWhenNeeded(scene,current) {
     await beforePaint(current);
+    if(!visible && scene.request.signal.aborted) throw scene.request.signal.reason;
     while(active && !current() && !canWarm()) {
       await new Promise(resolve=>waiting.set(scene,resolve));
       if(!current()) await beforePaint(current);
@@ -80,13 +81,21 @@ export function mountViews(stage,install,reduced,{views,fit,build,panelClass,onC
   observer.observe(stage);
   observer.observe(copy);
   portrait.addEventListener("change",layout);
-  install({move(x,y,t) {
-    pose=[x,y,t];
-    if(waiting.size && canWarm()) for(const scene of waiting.keys()) resume(scene);
-    for(const scene of scenes) {
-      if(!scene.panel.hidden) scene.move(x,y,t,scene.camera);
+  install({
+    ready:()=>!!active && !animation && (active===selected() || selected().failed),
+    photos() {
+      const scene=selected();
+      if(scene.frame || scene.request || !sources) return [];
+      return sources(scene,rectangle(scene).width*devicePixelRatio);
+    },
+    move(x,y,t) {
+      pose=[x,y,t];
+      if(waiting.size && canWarm()) for(const scene of waiting.keys()) resume(scene);
+      for(const scene of scenes) {
+        if(!scene.panel.hidden) scene.move(x,y,t,scene.camera);
+      }
     }
-  }});
+  });
 
   function show(target) {
     cancelAnimationFrame(animation);
@@ -119,24 +128,27 @@ export function mountViews(stage,install,reduced,{views,fit,build,panelClass,onC
     const panel=scene.panel;
     const width=rectangle(scene).width*devicePixelRatio;
     const current=()=>scene===selected();
-    Object.assign(scene,await build(scene,width,portrait.matches,current,()=>paintWhenNeeded(scene,current)));
+    Object.assign(scene,await build(scene,width,portrait.matches,current,()=>paintWhenNeeded(scene,current),scene.request.signal));
     panel.append(scene.frame);
     layout();
     if(selected()===scene || (!active && selected().failed)) show(scene);
   }
   function load(scene) {
-    if(scene.frame || scene.loading) return;
-    scene.loading=true;
+    if(scene.frame || scene.request) return;
+    const request=scene.request=new AbortController();
     scene.failed=false;
     prepare(scene).catch(error=>{
+      if(request.signal.aborted) return;
       console.warn("Could not load view",error);
       scene.failed=true;
       const fallback=scenes.find(s=>s.frame);
       if(!active && fallback) show(fallback);
     }).finally(()=>{
-      scene.loading=false;
+      scene.request=null;
+      // A rapid reverse swipe may have returned before abort settled.
+      if(visible && request.signal.aborted && scene===selected() && !scene.frame) load(scene);
       // Try alternatives one at a time, only if there is no usable view.
-      if(visible && !active && selected().failed && !scenes.some(s=>s.loading)) {
+      if(visible && !active && selected().failed && !scenes.some(s=>s.request)) {
         const next=scenes.find(s=>!s.failed);
         if(next) load(next);
       }
@@ -144,16 +156,21 @@ export function mountViews(stage,install,reduced,{views,fit,build,panelClass,onC
   }
   function update() {
     const target=selected();
+    for(const scene of scenes) {
+      if(!visible || scene!==target) scene.request?.abort();
+    }
+    if(!visible) return;
     resume(target);
     if(target.frame) {
       if(target!==active) show(target);
-    } else if(visible) load(target);
+    } else load(target);
   }
   window.addEventListener("admitsync:time",update);
   // Start as the chapter scrolls in. Ignore the shared edge of snapped
   // chapters so landing on the intro does not fetch any campus photos.
+  const top=(document.querySelector?.(".mast")?.offsetHeight || 0)+2;
   new IntersectionObserver(entries=>{
     visible=entries.at(-1).isIntersecting;
-    if(visible) update();
-  },{rootMargin:"-2px 0px"}).observe(stage);
+    update();
+  },{rootMargin:"-"+top+"px 0px -2px"}).observe(stage);
 }

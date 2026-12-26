@@ -1,4 +1,4 @@
-import { loadPhoto } from "./photo-layers.js?v=4811a262872c";
+import { loadPhoto } from "./photo-layers.js?v=ac4980e6c2ee";
 const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
 
 // Return the upper boundary of a filled silhouette, including vertical walls.
@@ -23,9 +23,11 @@ export function surface(w,h) {
 // One small atlas for all nine photographs. It contains no architecture.
 // If it is unavailable the same masks work with photo-only interpolation.
 let fills;
+const fillURL=new URL("../assets/images/home/edge-fills.webp?v=58cdb7d046fe",import.meta.url);
+export const withFills=url=>fills ? [url] : [url,fillURL];
 export function loadFills() {
   if(!fills) {
-    fills=loadPhoto(new URL("../assets/images/home/edge-fills.webp?v=58cdb7d046fe",import.meta.url)).catch(()=>null);
+    fills=loadPhoto(fillURL).catch(()=>null);
   }
   return fills;
 }
