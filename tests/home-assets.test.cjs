@@ -6,6 +6,20 @@ const { createHash } = require("node:crypto");
 
 const read = file => fs.readFileSync(path.join(__dirname, "..", file));
 
+test("catalogues try versioned font subsets first and keep the original family as fallback", () => {
+  const css = read("css/style.css").toString();
+  assert.match(css, /:root\s*\{[^}]*"PuHuiTi Site", "Alibaba PuHuiTi"/);
+  for (const weight of [400, 500, 700]) {
+    const file = "assets/fonts/site-" + weight + ".woff2";
+    const font = read(file);
+    const hash = createHash("sha256").update(font).digest("hex").slice(0, 12);
+    assert.ok(css.includes(file + "?v=" + hash));
+    assert.equal(font.toString("ascii", 0, 4), "wOF2");
+    assert.equal(font.readUInt32BE(8), font.length);
+    assert.ok(font.length < 1024 * 1024);
+  }
+});
+
 test("home and sign-in share versioned font subsets, with WOFF2 first", () => {
   for (const page of ["index.html", "pages/verification.html"]) {
     assert.match(read(page).toString(), /css\/entry-fonts\.css\?v=/);

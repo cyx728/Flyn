@@ -37,11 +37,10 @@ export function mountViews(stage,install,reduced,{views,fit,build,panelClass,onC
     return {mode,view,panel,weight:0};
   });
   const selected=()=>scenes.find(s=>s.mode===document.documentElement.dataset.time) || scenes[0];
-  let near=false,warmed=false,active,animation=0;
+  let visible=false,active,animation=0;
   let pose=[0,0,0];
-  // Download all periods, but do not decode hidden photographs
-  // into layers while another chapter is on screen. The first available
-  // view (including a fallback) and explicit time changes never wait.
+  // A photo already in flight can become hidden after a quick time switch.
+  // Keep it for reuse without blocking the selected photo's first paint.
   const waiting=new Map();
   // A brief stop between wheel gestures is not a good time to start
   // decoding two more large photos. Explicit theme changes bypass this.
@@ -128,6 +127,7 @@ export function mountViews(stage,install,reduced,{views,fit,build,panelClass,onC
   function load(scene) {
     if(scene.frame || scene.loading) return;
     scene.loading=true;
+    scene.failed=false;
     prepare(scene).catch(error=>{
       console.warn("Could not load view",error);
       scene.failed=true;
@@ -135,12 +135,10 @@ export function mountViews(stage,install,reduced,{views,fit,build,panelClass,onC
       if(!active && fallback) show(fallback);
     }).finally(()=>{
       scene.loading=false;
-      // Let the requested photograph take the bandwidth and first paint.
-      // A change of time still calls load immediately, even during decode.
-      // Warm both alternatives after success or failure for fast revisits.
-      if(!warmed) {
-        warmed=true;
-        for(const other of scenes) if(other!==scene) load(other);
+      // Try alternatives one at a time, only if there is no usable view.
+      if(visible && !active && selected().failed && !scenes.some(s=>s.loading)) {
+        const next=scenes.find(s=>!s.failed);
+        if(next) load(next);
       }
     });
   }
@@ -149,12 +147,13 @@ export function mountViews(stage,install,reduced,{views,fit,build,panelClass,onC
     resume(target);
     if(target.frame) {
       if(target!==active) show(target);
-    } else if(near) load(target);
+    } else if(visible) load(target);
   }
   window.addEventListener("admitsync:time",update);
+  // Start as the chapter scrolls in. Ignore the shared edge of snapped
+  // chapters so landing on the intro does not fetch any campus photos.
   new IntersectionObserver(entries=>{
-    near=entries.at(-1).isIntersecting;
-    if(!near) return;
-    update();
-  },{rootMargin:"100% 0px"}).observe(stage);
+    visible=entries.at(-1).isIntersecting;
+    if(visible) update();
+  },{rootMargin:"-2px 0px"}).observe(stage);
 }

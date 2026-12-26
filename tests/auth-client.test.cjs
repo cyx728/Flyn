@@ -69,6 +69,26 @@ test("HTTPS navigation is usable before discovery, but the session waits for bot
   assert.deepEqual([...timers.values()], [30000]);
 });
 
+test("session discovery skips me only for a confirmed guest and notices subsequent sign-in", async () => {
+  let signedIn = false;
+  const { auth, requests } = load("https://flyn.example/", path =>
+    path.endsWith("/health") ? { ...health, signedIn, features: { syncPatch: true } } :
+      { user: { id: "1", username: "Example", profileRevision: 1 } });
+  await tick();
+  assert.equal(requests.length, 1);
+  assert.equal(requests[0].url.search, "?session=1");
+  assert.equal(auth.available(), true);
+  assert.equal(auth.user, null);
+  signedIn = true;
+  await auth.probe();
+  assert.equal(auth.user.id, "1");
+  assert.equal(auth.supportsSyncPatch, true);
+  signedIn = false;
+  await auth.probe();
+  assert.equal(auth.user, null);
+  assert.deepEqual(requests.map(r => r.url.pathname.split("/").pop()), ["health","health","me","health"]);
+});
+
 test("temporary failure keeps the HTTPS entry, retries promptly and restores the session", async () => {
   let offline = true;
   const { auth, link, timers } = load("https://flyn.example/", path => {

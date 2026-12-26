@@ -128,10 +128,11 @@ python scripts/serve.py
 
 首页直接使用仓库内的字体和图片，预览与发布时无需构建。修改对应素材后，在仓库根目录重新生成并一并提交产物。
 
+- 本科、夏校、院校地图等内容页共用三种字重的 `site-*.woff2`。增加页面文字或更新目录数据后可运行 `python scripts/subset-home-fonts.py --site`，从页面、脚本、样式和数据中提取用字，重建子集并更新 `css/style.css`。同步更新各页对该样式表的版本引用。用户姓名和新增内容中未覆盖的字仍可使用完整字体。
 - 修改首页、账号页、导航栏文案或项目名称后，运行 `python scripts/subset-home-fonts.py`（需要 fonttools 和 Brotli）。脚本从原版普惠体生成首页和账号页共用的 WOFF2 和 WOFF 子集，并更新 CSS 中的字体版本号。同步更新两个页面引用的样式表版本号。固定倒计时的扩展字符按需加载。账号页输入的其他字符使用系统字体，首页仍保留完整字体回退。
 - 修改旧版夏校模型、标记或校徽模型后，运行 `node scripts/bake-home.cjs`（需要 Playwright、Chrome 和 sharp）。脚本按原画布尺寸导出无损 WebP 并校验像素。纸飞机和四层校徽的运动仍由浏览器控制。
 - 重新导出美英校园照片时，按校园照片表中的顺序下载六张原始 JPEG，安装 FFmpeg 后运行 `node scripts/bake-courts.cjs mit-day.jpg mit-sunset.jpg mit-night.jpg kings-day.jpg kings-sunset.jpg kings-night.jpg`。脚本检查文件重复并等比缩放至多 3840 像素宽。替换原片时需同步更新 `scripts/campus-views.js` 中的轮廓、定位点与署名，并运行 `node --test tests/home-assets.test.cjs` 校验。
-- 如需重新导出维港照片，下载上表的原始 JPEG 后，用安装了 FFmpeg 的电脑运行 `node scripts/bake-central.cjs day.jpg sunset.jpg night.jpg`。脚本生成全尺寸和 1920 像素宽的 WebP，接近香港本科页时，网页按屏幕尺寸选择分辨率，优先准备当前时段，再缓存其余场景。在本页切换时段会复用已有图层，连续选择时从当前混合画面接续过渡。用 `node --test tests/daylight.test.cjs` 检查时段、缓存有效期、分层轮廓、画面过渡和纸飞机配色。
+- 如需重新导出维港照片，下载上表的原始 JPEG 后，用安装了 FFmpeg 的电脑运行 `node scripts/bake-central.cjs day.jpg sunset.jpg night.jpg`。脚本生成全尺寸和 1920 像素宽的 WebP。照片章节进入视口时只加载当前时段，维港和拿骚楼会按屏幕尺寸选择分辨率。切换时段时复用已加载的图层，首次加载失败会依次尝试其他时段。用 `node --test tests/daylight.test.cjs tests/home-performance.test.cjs` 检查时段、图层加载、画面过渡和纸飞机配色。
 - 旧版中环三维模型仅在模型比对页中保留。修改该模型后，运行 `node --test tests/central.test.cjs` 核对相机、射线命中、裁切和纸飞机路线，再打开 `tests/home-models.html#central` 检查原机位、平移和白模。旧版维港 SVG 与导出脚本保留供对照，首页无需加载或重新生成这些图层。
 
 ## GitHub Pages

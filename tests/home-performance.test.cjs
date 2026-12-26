@@ -40,7 +40,7 @@ test("homepage preview coordinates agree with every selectable campus in the map
   }
 });
 
-test("load the selected photo first, honour a switch in flight and warm all three once", async t => {
+test("only load requested photos, honour a switch in flight and reuse each finished view", async t => {
   const { mountViews } = await import("../scripts/time-views.js");
   const events = new EventTarget();
   let notify, motion, playing = false;
@@ -78,6 +78,7 @@ test("load the selected photo first, honour a switch in flight and warm all thre
     },
   });
   const enter = () => notify([{ isIntersecting: true }]);
+  assert.deepEqual(calls, []);
   enter();
   assert.deepEqual(calls, ["sunset"]);
   root.dataset.time = "night";
@@ -86,13 +87,17 @@ test("load the selected photo first, honour a switch in flight and warm all thre
   pending.night();
   await new Promise(setImmediate);
   assert.equal(stage.dataset.view, "night");
+  assert.deepEqual(calls, ["sunset", "night"]);
   pending.sunset();
-  pending.day();
   await new Promise(setImmediate);
   await new Promise(setImmediate);
   assert.deepEqual(painted, ["night"]);
+  notify([{ isIntersecting: false }]);
   root.dataset.time = "day";
   events.dispatchEvent(new Event("admitsync:time"));
+  assert.deepEqual(calls, ["sunset", "night"]);
+  enter();
+  pending.day();
   await new Promise(setImmediate);
   assert.equal(stage.dataset.view, "day");
   assert.deepEqual(painted, ["night", "day"]);
@@ -104,6 +109,23 @@ test("load the selected photo first, honour a switch in flight and warm all thre
   enter();
   assert.equal(stage.dataset.view, "day");
   assert.deepEqual(calls, ["sunset", "night", "day"]);
+
+  // If the first photo is unavailable, stop at the first working fallback.
+  const other = { ...element(), closest: stage.closest };
+  const attempts = [];
+  t.mock.method(console, "warn", () => {});
+  mountViews(other, () => {}, { matches: true }, {
+    views: { day: {}, sunset: {}, night: {} }, fit: () => box,
+    async build({ mode }) {
+      attempts.push(mode);
+      if (mode === "day") throw new Error("missing photo");
+      return { frame: element(), move() {} };
+    },
+  });
+  enter();
+  await new Promise(setImmediate);
+  assert.equal(other.dataset.view, "sunset");
+  assert.deepEqual(attempts, ["day", "sunset"]);
 });
 
 test("photo workers receive compressed data without decoding on the scrolling page", async t => {

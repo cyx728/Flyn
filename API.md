@@ -27,7 +27,7 @@
 
 HTTPS 站点在导航栏就绪后即显示登录入口和账号搜索结果。GitHub Pages 仍隐藏入口，本地预览在后端可用后显示入口。入口可见性由 `flynAuth.showEntry()` 判断，实际连接状态由 `flynAuth.available()` 判断。
 
-页面先请求 `GET health`，要求 `service` 为 flyn、`version` 为数字 1，并核对运行环境。随后请求 `GET me`。两次检查各有 15 秒的超时时间，均通过后才显示登录、注册或重置密码表单。网络中断时，HTTPS 账号页可点击「重新连接」，不需要刷新整个页面。
+页面先请求 `GET health?session=1`，要求 `service` 为 flyn、`version` 为数字 1，并核对运行环境。仅当服务端明确返回 `signedIn: false` 时跳过 `GET me`。已登录用户及未提供此字段的旧服务继续读取 `me`。每个请求的超时时间为 15 秒，检查通过后才显示登录、注册或重置密码表单。网络中断时，HTTPS 账号页可点击「重新连接」，不需要刷新整个页面。
 
 从 health.features 读取渠道能力。phoneRegistration 默认为 false，注册页仅显示邮箱。phoneOtp 控制已注册用户的手机验证码登录、找回和绑定。emailDelivery 为 console、outlook、graph 或 gateway，只有 console 邮件验证码在本机控制台显示。测试环境启用 outlook 或 graph 后也会真实发信。通过 `flynAuth.consoleCode(channel)` 选择取码提示。Graph 只由后端调用，前端不接触发件账号和授权凭据。请求成功仅表示受理，邮件可能延迟到达。
 
@@ -52,7 +52,7 @@ updateAccountEntry();
 
 | 方法和路径 | 请求体 | 成功响应 |
 | --- | --- | --- |
-| GET health | 无 | 200，`{"service":"flyn","version":1,"environment":"test","features":{"phoneRegistration":false,"phoneOtp":true,"emailDelivery":"console","syncEvents":true}}` |
+| GET health | 可选查询参数 session=1 | 200，返回 service、version、environment、features 和 emailRetryAfter。指定 session=1 时另附布尔字段 signedIn |
 | GET me | 可选查询参数 profileRevision | 200，`{"user":null}` 或 `{"user":{…}}`，版本相同时可只返回 userId 和 invitations |
 | GET friends | 无 | 当前账号的好友、收到及发出的请求 |
 | POST friends | userId、action 和对应参数 | 关系、可见范围或指定好友的分享内容 |
@@ -60,7 +60,7 @@ updateAccountEntry();
 | POST auth/profile | userId、profileRevision 以及修改的字段 | 200，返回更新后的 user |
 | GET sync | 可选查询参数 since 和 profileRevision | 200，独立比较申请和资料版本，按需返回更新 |
 | GET sync/events | 登录后用 EventSource 订阅 | 200，text/event-stream，仅推送变更通知 |
-| POST sync | userId、revision、data | 200，返回写入后的版本与快照 |
+| POST sync | userId、revision，加上 data 或 patch 二选一 | 200，data 写入返回完整快照，patch 写入只返回 userId、revision、updatedAt |
 | POST auth/code | channel、value、purpose | 200，通常为 `{"expiresIn":300,"retryAfter":60}`。第 5 封后 retryAfter 可能更长 |
 | POST auth/register | primary、username、password、confirmPassword，可选 avatar | 201，设置会话并返回 user |
 | POST auth/login | method 与下文对应字段 | 200，设置会话并返回 user |
@@ -190,7 +190,11 @@ await flynAuth.submit("profile", { userId, profileRevision, password: nextPasswo
 
 ### 传输结构
 
-`GET sync` 返回 `{userId, revision, updatedAt, data, counts}`。新账号的 revision 为 0、updatedAt 为 null、data 为空对象。若 `GET sync?since=3` 的版本仍是 3，响应只含前三个字段。写入必须 POST 完整快照，字段使用 JSON 原生类型。下例中的 revision 应替换成读取到的最新值。
+`GET sync` 返回 `{userId, revision, updatedAt, data, counts}`。新账号的 revision 为 0、updatedAt 为 null、data 为空对象。若 `GET sync?since=3` 的版本仍是 3，响应只含前三个字段。
+
+当 `health.features.syncPatch` 为 true，客户端可以提交 `{"userId":"<当前用户 ID>","revision":3,"patch":{"language":"en-US","summer-flags":null}}`。patch 只放变更的顶层字段，数组和筛选对象整体替换，null 删除该字段。合并后的完整请求仍受 1 MiB 限制。确认返回的用户和递增版本无误后，用发出请求时的副本更新基准，保留传输期间的新编辑。
+
+旧服务继续使用完整快照。下例中的 revision 应替换成读取到的最新值。
 
 ```json
 {
@@ -218,7 +222,7 @@ await flynAuth.submit("profile", { userId, profileRevision, password: nextPasswo
 
 1. 未登录时沿用当前站点的访客存储。浏览器会区分协议、主机和端口，迁移旧数据时先在原预览地址登录。首次登录保留访客原件，按项目或节点 ID 合并并去重。已有云端单值偏好优先，筛选按列合并。
 2. 登录后的本地副本按用户 ID 隔离，记录上次同步的快照、版本和未提交的修改。断网时保留该副本，后端恢复并确认会话后重试。明确退出后切回访客存储。已导入的访客记录不会反复导入，避免恢复已取消的标记或复制给其他账号。
-3. 修改约 250 毫秒后提交，可见页面每 15 秒复查，恢复网络或切回页面会触发同步。服务端用当前会话确认 userId 并在事务内比对 revision。写入成功版本加一。
+3. 修改约 250 毫秒后提交。已知基准版本并支持 patch 时可直接写入。首次导入、上次写入结果未知或版本冲突时先读取云端。服务端用当前会话确认 userId 并在事务内比对 revision，写入成功后版本加一。可见页面在事件流正常且已同步时每 60 秒复查，其他情况每 15 秒复查。收到通知、恢复网络或切回页面会触发同步。
 4. 收到 409 时读取最新快照，以上次同步结果为基准保留双方增删。单值偏好如双方都修改，以本轮提交端为准。每轮最多尝试 5 次，未完成的修改在本机等待下一轮重试。不要直接用旧快照覆盖新版本。
 
 ## 错误和重试

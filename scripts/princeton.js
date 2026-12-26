@@ -1,6 +1,6 @@
 import { photoCutter, attach, loadPhoto, asImage } from "./photo-layers.js?v=4811a262872c";
 import { surface, repair } from "./photo-edges.js?v=a648ed6cde12";
-import { mountViews } from "./time-views.js?v=efdd61c901af";
+import { mountViews } from "./time-views.js?v=b3f452ca41e9";
 
 // Measurements on the three original exposures, normalized to 960 units
 // wide. The lawn side and entrance side have different tower sight lines.

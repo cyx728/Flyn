@@ -16,6 +16,14 @@ const flynModel = (() => {
   const decode = (key, value) => value == null ? undefined : simple(key) ? value : JSON.parse(value);
   const index = items => new Map((items ?? []).map(item => [typeof item === "string" ? item : item.id, item]));
 
+  function patch(base, local) {
+    const changes = {};
+    for (const key of keys) {
+      if (!same(base[key], local[key])) changes[key] = local[key] ?? null;
+    }
+    return changes;
+  }
+
   function collection(base, local, cloud) {
     const result = index(cloud);
     const before = index(base);
@@ -95,5 +103,5 @@ const flynModel = (() => {
     };
     return { ...values, total: Object.values(values).reduce((n, value) => n + value, 0) };
   }
-  return { keys, catalogs, flagKeys, filterKeys, preferences, pins, encode, decode, same, merge, importGuest, counts };
+  return { keys, catalogs, flagKeys, filterKeys, preferences, pins, encode, decode, same, patch, merge, importGuest, counts };
 })();

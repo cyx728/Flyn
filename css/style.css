@@ -1,5 +1,7 @@
+/* Skip full-font requests for unsupported scripts and UI symbols such as ▸ and ⚐. */
 @font-face {
   font-family: "Alibaba PuHuiTi";
+  unicode-range: U+0000-052F, U+1E00-25B3, U+25BC-2642, U+2E80-9FFF, U+F900-FFFF, U+20000-2FFFF;
   src: url("../assets/fonts/AlibabaPuHuiTi-3-55-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
@@ -8,6 +10,7 @@
 
 @font-face {
   font-family: "Alibaba PuHuiTi";
+  unicode-range: U+0000-052F, U+1E00-25B3, U+25BC-2642, U+2E80-9FFF, U+F900-FFFF, U+20000-2FFFF;
   src: url("../assets/fonts/AlibabaPuHuiTi-3-65-Medium.woff2") format("woff2");
   font-weight: 500;
   font-style: normal;
@@ -16,9 +19,30 @@
 
 @font-face {
   font-family: "Alibaba PuHuiTi";
+  unicode-range: U+0000-052F, U+1E00-25B3, U+25BC-2642, U+2E80-9FFF, U+F900-FFFF, U+20000-2FFFF;
   src: url("../assets/fonts/AlibabaPuHuiTi-3-85-Bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
+  font-display: swap;
+}
+
+/* The full faces above remain available for names and newly added data. */
+@font-face {
+  font-family: "PuHuiTi Site";
+  src: url("../assets/fonts/site-400.woff2?v=386b99b3dfd5") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "PuHuiTi Site";
+  src: url("../assets/fonts/site-500.woff2?v=cc5aebf48fd6") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "PuHuiTi Site";
+  src: url("../assets/fonts/site-700.woff2?v=b12c317a0c13") format("woff2");
+  font-weight: 700;
   font-display: swap;
 }
 
@@ -48,7 +72,7 @@
   --card-radius: 22px;
   --lift: 0 12px 36px #14335b0c, 0 2px 8px #14335b05;
   --radius: 12px;
-  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "Alibaba PuHuiTi", "Microsoft YaHei", sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "PuHuiTi Site", "Alibaba PuHuiTi", "Microsoft YaHei", sans-serif;
   font-synthesis: none;
 }
 

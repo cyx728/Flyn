@@ -129,7 +129,9 @@ const flynAuth = (() => {
     if (!id) return;
     watching = id;
     const source = new EventSource(new URL("sync/events", base), { withCredentials: true });
+    let connected = false;
     events = source;
+    source.onopen = () => { connected = true; };
     source.onmessage = event => {
       if (source !== events || id !== user?.id) return;
       if (event.data === "session") {
@@ -142,7 +144,10 @@ const flynAuth = (() => {
     // EventSource reconnects after network failures. A closed stream (e.g.
     // an expired session) falls back to the normal authenticated sync loop.
     source.onerror = () => {
-      if (source === events && source.readyState === EventSource.CLOSED) stopWatching();
+      if (source !== events) return;
+      if (source.readyState === EventSource.CLOSED) stopWatching();
+      if (connected) window.dispatchEvent(new Event("flyn:stream-error"));
+      connected = false;
     };
   }
 
@@ -166,7 +171,7 @@ const flynAuth = (() => {
   let emailUntil = 0;
   async function request(path, body) {
     const controller = new AbortController();
-    const discovery = path === "health" || path === "me" || path.startsWith("me?");
+    const discovery = path.startsWith("health?") || path === "me" || path.startsWith("me?");
     const timeout = setTimeout(() => controller.abort(), path === "auth/code" ? 30000 : body || discovery ? 15000 : 3000);
     try {
       const response = await fetch(new URL(path, base), {
@@ -193,13 +198,14 @@ const flynAuth = (() => {
     const starting = revision;
     pending = (async () => {
       try {
-        const health = await request("health");
+        const health = await request("health?session=1");
         if (health.service !== "flyn" || health.version !== 1 ||
             !["production", "test"].includes(health.environment) ||
             (!local && health.environment === "test")) throw new Error("unavailable");
-        let state;
+        // Older services omit signedIn, so they still get the full me probe.
+        let state = health.signedIn === false ? { user: null } : null;
         const known = user;
-        if (environment === health.environment && Number.isSafeInteger(known?.profileRevision)) {
+        if (!state && environment === health.environment && Number.isSafeInteger(known?.profileRevision)) {
           state = await request("me?profileRevision=" + known.profileRevision);
           if (state.userId === known.id) state = { user: { ...known, invitations: state.invitations } };
         }
@@ -270,6 +276,8 @@ const flynAuth = (() => {
     return result;
   }
   return { available, showEntry, probe, submit, syncRequest,
+    get supportsSyncPatch() { return features.syncPatch === true; },
+    get watchingChanges() { return Boolean(events && events.readyState === EventSource.OPEN); },
     get measuresTraffic() { return available() && features.traffic === true; },
     reportTraffic: payload => request("traffic", payload),
     get emailUntil() { return emailUntil; },

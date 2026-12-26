@@ -8,6 +8,16 @@ const plain = value => JSON.parse(JSON.stringify(value));
 const flags = "undergraduate-flags";
 const pins = "pinned-countdowns";
 
+test("sync patches replace changed fields, remove with null and exclude untouched and private data", () => {
+  const large = Array.from({ length: 150 }, (_, i) => ({ id: "date-" + i }));
+  const before = { [flags]: ["mit"], [pins]: large, language: "zh-CN", "summer-flags": ["rsi"] };
+  const after = { [flags]: ["mit", "yale"], [pins]: plain(large), language: "en-US", password: "private" };
+  assert.deepEqual(plain(model.patch(before, after)), {
+    [flags]: ["mit", "yale"], "summer-flags": null, language: "en-US",
+  });
+  assert.deepEqual(plain(model.patch(before, plain(before))), {});
+});
+
 test("first use unions guest and cloud, keeps all pins and honours existing scalar preferences", () => {
   const local = {
     [flags]: ["oxford", "mit", "mit"], [pins]: [1, 2, 3, 4, 5].map(id => ({ id })),

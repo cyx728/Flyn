@@ -120,30 +120,43 @@ window.flynSync = (() => {
     // Read the saved state again after each await. Edits made while a request
     // was in flight (including in another tab) must remain pending.
     for (let attempt = 0; attempt < 5 && authenticated(id); attempt++) {
-      const version = load(id).revision;
-      const result = await flynAuth.syncRequest(version);
-      if (!authenticated(id)) return;
-      if (result.userId !== id) throw new Error("account_changed");
-      const current = load(id);
-      if (current.revision !== version) continue;
-      if (result.data) {
-        // A navigation can cancel the response after the server committed.
-        // Use the submitted snapshot as the base when it was accepted.
-        const accepted = current.sent && result.revision === version + 1 && model.same(current.sent, result.data);
-        const merged = model.merge(accepted ? current.sent : current.base, current.local, result.data, version === null);
-        apply(id, { revision: result.revision, base: result.data, local: merged });
+      const initial = load(id);
+      const version = initial.revision;
+      // The write itself checks the revision. Always read first on initial
+      // import, a conflict or an upload with an unknown outcome.
+      const pushFirst = attempt === 0 && flynAuth.supportsSyncPatch && Number.isSafeInteger(version) &&
+        !initial.sent && !model.same(initial.local, initial.base);
+      if (!pushFirst) {
+        const result = await flynAuth.syncRequest(version);
+        if (!authenticated(id)) return;
+        if (result.userId !== id) throw new Error("account_changed");
+        const current = load(id);
+        if (current.revision !== version) continue;
+        if (result.data) {
+          // A navigation can cancel the response after the server committed.
+          // Use the submitted snapshot as the base when it was accepted.
+          const accepted = current.sent && result.revision === version + 1 && model.same(current.sent, result.data);
+          const merged = model.merge(accepted ? current.sent : current.base, current.local, result.data, version === null);
+          apply(id, { revision: result.revision, base: result.data, local: merged });
+        }
       }
       const saved = load(id);
       if (model.same(saved.local, saved.base)) return true;
       try {
         localStorage.setItem(keyFor(id), JSON.stringify({ ...saved, sent: saved.local }));
-        const reply = await flynAuth.syncRequest(null, { userId: id, revision: saved.revision, data: saved.local });
+        const patch = flynAuth.supportsSyncPatch && model.patch(saved.base, saved.local);
+        const partial = patch && Object.keys(patch).length > 0;
+        const reply = await flynAuth.syncRequest(null, {
+          userId: id, revision: saved.revision, ...(partial ? { patch } : { data: saved.local }),
+        });
         if (!authenticated(id)) return;
         if (reply.userId !== id) throw new Error("account_changed");
+        if (reply.revision !== saved.revision + 1) throw new Error("invalid_revision");
         const latest = load(id);
         if (latest.revision !== saved.revision) continue;
-        apply(id, { revision: reply.revision, base: reply.data, local: latest.local });
-        if (model.same(latest.local, reply.data)) return true;
+        const base = partial ? saved.local : reply.data;
+        apply(id, { revision: reply.revision, base, local: latest.local });
+        if (model.same(latest.local, base)) return true;
       } catch (error) {
         if (error.message !== "sync_conflict") throw error;
       }
@@ -170,7 +183,8 @@ window.flynSync = (() => {
       if (["authentication_required", "account_changed"].includes(error.message)) flynAuth.probe();
     }).finally(() => {
       running = null;
-      schedule(queued ? 150 : 15000);
+      const idleDelay = status === "synced" && flynAuth.watchingChanges ? 60000 : 15000;
+      schedule(queued ? 150 : idleDelay);
       queued = false;
     });
     return running;
@@ -216,7 +230,13 @@ window.flynSync = (() => {
   window.addEventListener("online", () => schedule(100));
   // Changes can arrive during an upload. Queue a fresh read rather than
   // replacing any pending edits with the other device's snapshot.
-  window.addEventListener("flyn:change", () => schedule(60));
+  window.addEventListener("flyn:change", () => {
+    if (running) queued = true;
+    else schedule(60);
+  });
+  window.addEventListener("flyn:stream-error", () => {
+    if (status === "synced") schedule(15000);
+  });
   window.addEventListener("pageshow", event => { if (event.persisted) schedule(100); });
 
   return {
