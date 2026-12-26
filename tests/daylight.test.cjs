@@ -3,9 +3,10 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const vm = require("node:vm");
 
-function clock(hour, minute, saved, blocked = false) {
+function clock(hour, minute, saved, blocked = false, location) {
   const events = {};
   const dataset = {};
+  const preloads = [];
   let now = new Date(2026, 11, 13, hour, minute);
   const storage = {
     getItem() { if (blocked) throw Error("private"); return saved; },
@@ -22,14 +23,15 @@ function clock(hour, minute, saved, blocked = false) {
   const element = { addEventListener:on, querySelectorAll:()=>inputs, setAttribute(){}, append(){}, before(){} };
   vm.runInNewContext(fs.readFileSync(require.resolve("../scripts/daylight.js"),"utf8"),{
     Date: class extends Date { constructor(...args) { super(...(args.length ? args : [+now])); } },
-    document: {documentElement:{dataset,lang:"en-US"},addEventListener:on,createElement:()=>element,querySelector:()=>element},
-    window: {addEventListener:on, dispatchEvent(){}},
+    document: {documentElement:{dataset,lang:"en-US"},addEventListener:on,head:{append:link=>preloads.push(link)},
+      createElement:name=>name==="link"?{}:element,querySelector:()=>element},
+    window: {location,addEventListener:on, dispatchEvent(){}},
     CustomEvent: class {}, localStorage:storage,
     clearTimeout(){}, setTimeout(fn){ timer=fn; }
   });
   events.DOMContentLoaded();
   return {
-    inputs, html:element.innerHTML,
+    inputs, preloads, html:element.innerHTML,
     get value(){ return dataset.time; }, get stored(){return saved;},
     select(value) { events.change({target:{value}}); },
     arrow(key) {
@@ -45,6 +47,16 @@ function clock(hour, minute, saved, blocked = false) {
     restore:events.pageshow
   };
 }
+
+test("only HTTPS account sites preload the session probe before fonts",()=>{
+  const load=url=>clock(12,0,null,false,new URL(url)).preloads;
+  for(const url of ["https://cyx728.github.io/Flyn/", "file:///tmp/index.html", "http://localhost:8000/"]) {
+    assert.deepEqual(load(url),[]);
+  }
+  assert.deepEqual(load("https://flyn.example/pages/us-undergraduate.html"),[{
+    rel:"preload",as:"fetch",crossOrigin:"use-credentials",fetchPriority:"high",href:"/api/v1/health?session=1"
+  }]);
+});
 
 test("the three daylight icons retain accessible radio names without visible labels",()=>{
   const {inputs,html}=clock(15,0);

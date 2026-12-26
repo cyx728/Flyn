@@ -27,7 +27,7 @@
 
 HTTPS 站点在导航栏就绪后即显示登录入口和账号搜索结果。GitHub Pages 仍隐藏入口，本地预览在后端可用后显示入口。入口可见性由 `flynAuth.showEntry()` 判断，实际连接状态由 `flynAuth.available()` 判断。
 
-页面先请求 `GET health?session=1`，要求 `service` 为 flyn、`version` 为数字 1，并核对运行环境。仅当服务端明确返回 `signedIn: false` 时跳过 `GET me`。已登录用户及未提供此字段的旧服务继续读取 `me`。每个请求的超时时间为 15 秒，检查通过后才显示登录、注册或重置密码表单。网络中断时，HTTPS 账号页可点击「重新连接」，不需要刷新整个页面。
+页面先请求 `GET health?session=1`，要求 `service` 为 flyn、`version` 为数字 1，并核对运行环境。支持账号的 HTTPS 站点在加载字体前预取这次请求，`auth-client.js` 使用同一地址和凭据模式。仅当服务端明确返回 `signedIn: false` 时跳过 `GET me`。已登录用户及未提供此字段的旧服务继续读取 `me`。每个请求的超时时间为 15 秒，检查通过后才显示登录、注册或重置密码表单。网络中断时，HTTPS 账号页可点击「重新连接」，不需要刷新整个页面。
 
 从 health.features 读取渠道能力。phoneRegistration 默认为 false，注册页仅显示邮箱。phoneOtp 控制已注册用户的手机验证码登录、找回和绑定。emailDelivery 为 console、outlook、graph 或 gateway，只有 console 邮件验证码在本机控制台显示。测试环境启用 outlook 或 graph 后也会真实发信。通过 `flynAuth.consoleCode(channel)` 选择取码提示。Graph 只由后端调用，前端不接触发件账号和授权凭据。请求成功仅表示受理，邮件可能延迟到达。
 

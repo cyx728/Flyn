@@ -1,6 +1,15 @@
 // Runs before the stylesheets so a visit to another page keeps the same sky.
 (() => {
   "use strict";
+  // This is the only shared script that runs before styles and webfonts.
+  // Let auth-client.js consume the credentialed probe when it is ready.
+  if (window.location?.protocol === "https:" && !window.location.hostname.endsWith(".github.io")) {
+    const link = document.createElement("link");
+    Object.assign(link, { rel: "preload", as: "fetch", crossOrigin: "use-credentials",
+      fetchPriority: "high", href: "/api/v1/health?session=1" });
+    document.head.append(link);
+  }
+
   const key = "admitsync:daylight";
   const periods = ["day", "sunset", "night"];
   const hours = [6, 17, 19];
