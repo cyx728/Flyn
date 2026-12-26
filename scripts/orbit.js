@@ -1,5 +1,5 @@
 import * as T from "../assets/vendor/three/three.module.min.js";
-import { flightModel, lightAircraft } from "./dioramas.js?v=42900fb4bff6";
+import { flightModel, lightAircraft } from "./dioramas.js?v=eca438a75420";
 import { rotatingEarth, earthView } from "./satellite-earth.js?v=5003dacf9c32";
 
 import { rx } from "./earth-atlas.js?v=c3bc5623ef5b";

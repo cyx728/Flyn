@@ -27,6 +27,32 @@ test("homepage loads one diorama revision and leaves the map library off the ini
   assert.doesNotMatch(html, /<script[^>]*leaflet\.js/);
 });
 
+test("the animated sky reuses the displayed picture and fetches a new plate only on rotation", async t => {
+  const { takeSkyBitmap } = await import("../scripts/sky-texture.js");
+  const landscape = "https://example.test/plane.webp";
+  const portrait = "https://example.test/plane-mobile.webp";
+  const poster = { currentSrc: landscape, async decode() { this.decoded = true; } };
+  const rotated = new Blob(["portrait"]);
+  const fetch = t.mock.method(globalThis, "fetch", async () => ({ ok: true, blob: async () => rotated }));
+  for (const [key, value] of Object.entries({
+    document: { querySelector: () => poster },
+    createImageBitmap: (image, options) => ({ image, options }),
+  })) {
+    const previous = Object.getOwnPropertyDescriptor(globalThis, key);
+    t.after(() => previous ? Object.defineProperty(globalThis, key, previous) : delete globalThis[key]);
+    globalThis[key] = value;
+  }
+  const first = await takeSkyBitmap(landscape);
+  assert.equal(first.image, poster);
+  assert.equal(poster.decoded, true);
+  assert.equal(first.options.imageOrientation, "flipY");
+  assert.equal(fetch.mock.callCount(), 0);
+  const second = await takeSkyBitmap(portrait);
+  assert.equal(second.image, rotated);
+  assert.equal(second.options.imageOrientation, "flipY");
+  assert.deepEqual(fetch.mock.calls.map(call => call.arguments[0]), [portrait]);
+});
+
 test("homepage preview coordinates agree with every selectable campus in the map catalogue", () => {
   const html = read("index.html");
   const ids = new Set(Array.from(html.matchAll(/(?:data-campus|<button data-name)="([^"]+)"/g), match => match[1]));

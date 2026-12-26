@@ -1,4 +1,4 @@
-import { takeSkyBitmap } from "./sky-texture.js?v=416c1ac284cd";
+import { takeSkyBitmap } from "./sky-texture.js?v=7e5968c4ea95";
 import * as T from "../assets/vendor/three/three.module.min.js";
 
 // Share the same light weights between the distant sky and the moving bank.

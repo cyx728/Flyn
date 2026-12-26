@@ -1,5 +1,5 @@
 import { globe } from "./globe.js?v=dc2dc1db78a5";
-import { cloudBank, skyLighting } from "./clouds.js?v=66dbc50ed259";
+import { cloudBank, skyLighting } from "./clouds.js?v=7e42983693f8";
 import * as T from "../assets/vendor/three/three.module.min.js";
 
 // Coordinates in the model builders use x right, y down and z toward the lens.

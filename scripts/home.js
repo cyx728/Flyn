@@ -5,22 +5,37 @@
   // ahead of session discovery. A stalled API must never block the scene.
   const visuals = document.getElementById("home-visuals");
   let fallback;
-  function startVisuals() {
+  async function startVisuals() {
     clearTimeout(fallback);
     window.removeEventListener("flyn:auth", startVisuals);
     if (!visuals) return; // A cached page may already contain the live module tags.
+    // Display the responsive original while the scene downloads. The renderer
+    // reuses this image as its texture and replaces it with the live canvas.
+    const poster = document.querySelector("#intro template.fallback");
+    const picture = document.importNode(poster.content, true);
+    const image = picture.querySelector("img");
+    poster.after(picture);
+    // Give this single image a head start on slow links. A stalled image
+    // must not hold up the interactive chapters.
+    let deadline;
+    try {
+      await Promise.race([image.decode(), new Promise(resolve => { deadline = setTimeout(resolve, 2500); })]);
+    } catch {
+      // The sky texture loader can retry or follow a change in orientation.
+    } finally {
+      clearTimeout(deadline);
+    }
     const assets = document.importNode(visuals.content, true);
-    // Let the first scene download before the three CJK font weights.
-    // Still restore the regular fonts if a module stalls or fails.
-    const scene = assets.querySelector('script[src*="stills.js"]');
-    const timeout = setTimeout(showFonts, 6000);
+    const scene = assets.querySelector("[data-scene]");
+    document.head.append(assets);
+    const timeout = setTimeout(showFonts, 15000);
     function showFonts() {
       clearTimeout(timeout);
       document.documentElement.removeAttribute("data-first-view");
     }
-    scene.addEventListener("load", showFonts, { once: true });
-    scene.addEventListener("error", showFonts, { once: true });
-    document.head.append(assets);
+    try { await import(scene.href); }
+    catch (error) { console.warn("Using the still sky", error); }
+    finally { showFonts(); }
   }
   if (document.documentElement.dataset.backend === "pending") {
     window.addEventListener("flyn:auth", startVisuals);

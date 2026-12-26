@@ -1,39 +1,23 @@
-// This small module can decode the first cloud texture while Three.js loads.
-// Only the first view is speculative. Rotations request their own texture.
-async function decode(url) {
+// The responsive poster and the animated sky use the same full-size plate.
+// Rotate or retry with a fresh request only if the poster cannot supply it.
+export async function takeSkyBitmap(url) {
   if(typeof createImageBitmap!=="function") return null;
+  const poster=typeof document!=="undefined" && document.querySelector("#intro picture.art img");
+  // WebGL ignores UNPACK_FLIP_Y_WEBGL for ImageBitmap.
+  const options={imageOrientation:"flipY"};
+  if(poster) {
+    try {
+      await poster.decode();
+      if(poster.currentSrc===url) return await createImageBitmap(poster,options);
+    } catch {
+      // The viewport may have changed while the original was decoding.
+    }
+  }
   try {
     const response=await fetch(url);
-    if(response.ok) {
-      // WebGL ignores UNPACK_FLIP_Y_WEBGL for ImageBitmap.
-      return await createImageBitmap(await response.blob(),{imageOrientation:"flipY"});
-    }
+    if(response.ok) return await createImageBitmap(await response.blob(),options);
   } catch {
     // The caller can still use an HTML image on older browsers.
   }
   return null;
-}
-
-let initial;
-if(typeof document!=="undefined" && document.getElementById("home-visuals")) {
-  const key=matchMedia("(max-aspect-ratio: 4/5)").matches ? "plane-mobile" : "plane";
-  const url=new URL("../assets/images/home/"+key+".webp",import.meta.url).href;
-  initial={url,bitmap:decode(url)};
-  // A browser without WebGL may never request the decoded bitmap.
-  setTimeout(discard,30000);
-}
-
-function discard() {
-  initial?.bitmap.then(bitmap=>bitmap?.close());
-  initial=null;
-}
-
-export function takeSkyBitmap(url) {
-  if(initial?.url===url) {
-    const {bitmap}=initial;
-    initial=null;
-    return bitmap;
-  }
-  discard();
-  return decode(url);
 }
