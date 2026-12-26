@@ -10,13 +10,15 @@ const tick = () => new Promise(resolve => setImmediate(resolve));
 // Deliberately never fire DOMContentLoaded. A slow page module must not gate login.
 function load(origin, respond) {
   const location = new URL(origin);
+  const visits = [];
+  location.assign = url => visits.push(String(url));
   const html = { lang: "zh-CN", dataset: {} };
   const timers = new Map(), requests = [];
   let link;
   const element = () => ({ setAttribute() {}, removeAttribute() {}, replaceChildren() {},
     append(...children) { this.children=children; }, querySelector() { return element(); } });
   const document = {
-    documentElement: html, currentScript: { src: new URL("scripts/auth-client.js", location).href },
+    documentElement: html, currentScript: { src: new URL("/scripts/auth-client.js", location).href },
     createElement: element, createElementNS: element, addEventListener() {},
     querySelector: selector => selector === ".mast-tools" ? { append(menu) { link = menu.children[0]; } } : null,
   };
@@ -32,8 +34,46 @@ function load(origin, respond) {
       return { ok: true, json: async () => data };
     },
   });
-  return { auth, link, timers, requests };
+  return { auth, link, timers, requests, visits };
 }
+
+test("an early account click follows the confirmed profile directly and preserves modified clicks", async () => {
+  const me = Promise.withResolvers();
+  const {link, visits} = load("https://flyn.example/", path => path.endsWith("/health") ? health : me.promise);
+  await tick();
+  let prevented = 0;
+  const click = {button: 0, preventDefault: () => prevented++};
+  await link.onclick({...click, ctrlKey: true});
+  await link.onclick({...click, button: 1});
+  assert.equal(prevented, 0);
+  const first = link.onclick(click);
+  await link.onclick(click);
+  assert.equal(prevented, 2);
+  assert.deepEqual(visits, []);
+  me.resolve({ user: { id: "one", username: "Example" } });
+  await first;
+  assert.deepEqual(visits, ["https://flyn.example/pages/flags.html"]);
+});
+
+test("a stalled probe cannot trap account clicks or cause a second redirect", async () => {
+  const probe = Promise.withResolvers();
+  const {link, visits, timers} = load("https://flyn.example/", () => probe.promise);
+  await tick();
+  const click = link.onclick({button: 0, preventDefault() {}});
+  const [fallback] = [...timers].find(([, delay]) => delay === 1200);
+  fallback();
+  await click;
+  probe.resolve({ ...health, signedIn: false });
+  await tick();
+  assert.deepEqual(visits, ["https://flyn.example/pages/verification.html"]);
+});
+
+test("a profile link on the dashboard is a same-document anchor", async () => {
+  const { link } = load("https://flyn.example/pages/flags.html?lang=en-US", path =>
+    path.endsWith("/health") ? health : { user: { id: "one", username: "Example" } });
+  await tick();
+  assert.equal(String(link.href), "https://flyn.example/pages/flags.html?lang=en-US#my-applications");
+});
 
 test("email wait is restored at discovery and a fifth request can return a longer countdown", async () => {
   const {auth} = load("https://flyn.example/", path => {

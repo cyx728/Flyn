@@ -82,6 +82,13 @@ html.entry-page {
   font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "PuHuiTi Home", "Microsoft YaHei", sans-serif;
 }
 
+/* Keep text readable while the session and first view use the connection. */
+@media (scripting: enabled) {
+  html[data-first-view] body {
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "Microsoft YaHei", sans-serif;
+  }
+}
+
 html[data-time="sunset"] {
   --background: #faf1eb;
   --surface: #fffaf6;
@@ -241,6 +248,7 @@ button {
 }
 .mast[data-night] .account-link { background: #ffffff26; }
 .account-link:hover { color: var(--blue); }
+.account-link[aria-busy="true"] { cursor: progress; }
 .account-link svg { width: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 .account-link img { width: 100%; height: 100%; display: block; border-radius: inherit; }
 @media (min-width: 1121px) and (max-width: 1290px) {

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-first-view>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -7,25 +7,25 @@
     <link rel="icon" type="image/svg+xml" href="../assets/images/flyn-en.svg" />
     <title data-i18n="flagComparisonTitle">Flag 对比 | Flyn 飞临</title>
     <script src="../scripts/daylight.js?v=ccdd823d75de"></script>
-    <link rel="stylesheet" href="../css/style.css?v=4fd176b044cc" />
+    <link rel="stylesheet" href="../css/style.css?v=af268c34aacc" />
     <link rel="stylesheet" href="../css/summer.css?v=f5d01edf9345" />
     <link rel="stylesheet" href="../css/us-simulation.css?v=bde71a194cbf" />
     <link rel="stylesheet" href="../css/countdowns.css?v=e76123521b02" />
-    <script src="../scripts/sync-model.js?v=2c063ef5542d" defer></script>
-    <script src="../scripts/sync.js?v=c96074d61c8e" defer></script>
-    <script src="../scripts/main.js?v=a1d26c4613a4" defer></script>
     <link rel="stylesheet" href="../css/site-search.css?v=40319c448d3d" />
-    <script src="../scripts/auth-client.js?v=ed167c877350" defer></script>
+    <link rel="stylesheet" href="../css/university-outcomes.css?v=76f263b3649d" />
+    <link rel="stylesheet" href="../css/interface.css?v=49f4738fc94c" />
+    <link rel="stylesheet" href="../css/applications.css?v=43c7d259a5d3" />
+    <script src="../scripts/sync-model.js?v=2c063ef5542d" defer fetchpriority="high"></script>
+    <script src="../scripts/sync.js?v=c96074d61c8e" defer fetchpriority="high"></script>
+    <script src="../scripts/main.js?v=a1d26c4613a4" defer fetchpriority="high"></script>
+    <script src="../scripts/auth-client.js?v=dd30f00fee59" defer fetchpriority="high"></script>
+    <script src="../scripts/countdowns.js?v=87289cc57f13" defer fetchpriority="high"></script>
+    <script src="../scripts/applications.js?v=ceb5b6d5455b" defer fetchpriority="high"></script>
     <script src="../scripts/traffic.js?v=d43356a3d28c" defer></script>
     <script src="../scripts/site-search.js?v=5c52a9a2c4b4" defer></script>
-    <script src="../scripts/countdowns.js?v=87289cc57f13" defer></script>
     <script src="../scripts/us-simulation.js?v=0fd70324defa" defer></script>
-    <link rel="stylesheet" href="../css/university-outcomes.css?v=76f263b3649d" />
     <script src="../scripts/university-outcomes.js?v=df24f2cb64a1" defer></script>
-    <script src="../scripts/summer.js?v=fe8a219d43b2" defer></script>
-    <link rel="stylesheet" href="../css/interface.css?v=49f4738fc94c" />
-    <link rel="stylesheet" href="../css/applications.css?v=5571a8b82a23" />
-    <script src="../scripts/applications.js?v=65a86af55024" defer></script>
+    <script src="../scripts/summer.js?v=26ba79e94930" defer></script>
   </head>
   <body class="summer-page" data-catalog="flags">
     <header class="mast site-header">
@@ -61,7 +61,7 @@
       </header>
       <section id="my-applications" aria-labelledby="applications-heading" hidden>
         <div class="profile-cover">
-          <img alt="" hidden />
+          <img alt="" fetchpriority="high" hidden />
           <button id="edit-background" type="button" data-action="edit">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg>
             <span data-app="cover">更换背景图</span>

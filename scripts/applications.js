@@ -4,7 +4,10 @@
   const $ = selector => document.querySelector(selector);
   const dashboard = $("#my-applications");
   const profile = $(".account-profile");
+  const cover = $(".profile-cover img");
+  const defaultCover = new URL("../assets/images/profile-night.webp", document.currentScript.src).href;
   const totals = $("#stored-totals");
+  const catalogScriptReady = new Promise(resolve => document.addEventListener("DOMContentLoaded", resolve, { once: true }));
   const status = $("#sync-status");
   const timeline = $("#pin-timeline");
   const dates = timeline.querySelector("ol");
@@ -265,6 +268,23 @@
     image.onerror = () => { image.hidden = true; };
   }
 
+  // Keep the default and custom covers mutually exclusive. Let the initial
+  // cover use the connection before the full set of site fonts.
+  let fontTimer;
+  function showFonts() {
+    clearTimeout(fontTimer);
+    document.documentElement.removeAttribute("data-first-view");
+  }
+  function renderCover(user) {
+    setCover(cover, user && (flynAuth.coverUrl || defaultCover));
+    if (flynAuth.environment === "pending" || !document.documentElement.hasAttribute("data-first-view")) return;
+    if (!user || cover.complete) return showFonts();
+    if (fontTimer) return;
+    cover.addEventListener("load", showFonts, { once: true });
+    cover.addEventListener("error", showFonts, { once: true });
+    fontTimer = setTimeout(showFonts, 5000);
+  }
+
   const segmenter = typeof Intl.Segmenter === "function" && new Intl.Segmenter("zh", { granularity: "grapheme" });
   const characters = value => segmenter ? Array.from(segmenter.segment(value), part => part.segment) : Array.from(value);
   const bioLimit = 150;
@@ -282,7 +302,7 @@
     $("#guest-intro").hidden = !!user;
     document.title = user ? text("applications") + " | Flyn 飞临" : admitSync.translate("flagComparisonTitle");
     if (opened && opened.userId !== user?.id) opened.panel.close();
-    setCover($(".profile-cover img"), flynAuth.coverUrl);
+    renderCover(user);
     $("#applications-heading").textContent = user?.username ?? "";
     $(".profile-bio").textContent = characters(user?.bio ?? "").slice(0, bioLimit).join("");
     $(".profile-bio").hidden = !user?.bio;
@@ -453,6 +473,7 @@
         detail.append(bio);
       }
       const locale = document.documentElement.lang;
+      if (shared.universities || shared.summer) await catalogScriptReady;
       for (const field of ["universities", "summer", "countdowns"]) {
         const value = shared[field];
         if (!value) continue;

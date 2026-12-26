@@ -1,6 +1,32 @@
 "use strict";
 
 (() => {
+  // Keep the preload scanner from queuing textures and the Three.js graph
+  // ahead of session discovery. A stalled API must never block the scene.
+  const visuals = document.getElementById("home-visuals");
+  let fallback;
+  function startVisuals() {
+    clearTimeout(fallback);
+    window.removeEventListener("flyn:auth", startVisuals);
+    if (!visuals) return; // A cached page may already contain the live module tags.
+    const assets = document.importNode(visuals.content, true);
+    // Let the first scene download before the three CJK font weights.
+    // Still restore the regular fonts if a module stalls or fails.
+    const scene = assets.querySelector('script[src*="stills.js"]');
+    const timeout = setTimeout(showFonts, 6000);
+    function showFonts() {
+      clearTimeout(timeout);
+      document.documentElement.removeAttribute("data-first-view");
+    }
+    scene.addEventListener("load", showFonts, { once: true });
+    scene.addEventListener("error", showFonts, { once: true });
+    document.head.append(assets);
+  }
+  if (document.documentElement.dataset.backend === "pending") {
+    window.addEventListener("flyn:auth", startVisuals);
+    fallback = setTimeout(startVisuals, 1200);
+  } else startVisuals();
+
   const copy = {
     introLead: ["全球本科与夏校申请，一条时间线看清。", "One timeline for university and summer applications."],
     explore: ["开始探索", "Explore"],

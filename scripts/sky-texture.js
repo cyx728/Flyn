@@ -15,13 +15,12 @@ async function decode(url) {
 }
 
 let initial;
-if(typeof document!=="undefined") {
-  const link=Array.from(document.querySelectorAll("link[data-sky]")).find(el=>matchMedia(el.media).matches);
-  if(link) {
-    initial={url:link.href,bitmap:decode(link.href)};
-    // A browser without WebGL may never request the decoded bitmap.
-    setTimeout(discard,30000);
-  }
+if(typeof document!=="undefined" && document.getElementById("home-visuals")) {
+  const key=matchMedia("(max-aspect-ratio: 4/5)").matches ? "plane-mobile" : "plane";
+  const url=new URL("../assets/images/home/"+key+".webp",import.meta.url).href;
+  initial={url,bitmap:decode(url)};
+  // A browser without WebGL may never request the decoded bitmap.
+  setTimeout(discard,30000);
 }
 
 function discard() {

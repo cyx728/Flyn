@@ -90,10 +90,29 @@ const flynAuth = (() => {
   let features = {};
   let events, watching;
 
+  // An early click from a returning user can otherwise go through sign-in
+  // and check the same session on three consecutive pages.
+  let following = false;
+  link.onclick = async event => {
+    if (environment !== "pending" || !pending || event.defaultPrevented || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (following) return;
+    following = true;
+    link.setAttribute("aria-busy", "true");
+    let timer;
+    await Promise.race([pending, new Promise(resolve => { timer = setTimeout(resolve, 1200); })]);
+    clearTimeout(timer);
+    link.removeAttribute("aria-busy");
+    following = false;
+    if (!document.hidden) location.assign(link.href);
+  };
+
   function paint() {
     const en = html.lang.startsWith("en");
     const label = user ? (en ? "My applications · " : "我的申请 · ") + user.username : admitSync.translate("login");
-    link.href = new URL(user ? "pages/flags.html" : "pages/verification.html", root);
+    const target = new URL(user ? "pages/flags.html" : "pages/verification.html", root);
+    link.href = user && location.pathname === target.pathname ? new URL("#my-applications", location.href) : target;
     const nav = document.querySelector('#main-nav [data-i18n="navFlags"]');
     if (nav) nav.hidden = Boolean(user);
     link.title = user ? "" : label;

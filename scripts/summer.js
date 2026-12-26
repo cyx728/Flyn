@@ -11,7 +11,7 @@
   };
   const summer = catalogName === "summer";
   const compareFlags = catalogName === "flags";
-  let flagGroup = "total";
+  let flagGroup = document.querySelector('#stored-totals [aria-pressed="true"]')?.dataset.group ?? "total";
   const catalogNames = compareFlags ? Object.keys(catalogEntries) : [catalogName];
   const flagCatalogNames = catalogName === "overseas-undergraduate" ? [...catalogNames, "uk-undergraduate"] : catalogNames;
   const flagKey = (name) => `admitsync:${name}-flags`;
@@ -121,6 +121,9 @@
   const expandedPrograms = new Set();
   const flags = new Map(flagCatalogNames.map((name) => [name, readFlags(name)]));
   const loadedCatalogs = new Map();
+  const catalogRequests = new Map();
+  const requiredCatalogs = () => catalogNames.filter(name => !compareFlags || flags.get(name).size);
+  let loadingFlags = false;
   const filters = new Map();
   const searchablePrograms = new Map();
 
@@ -134,7 +137,7 @@
   let applicantStatus = "all";
   let sorting;
   let rankMode = "overall";
-  let subjectColors;
+  let subjectColors = new Map();
   let usRoundPlans;
   let simulation;
   let outcomes;
@@ -1694,21 +1697,26 @@
   }
 
   function render() {
+    let warning;
     if (compareFlags) {
+      const required = requiredCatalogs();
+      const missing = required.filter(name => !loadedCatalogs.has(name));
+      if (loadingFlags) warning = "flagCatalogLoading";
+      else if (missing.length) warning = missing.length === required.length ? "flagCatalogError" : "flagCatalogPartial";
       catalog.programs = flaggedPrograms();
       if (!catalog.programs.length) {
         hidePopover();
         tableBody.replaceChildren();
         comparison.hidden = true;
         notes.hidden = true;
-        setStatus(loadedCatalogs.size === catalogNames.length ? "flagEmpty" : "flagCatalogPartial");
+        setStatus(warning ?? "flagEmpty");
         return;
       }
       domain = timelineDomain(catalog.programs);
       months = monthSegments(domain);
     }
     status.hidden = true;
-    if (loadedCatalogs.size < catalogNames.length) setStatus("flagCatalogPartial");
+    if (warning) setStatus(warning);
     comparison.hidden = false;
     notes.hidden = false;
     comparison.classList.toggle("is-compact", compactLayout.matches);
@@ -1737,7 +1745,7 @@
   function refreshFlags(names) {
     if (!names.length) return;
     for (const name of names) flags.set(name, readFlags(name));
-    if (compareFlags) render();
+    if (compareFlags) loadComparison();
     else renderProgramRows();
   }
 
@@ -1749,6 +1757,73 @@
     return data;
   }
 
+  async function readCatalog(name) {
+    const { file, supplement } = catalogEntries[name];
+    const [data, extra] = await Promise.all([fetchCatalog(file), supplement && fetchCatalog(supplement)]);
+    if (extra) {
+      if (extra.year !== data.year) throw new Error(`Mismatched ${name} catalog years`);
+      data.programs.push(...extra.programs);
+      Object.assign(data.sources, extra.sources);
+      data.notes.push(...extra.notes);
+    }
+    if (name === "summer") {
+      data.programs = data.programs.map(program => ({
+        ...program,
+        name: admitSync.summerName(program.name),
+        fullName: admitSync.summerName(program.fullName, program.name),
+      }));
+    }
+    if (name === "undergraduate" && typeof usSimulation !== "undefined") {
+      usRoundPlans = usSimulation.buildPlans(data);
+    }
+    loadedCatalogs.set(name, data);
+  }
+
+  // The comparison, live sync and friend details share in-flight requests.
+  async function loadCatalogs(names) {
+    const requests = names.map(name => {
+      if (!catalogRequests.has(name)) {
+        catalogRequests.set(name, readCatalog(name).catch(error => {
+          catalogRequests.delete(name);
+          throw error;
+        }));
+      }
+      return catalogRequests.get(name);
+    });
+    for (const result of await Promise.allSettled(requests)) {
+      if (result.status === "rejected") console.error(result.reason);
+    }
+  }
+
+  function installOutcomes(data) {
+    if (!data || outcomes) return;
+    outcomes = data;
+    if (summer) return;
+    outcomesFilters = universityOutcomes.createFilters(outcomes, catalog.geographicRegions ? {
+      regions: Object.keys(catalog.geographicRegions),
+      institutionIds: catalog.programs.map((program) => program.id),
+    } : { defaultRegion: { undergraduate: "us", "hk-undergraduate": "hong-kong", "uk-undergraduate": "uk" }[catalogName] });
+    compactFilters.before(outcomesFilters.root);
+  }
+
+  // A profile with no flags needs no catalog data. Re-evaluate the current
+  // selection after sync, even when an earlier download is still running.
+  let selectionVersion = 0;
+  async function loadComparison() {
+    const version = ++selectionVersion;
+    const names = requiredCatalogs();
+    loadingFlags = names.some(name => !loadedCatalogs.has(name)) || (names.length > 0 && !outcomes);
+    render();
+    if (!loadingFlags) return;
+    const [data] = await Promise.all([universityOutcomes.load().catch(console.error), loadCatalogs(names)]);
+    if (version !== selectionVersion) return;
+    loadingFlags = false;
+    installOutcomes(data);
+    catalog.programs = flaggedPrograms();
+    restoreFilterSettings();
+    render();
+  }
+
   async function load() {
     let target, subject;
     const statusKey = (suffix) => compareFlags ? `flagCatalog${suffix}` : summer ? `catalog${suffix}` : `universityCatalog${suffix}`;
@@ -1757,63 +1832,37 @@
       return;
     }
 
+    if (compareFlags) {
+      catalog = { programs: [], notes: [] };
+      restoreApplicantStatus();
+      watchCatalog();
+      return loadComparison();
+    }
     setStatus(statusKey("Loading"));
     const outcomeRequest = universityOutcomes.load().catch((error) => {
       console.error(error);
       return undefined;
     });
     try {
-      const requests = catalogNames.map(async (name) => {
-        const { file, supplement } = catalogEntries[name];
-        const [data, extra] = await Promise.all([fetchCatalog(file), supplement && fetchCatalog(supplement)]);
-        if (extra) {
-          if (extra.year !== data.year) throw new Error(`Mismatched ${name} catalog years`);
-          data.programs.push(...extra.programs);
-          Object.assign(data.sources, extra.sources);
-          data.notes.push(...extra.notes);
-        }
-        if (name === "summer") {
-          data.programs = data.programs.map(program => ({
-            ...program,
-            name: admitSync.summerName(program.name),
-            fullName: admitSync.summerName(program.fullName, program.name),
-          }));
-        }
-        loadedCatalogs.set(name, data);
-      });
-      const results = await Promise.allSettled(requests);
-      for (const result of results) if (result.status === "rejected") console.error(result.reason);
+      await loadCatalogs(catalogNames);
       if (!loadedCatalogs.size) throw new Error("No catalogs loaded");
       for (const name of flagCatalogNames) flags.set(name, readFlags(name));
-      catalog = compareFlags ? { programs: flaggedPrograms(), notes: [] } : loadedCatalogs.get(catalogName);
+      catalog = loadedCatalogs.get(catalogName);
       if (searchInput) {
         for (const program of catalog.programs) searchablePrograms.set(program.id, programSearchText(program));
       }
-      const usCatalog = loadedCatalogs.get("undergraduate");
-      if (usCatalog && typeof usSimulation !== "undefined") {
-        usRoundPlans = usSimulation.buildPlans(usCatalog);
-        if (catalogName === "undergraduate") {
-          simulation = usSimulation.create({ catalog, comparison, element, externalLink, local, message, renderProgramRows });
-        }
+      if (catalogName === "undergraduate" && typeof usSimulation !== "undefined") {
+        simulation = usSimulation.create({ catalog, comparison, element, externalLink, local, message, renderProgramRows });
       }
-      subjectColors = fieldNames.includes("subject") ? subjectPalette(catalog.programs) : new Map();
-      if (!compareFlags) {
-        domain = timelineDomain(catalog.programs);
-        months = monthSegments(domain);
-      }
-      outcomes = await outcomeRequest;
-      if (outcomes && !summer) {
-        outcomesFilters = universityOutcomes.createFilters(outcomes, catalog.geographicRegions ? {
-          regions: Object.keys(catalog.geographicRegions),
-          institutionIds: catalog.programs.map((program) => program.id),
-        } : { defaultRegion: { undergraduate: "us", "hk-undergraduate": "hong-kong", "uk-undergraduate": "uk" }[catalogName] });
-        compactFilters.before(outcomesFilters.root);
-      }
+      if (fieldNames.includes("subject")) subjectColors = subjectPalette(catalog.programs);
+      domain = timelineDomain(catalog.programs);
+      months = monthSegments(domain);
+      installOutcomes(await outcomeRequest);
       restoreApplicantStatus();
       const params = new URLSearchParams(location.search);
       target = summer && catalog.programs.find(program => program.id === params.get("program"));
       const subjectKey = params.get("subject");
-      subject = !compareFlags && outcomesFilters && Object.hasOwn(outcomes.subjects, subjectKey)
+      subject = outcomesFilters && Object.hasOwn(outcomes.subjects, subjectKey)
         && outcomes.subjects[subjectKey];
       // A direct search result may be hidden by saved filters. Leave those preferences intact.
       if (target) {
@@ -1841,6 +1890,10 @@
       return;
     }
 
+    watchCatalog(target, subject);
+  }
+
+  function watchCatalog(target, subject) {
     compactLayout.addEventListener("change", render);
     if (compareFlags) window.addEventListener("flyn:flag-group", event => {
       flagGroup = event.detail;
@@ -1931,10 +1984,10 @@
   document.addEventListener("scroll", placePopover, true);
   window.addEventListener("resize", placePopover);
 
-  const ready = load();
-  // Reuse the comparison page's catalogs instead of downloading them again.
+  load();
   if (compareFlags) window.flynProgramNames = async selections => {
-    await ready;
+    const names = catalogNames.filter(name => selections[name]?.length);
+    if (location.protocol !== "file:") await loadCatalogs(names);
     return Object.entries(selections).flatMap(([name, ids]) => {
       const programs = loadedCatalogs.get(name)?.programs ?? [];
       const names = new Map(programs.map(program => [program.id, local(program.name)]));
